@@ -63,6 +63,9 @@ interface WriterDao {
            OR nameEnglish LIKE '%' || :q || '%'
            OR transliterationKeywords LIKE '%' || :q || '%'
            OR literaryTitle LIKE '%' || :q || '%'
+           OR primaryGenres LIKE '%' || :q || '%'
+           OR awardsSummary LIKE '%' || :q || '%'
+           OR genderCategory LIKE '%' || :q || '%'
            OR majorWorksSummary LIKE '%' || :q || '%'
            OR periodNameOdia LIKE '%' || :q || '%'
         ORDER BY birthYearSort ASC

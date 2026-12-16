@@ -68,8 +68,10 @@ class PeriodDetailFragment : Fragment() {
                     }
                 }
                 launch {
-                    vm.repository.getWritersByPeriod(periodId).collect { writers ->
-                        linkedWriters = writers
+                    vm.repository.writersChronological.collect { allWriters ->
+                        linkedWriters = allWriters.filter { w ->
+                            w.periodId == periodId || matchesThematicPeriod(periodId, w)
+                        }
                         currentPeriod?.let { renderPeriod(it) }
                     }
                 }
@@ -129,6 +131,26 @@ class PeriodDetailFragment : Fragment() {
                     )
                 }
             }
+        }
+    }
+
+    private fun matchesThematicPeriod(periodId: String, w: WriterEntity): Boolean {
+        val g = w.primaryGenres
+        return when (periodId) {
+            "padabali_sahitya" -> g.contains("ପଦାବଳୀ")
+            "bhakti_sahitya" -> g.contains("ଭକ୍ତି") || g.contains("ଭଜନ")
+            "santha_sahitya" -> g.contains("ସନ୍ଥ") || g.contains("ମାଳିକା")
+            "bhanja_sahitya" -> w.id in setOf("upendra_bhanja", "dhananjaya_bhanja")
+            "gandhibadi_sahitya" -> g.contains("ଗାନ୍ଧୀବାଦୀ") || w.id in setOf("gopabandhu_das", "acharya_harihar_das", "harekrushna_mahatab", "kalindi_charan_panigrahi", "sarala_devi", "rama_devi")
+            "nabya_sahitya" -> g.contains("ନବ୍ୟ ସାହିତ୍ୟ")
+            "uttara_adhunika" -> g.contains("ଉତ୍ତର")
+            "naribadi_sahitya" -> w.genderCategory.contains("ମହିଳା") || g.contains("ମହିଳା ସାହିତ୍ୟ")
+            "dalita_sahitya" -> g.contains("ଦଳିତ")
+            "adibasi_sahitya" -> g.contains("ଆଦିବାସୀ")
+            "lokasahitya" -> g.contains("ଲୋକସାହିତ୍ୟ")
+            "shishu_sahitya" -> g.contains("ଶିଶୁ ସାହିତ୍ୟ")
+            "ekabinsha_shatabdi", "digital_yuga_sahitya" -> w.eraGroup == "CONTEMPORARY"
+            else -> false
         }
     }
 

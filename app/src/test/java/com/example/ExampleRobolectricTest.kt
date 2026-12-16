@@ -64,7 +64,7 @@ class ExampleRobolectricTest {
             inventory.awaitingVerificationWriters
 
         assertEquals("Expected all 30 literary periods", 30, inventory.totalPeriods)
-        assertTrue("Expected at least 27 individual writers, got $totalWriters", totalWriters >= 27)
+        assertTrue("Expected at least 165 individual writers, got $totalWriters", totalWriters >= 165)
         assertTrue("Expected at least 10 literary works, got ${inventory.totalWorks}", inventory.totalWorks >= 10)
         assertTrue("Expected at least 50 questions, got ${inventory.totalQuestions}", inventory.totalQuestions >= 50)
         assertTrue("Expected at least 30 dictionary words, got ${inventory.totalDictionaryWords}", inventory.totalDictionaryWords >= 30)
@@ -72,6 +72,7 @@ class ExampleRobolectricTest {
         val radhanath = repository.getWriterById("radhanath_ray")
         assertNotNull(radhanath)
         assertEquals("କବିବର ରାଧାନାଥ ରାୟଙ୍କ କୃତି ଓ କୃତିତ୍ୱ", radhanath!!.academicArticleTitle)
+        assertEquals("କବିବର", radhanath.literaryTitle)
         val sections = AcademicUtils.parseArticleSections(radhanath.articleSectionsJson)
         val bioRows = AcademicUtils.parseBiographyTable(radhanath.biographyTableJson)
         val bibItems = AcademicUtils.parseBibliography(radhanath.bibliographyJson)
@@ -80,6 +81,32 @@ class ExampleRobolectricTest {
         assertTrue("Radhanath biography table should be populated", bioRows.size >= 8)
         assertTrue("Radhanath bibliography should be populated", bibItems.size >= 5)
         assertTrue("Radhanath characteristics should be populated", charItems.size >= 4)
+
+        // Verify writers across every major section 1-32 and Parts 3-4
+        val spotCheckIds = listOf(
+            "sarahapa", "luipa", "matsyendranath", "markanda_das", "batsa_das",
+            "madhabi_dasi", "shishu_shankara_das", "brajanath_badajena", "bhakta_salabega",
+            "gourishankar_ray", "laxmikanta_mahapatra", "godabarish_mishra", "annadashankar_ray",
+            "bhagabaticharan_panigrahi", "guruprasad_mohanty", "gayatribala_panda",
+            "kahnucharan_mohanty", "manoranjan_das", "natabar_samantaray", "gopalachandra_praharaj",
+            "dash_benhur", "gokulananda_mohapatra", "faturananda", "mahendra_kumar_mishra",
+            "akhila_nayak", "baishnab_pani", "aswini_kumar_ghosh", "susmita_bagchi"
+        )
+        spotCheckIds.forEach { id ->
+            val w = repository.getWriterById(id)
+            assertNotNull("Expected writer $id to be seeded", w)
+            assertTrue("Writer $id should have non-empty article sections", AcademicUtils.parseArticleSections(w!!.articleSectionsJson).isNotEmpty())
+        }
+
+        // Charyagiti scholarly note check
+        val saraha = repository.getWriterById("sarahapa")!!
+        assertTrue(saraha.modeShortIntro.contains("ପୂର୍ବ ଭାରତୀୟ"))
+
+        // Jnanpith & Titles global search check
+        val jnanpithSearch = repository.globalSearch("ଜ୍ଞାନପୀଠ")
+        assertTrue(jnanpithSearch.writers.size >= 4)
+        assertTrue(repository.globalSearch("ଗଣକବି").writers.any { it.id == "baishnab_pani" })
+        assertTrue(repository.globalSearch("ବିଜ୍ଞାନ ସାହିତ୍ୟ").writers.any { it.id == "gokulananda_mohapatra" })
     }
 
     @Test

@@ -26,7 +26,7 @@ class ContentImporter(
         val existingPeriods = db.literaryPeriodDao().count()
         val existingWriters = db.writerDao().count()
         val existingQuestions = db.questionDao().count()
-        if (existingPeriods >= 30 && existingWriters >= 15 && existingQuestions >= 30) {
+        if (existingPeriods >= 30 && existingWriters >= 160 && existingQuestions >= 30) {
             onProgress(100, "ସ୍ଥାନୀୟ ତଥ୍ୟଭଣ୍ଡାର ପ୍ରସ୍ତୁତ ଅଛି")
             return@withContext
         }
@@ -39,13 +39,17 @@ class ContentImporter(
         onProgress(22, "୩୦ଟି ସାହିତ୍ୟ ଯୁଗ ଓ ଧାରା ସଂରକ୍ଷଣ ହେଉଛି...")
         val periods = parsePeriods(readAssetText("content/literary_periods/periods.json"), verificationDate)
 
-        onProgress(40, "ସ୍ୱତନ୍ତ୍ର ସାହିତ୍ୟିକ ପ୍ରବନ୍ଧଗୁଡ଼ିକ ପଠନ ହେଉଛି...")
+        onProgress(40, "ସ୍ୱତନ୍ତ୍ର ସାହିତ୍ୟିକ ପ୍ରବନ୍ଧ ଓ ବିଭାଗୀୟ କୋଷ ପଠନ ହେଉଛି...")
         val writerFiles = manifestJson.getJSONArray("writerFiles")
-        val writers = mutableListOf<WriterEntity>()
+        val rawDetailedWriters = mutableListOf<WriterEntity>()
         for (i in 0 until writerFiles.length()) {
             val relPath = writerFiles.getString(i)
-            writers.add(parseWriter(readAssetText("content/$relPath"), verificationDate))
+            rawDetailedWriters.add(parseWriter(readAssetText("content/$relPath"), verificationDate))
         }
+        val enrichedDetailedWriters = ComprehensiveCatalogBuilder.enrichExistingWriters(rawDetailedWriters)
+        val detailedIds = enrichedDetailedWriters.map { it.id }.toSet()
+        val catalogWriters = ComprehensiveCatalogBuilder.buildAdditionalWriters(detailedIds)
+        val allWriters = enrichedDetailedWriters + catalogWriters
 
         onProgress(56, "ସାହିତ୍ୟ କୃତି ଓ ମୂଳପାଠ ସଂରକ୍ଷଣ ହେଉଛି...")
         val works = parseWorks(readAssetText("content/literary_works/works.json"), verificationDate)
@@ -65,7 +69,7 @@ class ContentImporter(
         onProgress(92, "Room SQLite ତଥ୍ୟଭଣ୍ଡାରରେ ସଂରକ୍ଷିତ ହେଉଛି...")
         db.withTransaction {
             db.literaryPeriodDao().insertAll(periods)
-            db.writerDao().insertAll(writers)
+            db.writerDao().insertAll(allWriters)
             db.literaryWorkDao().insertAll(works)
             db.originalTextDao().insertAll(originalTexts)
             db.dictionaryDao().insertAll(words)
@@ -82,7 +86,7 @@ class ContentImporter(
                     packageTitleOdia = "ମୂଳ ଓଡ଼ିଆ ସାହିତ୍ୟ କୋଷ (Core Academic Archive)",
                     versionName = contentVersion,
                     installedAt = System.currentTimeMillis(),
-                    writerCount = writers.size,
+                    writerCount = allWriters.size,
                     workCount = works.size,
                     periodCount = periods.size,
                     questionCount = questions.size,
