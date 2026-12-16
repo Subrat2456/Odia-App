@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">ଓଡ଼ିଆ ସାହିତ୍ୟ ଯୁଗ</string>
+    <string name="app_name_english">Odia Sahitya Yuga</string>
+    <string name="app_tagline">ପ୍ରାଚୀନରୁ ଆଧୁନିକ — ଓଡ଼ିଆ ସାହିତ୍ୟର ଏକ ସମ୍ପୂର୍ଣ୍ଣ ଜ୍ଞାନଯାତ୍ରା।</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">ମୁଖ୍ୟପୃଷ୍ଠା</string>
+    <string name="nav_writers">ସାହିତ୍ୟିକ</string>
+    <string name="nav_library">ପାଠାଗାର</string>
+    <string name="nav_exam">ପରୀକ୍ଷା</string>
+    <string name="nav_settings">ସେଟିଂସ୍</string>
+
+    <!-- Common Actions & Content Descriptions -->
+    <string name="cd_back">ପଛକୁ ଫେରନ୍ତୁ</string>
+    <string name="cd_search">ସନ୍ଧାନ କରନ୍ତୁ</string>
+    <string name="cd_bookmark">ବୁକ୍‌ମାର୍କ କରନ୍ତୁ</string>
+    <string name="cd_share">ସେୟାର କରନ୍ତୁ</string>
+    <string name="cd_print">ପ୍ରିଣ୍ଟ କରନ୍ତୁ</string>
+    <string name="cd_pdf">PDF ରପ୍ତାନି କରନ୍ତୁ</string>
+    <string name="cd_tts">ଶ୍ରବଣ ମୋଡ୍ (Text-to-Speech)</string>
+    <string name="cd_reader_settings">ପଠନ ସେଟିଂସ୍</string>
+    <string name="cd_hero_banner">ଓଡ଼ିଆ ତାଳପତ୍ର ପୋଥି ଓ ଐତିହ୍ୟ ଦୃଶ୍ୟ</string>
+    <string name="cd_app_emblem">ଓଡ଼ିଆ ସାହିତ୍ୟ ଯୁଗ ପ୍ରତୀକ</string>
+    <string name="cd_add_note">ନୂତନ ନୋଟ୍ ଯୋଡ଼ନ୍ତୁ</string>
+    <string name="cd_delete">ବିଲୋପ କରନ୍ତୁ</string>
+
+    <!-- Screen Titles -->
+    <string name="title_timeline">ସାହିତ୍ୟ ଯୁଗ ଓ କାଳକ୍ରମ</string>
+    <string name="title_writers">ଓଡ଼ିଆ ସାହିତ୍ୟିକ କୋଷ</string>
+    <string name="title_library">ଡିଜିଟାଲ୍ ପାଠାଗାର</string>
+    <string name="title_exam_hub">ପରୀକ୍ଷା ଓ UGC NET ପ୍ରସ୍ତୁତି</string>
+    <string name="title_settings">ସେଟିଂସ୍ ଓ ପଠନ ଅନୁକୂଳନ</string>
+    <string name="title_dictionary">ଓଡ଼ିଆ ସାହିତ୍ୟ ଅଭିଧାନ</string>
+    <string name="title_grammar">ଓଡ଼ିଆ ବ୍ୟାକରଣ</string>
+    <string name="title_theory">ସାହିତ୍ୟତତ୍ତ୍ୱ ଓ ଗବେଷଣା</string>
+    <string name="title_awards">ଓଡ଼ିଆ ସାହିତ୍ୟ ପୁରସ୍କାର</string>
+    <string name="title_syllabus">ବିଶ୍ୱବିଦ୍ୟାଳୟ ଓ NET ପାଠ୍ୟକ୍ରମ</string>
+    <string name="title_bookmarks">ବୁକ୍‌ମାର୍କ</string>
+    <string name="title_notes">ବ୍ୟକ୍ତିଗତ ଅଧ୍ୟୟନ ନୋଟ୍</string>
+    <string name="title_compare">ସାହିତ୍ୟିକ ତୁଳନା</string>
+    <string name="title_planner">ଅଧ୍ୟୟନ ଯୋଜନା</string>
+    <string name="title_global_search">ସମଗ୍ର ସନ୍ଧାନ</string>
+    <string name="title_history">ପଠନ ଇତିହାସ</string>
+    <string name="title_downloads">ଅଫଲାଇନ୍ ତଥ୍ୟ ଓ ପ୍ୟାକେଜ୍</string>
+    <string name="title_sources">ପ୍ରାମାଣିକ ସନ୍ଦର୍ଭ ଓ ଗ୍ରନ୍ଥସୂଚୀ</string>
+    <string name="title_about">ଆପ୍ ସମ୍ପର୍କରେ</string>
+    <string name="title_word_by_word">ପଦ-ଅନ୍ୱୟ-ଭାବାର୍ଥ ଶିକ୍ଷଣ</string>
+    <string name="title_quiz">ବିଷୟଭିତ୍ତିକ କ୍ୱିଜ୍</string>
+    <string name="title_mock_test">UGC NET Paper-2 ମକ୍ ପରୀକ୍ଷା</string>
+    <string name="title_results">ପରୀକ୍ଷା ଫଳାଫଳ ଓ ବିଶ୍ଳେଷଣ</string>
+
+    <string name="search_hint_global">ସାହିତ୍ୟିକ, କୃତି, ଯୁଗ, ଶବ୍ଦ ବା ପ୍ରଶ୍ନ ଖୋଜନ୍ତୁ (Odia / English)…</string>
+    <string name="no_verified_data">ପ୍ରାମାଣିକ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="empty_results">କୌଣସି ଉପଯୁକ୍ତ ତଥ୍ୟ ମିଳିଲା ନାହିଁ।</string>
+</resources>

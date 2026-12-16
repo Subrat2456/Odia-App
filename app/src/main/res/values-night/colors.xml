@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_primary">#A6C5F7</color>
+    <color name="navy_primary_dark">#7BA8EF</color>
+    <color name="navy_container">#1E355C</color>
+    <color name="on_navy_container">#DCE6F7</color>
+
+    <color name="teal_secondary">#67C5C8</color>
+    <color name="teal_container">#144648</color>
+    <color name="on_teal_container">#C6F1F2</color>
+
+    <color name="gold_accent">#E5B95C</color>
+    <color name="gold_container">#4C370B</color>
+    <color name="on_gold_container">#FBE8BD</color>
+
+    <!-- Dark Surface System (Deep Charcoal) -->
+    <color name="ivory_background">#15181E</color>
+    <color name="ivory_surface">#1E232B</color>
+    <color name="ivory_surface_variant">#272E38</color>
+    <color name="outline_subtle">#363E4A</color>
+    <color name="text_primary">#ECEFF4</color>
+    <color name="text_secondary">#B0B8C5</color>
+</resources>

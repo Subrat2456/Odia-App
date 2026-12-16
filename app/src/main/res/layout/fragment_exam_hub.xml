@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:clipToPadding="false"
+    android:paddingBottom="28dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorSurface"
+            app:title="@string/title_exam_hub"
+            app:titleTextColor="?attr/colorPrimary" />
+
+        <!-- UGC NET Paper 2 Hero Card -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Sahitya.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            app:cardBackgroundColor="@color/navy_primary">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_gold"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="3dp"
+                    android:text="UGC NET Paper-2 (Odia Code 23) • No Negative Marking"
+                    android:textColor="@color/on_gold_container"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/noto_serif_oriya"
+                    android:text="ପୂର୍ଣ୍ଣକାଳୀନ ମକ୍ ପରୀକ୍ଷା (Mock Test)"
+                    android:textColor="@color/white"
+                    android:textSize="21sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingMultiplier="1.3"
+                    android:text="ବହୁବିକଳ୍ପ, କାଳକ୍ରମ, ସ୍ତମ୍ଭ ମିଳନ ଓ ଉକ୍ତି-କାରଣ ପ୍ରଶ୍ନ ସହିତ ପ୍ରଶ୍ନ-ପ୍ୟାଲେଟ୍, ସମୟ ଗଣନା ଓ ବିସ୍ତୃତ ବ୍ୟାଖ୍ୟା।"
+                    android:textColor="#D7E3F7"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStartMockTest"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:minHeight="48dp"
+                    android:text="UGC NET ମକ୍ ପରୀକ୍ଷା ଆରମ୍ଭ କରନ୍ତୁ"
+                    app:backgroundTint="@color/gold_accent" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Exam Modules List -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPracticeQuiz"
+                style="@style/Widget.Sahitya.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/noto_serif_oriya"
+                        android:text="ବିଷୟଭିତ୍ତିକ କ୍ୱିଜ୍ (Practice Quiz)"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="ତୁରନ୍ତ ଉତ୍ତର, ବ୍ୟାଖ୍ୟା ଓ ପ୍ରାମାଣିକ ସନ୍ଦର୍ଭ ସହିତ ଅଭ୍ୟାସ କ୍ୱିଜ୍।"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPyqAndDescriptive"
+                style="@style/Widget.Sahitya.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/noto_serif_oriya"
+                        android:text="PYQ ଓ ଦୀର୍ଘ/ସଂକ୍ଷିପ୍ତ ପ୍ରଶ୍ନୋତ୍ତର (1–20 Marks)"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="UGC NET / SSB ପୂର୍ବବର୍ଷର ପ୍ରଶ୍ନ ଏବଂ +୨, +୩, ଏମ୍.ଏ. ପାଇଁ ୧, ୨, ୫, ୧୦, ୧୫ ଓ ୨୦ ନମ୍ବର ଆଦର୍ଶ ଉତ୍ତର।"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSyllabusHub"
+                style="@style/Widget.Sahitya.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/noto_serif_oriya"
+                        android:text="ପାଠ୍ୟକ୍ରମ (+୨, +୩ CBCS, MA, B.Ed, UGC NET)"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="ପ୍ରତ୍ୟେକ ଏକକ ସହିତ ସମ୍ପୃକ୍ତ ସାହିତ୍ୟ ଯୁଗ ଓ ସାହିତ୍ୟିକଙ୍କ ପ୍ରତ୍ୟକ୍ଷ ସଂଯୋଗ।"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardResultsAnalytics"
+                style="@style/Widget.Sahitya.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/noto_serif_oriya"
+                        android:text="ଫଳାଫଳ ଓ ପ୍ରଦର୍ଶନ ବିଶ୍ଳେଷଣ (Results &amp; Analytics)"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvExamRecentStats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="ଆପଣଙ୍କର ପୂର୍ବ ପରୀକ୍ଷାର ସଠିକତା, ନମ୍ବର ଓ ସମୟ ବିଶ୍ଳେଷଣ ଦେଖନ୍ତୁ।"
+                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

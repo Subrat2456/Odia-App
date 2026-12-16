@@ -1,0 +1,281 @@
+{
+  "awards": [
+    {
+      "id": "jnanpith",
+      "orderIndex": 1,
+      "nameOdia": "ଜ୍ଞାନପୀଠ ପୁରସ୍କାର",
+      "nameEnglish": "Jnanpith Award",
+      "awardingInstitution": "ଭାରତୀୟ ଜ୍ଞାନପୀଠ, ନୂଆଦିଲ୍ଲୀ",
+      "establishedYear": "୧୯୬୧ (ପ୍ରଥମ ପ୍ରଦାନ ୧୯୬୫)",
+      "firstOdiaRecipient": "ଗୋପୀନାଥ ମହାନ୍ତି (୧୯୭୩, 'ମାଟିମଟାଳ' ପାଇଁ)",
+      "historyAndObjective": "ଭାରତର ସର୍ବୋଚ୍ଚ ସାହିତ୍ୟ ସମ୍ମାନ। ଭାରତୀୟ ସମ୍ବିଧାନର ଅଷ୍ଟମ ଅନୁଚ୍ଛେଦରେ ସ୍ୱୀକୃତ ଭାଷାଗୁଡ଼ିକରେ ଅସାଧାରଣ ସାହିତ୍ୟ ସାଧନା ପାଇଁ ଭାରତୀୟ ଜ୍ଞାନପୀଠ ପକ୍ଷରୁ ପ୍ରତିବର୍ଷ ପ୍ରଦାନ କରାଯାଏ। ଓଡ଼ିଆ ଭାଷା ଏପର୍ଯ୍ୟନ୍ତ ଚାରି ଜଣ ଜ୍ଞାନପୀଠ ବିଜେତା ଲାଭ କରିଛି।",
+      "officialReference": "ଭାରତୀୟ ଜ୍ଞାନପୀଠ ଆନୁଷ୍ଠାନିକ ତାଲିକା ଓ ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ତଥ୍ୟ"
+    },
+    {
+      "id": "sahitya_akademi",
+      "orderIndex": 2,
+      "nameOdia": "କେନ୍ଦ୍ର ସାହିତ୍ୟ ଏକାଡେମୀ ପୁରସ୍କାର",
+      "nameEnglish": "Sahitya Akademi Award",
+      "awardingInstitution": "ସାହିତ୍ୟ ଏକାଡେମୀ, ନୂଆଦିଲ୍ଲୀ",
+      "establishedYear": "୧୯୫୪ (ପ୍ରଥମ ପ୍ରଦାନ ୧୯୫୫)",
+      "firstOdiaRecipient": "ଗୋପୀନାଥ ମହାନ୍ତି (୧୯୫୫, 'ଅମୃତର ସନ୍ତାନ' ଉପନ୍ୟାସ)",
+      "historyAndObjective": "ଭାରତ ସରକାରଙ୍କ ସ୍ୱାୟତ୍ତଶାସିତ ଜାତୀୟ ସାହିତ୍ୟ ପ୍ରତିଷ୍ଠାନ 'ସାହିତ୍ୟ ଏକାଡେମୀ' ଦ୍ୱାରା ପ୍ରତିବର୍ଷ ଓଡ଼ିଆ ସମେତ ୨୪ଟି ଭାରତୀୟ ଭାଷାର ଶ୍ରେଷ୍ଠ କୃତି ପାଇଁ ଏହି ସମ୍ମାନଜନକ ପୁରସ୍କାର ପ୍ରଦାନ କରାଯାଏ।",
+      "officialReference": "Sahitya Akademi Official Awards Registry (sahitya-akademi.gov.in)"
+    },
+    {
+      "id": "atibadi_jagannath",
+      "orderIndex": 3,
+      "nameOdia": "ଅତିବଡ଼ୀ ଜଗନ୍ନାଥ ଦାସ ସମ୍ମାନ",
+      "nameEnglish": "Atibadi Jagannath Das Samman",
+      "awardingInstitution": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ, ଭୁବନେଶ୍ୱର",
+      "establishedYear": "୧୯୯୩",
+      "firstOdiaRecipient": "ରାଧାମୋହନ ଗଡ଼ନାୟକ (୧୯୯୩)",
+      "historyAndObjective": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ଦ୍ୱାରା ପ୍ରଦତ୍ତ ଓଡ଼ିଶାର ସର୍ବୋଚ୍ଚ ଆଜୀବନ ସାହିତ୍ୟ ସାଧନା ସମ୍ମାନ। ପଞ୍ଚସଖା କବି ଅତିବଡ଼ୀ ଜଗନ୍ନାଥ ଦାସଙ୍କ ସ୍ମୃତିରେ ଏହି ସମ୍ମାନ ପ୍ରତିଷ୍ଠିତ।",
+      "officialReference": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ଆନୁଷ୍ଠାନିକ ପୁରସ୍କାର ବିବରଣୀ"
+    },
+    {
+      "id": "saraswati_samman",
+      "orderIndex": 4,
+      "nameOdia": "ସରସ୍ୱତୀ ସମ୍ମାନ",
+      "nameEnglish": "Saraswati Samman",
+      "awardingInstitution": "କେ.କେ. ବିର୍ଲା ଫାଉଣ୍ଡେସନ୍, ନୂଆଦିଲ୍ଲୀ",
+      "establishedYear": "୧୯୯୧",
+      "firstOdiaRecipient": "ରମାକାନ୍ତ ରଥ (୧୯୯୨, 'ଶ୍ରୀରାଧା' କାବ୍ୟ)",
+      "historyAndObjective": "ଗତ ଦଶ ବର୍ଷ ମଧ୍ୟରେ ପ୍ରକାଶିତ ଭାରତୀୟ ଭାଷାର ସର୍ବୋତ୍କୃଷ୍ଟ ଗଦ୍ୟ ବା ପଦ୍ୟ ସାହିତ୍ୟ କୃତି ପାଇଁ କେ.କେ. ବିର୍ଲା ଫାଉଣ୍ଡେସନ୍ ପକ୍ଷରୁ ଏହି ଜାତୀୟ ସମ୍ମାନ ପ୍ରଦାନ କରାଯାଏ।",
+      "officialReference": "K. K. Birla Foundation Records"
+    },
+    {
+      "id": "moortidevi",
+      "orderIndex": 5,
+      "nameOdia": "ମୂର୍ତ୍ତିଦେବୀ ପୁରସ୍କାର",
+      "nameEnglish": "Moortidevi Award",
+      "awardingInstitution": "ଭାରତୀୟ ଜ୍ଞାନପୀଠ, ନୂଆଦିଲ୍ଲୀ",
+      "establishedYear": "୧୯୮୩",
+      "firstOdiaRecipient": "ପ୍ରତିଭା ରାୟ (୧୯୯୧, 'ଯାଜ୍ଞସେନୀ' — ପ୍ରଥମ ଭାରତୀୟ ମହିଳା ବିଜେତା)",
+      "historyAndObjective": "ଭାରତୀୟ ଦର୍ଶନ, ସଂସ୍କୃତି ଓ ଶାଶ୍ୱତ ମାନବୀୟ ମୂଲ୍ୟବୋଧକୁ ଉଜ୍ଜୀବିତ କରୁଥିବା ଶ୍ରେଷ୍ଠ ସାହିତ୍ୟ କୃତି ପାଇଁ ଭାରତୀୟ ଜ୍ଞାନପୀଠ ଦ୍ୱାରା ପ୍ରଦାନ କରାଯାଏ।",
+      "officialReference": "Bharatiya Jnanpith Moortidevi Archive"
+    },
+    {
+      "id": "sarala_award",
+      "orderIndex": 6,
+      "nameOdia": "ଶାରଳା ପୁରସ୍କାର",
+      "nameEnglish": "Sarala Puraskar",
+      "awardingInstitution": "ଇମ୍ଫା ଚାରିଟେବଲ୍ ଟ୍ରଷ୍ଟ (IMPaCT), ଭୁବନେଶ୍ୱର",
+      "establishedYear": "୧୯୮୦",
+      "firstOdiaRecipient": "ସୁରେନ୍ଦ୍ର ମହାନ୍ତି (୧୯୮୦, 'ନୀଳଶୈଳ')",
+      "historyAndObjective": "ଆଦିକବି ସାରଳା ଦାସଙ୍କ ନାମରେ ପ୍ରତିଷ୍ଠିତ ଓଡ଼ିଶାର ଅନ୍ୟତମ ଶ୍ରେଷ୍ଠ ବେସରକାରୀ ସାହିତ୍ୟ ସମ୍ମାନ।",
+      "officialReference": "IMPaCT Sarala Award Official Records"
+    },
+    {
+      "id": "odisha_sahitya_akademi",
+      "orderIndex": 7,
+      "nameOdia": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ପୁରସ୍କାର",
+      "nameEnglish": "Odisha Sahitya Akademi Award",
+      "awardingInstitution": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ, ଭୁବନେଶ୍ୱର",
+      "establishedYear": "୧୯୫୭ (ଏକାଡେମୀ ପ୍ରତିଷ୍ଠା)",
+      "firstOdiaRecipient": "ଉପନ୍ୟାସ, କବିତା, କ୍ଷୁଦ୍ରଗଳ୍ପ, ନାଟକ, ପ୍ରବନ୍ଧ, ଜୀବନୀ, ଅନୁବାଦ ଓ ଶିଶୁ ସାହିତ୍ୟ ଆଦି ବିଭିନ୍ନ ବିଭାଗରେ ପ୍ରଦତ୍ତ",
+      "historyAndObjective": "ଓଡ଼ିଶା ରାଜ୍ୟର ବିଭିନ୍ନ ସାହିତ୍ୟ ବିଭାଗରେ ଶ୍ରେଷ୍ଠ ପୁସ୍ତକଗୁଡ଼ିକୁ ଚିହ୍ନଟ କରି ସମ୍ମାନିତ କରିବା ପାଇଁ ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ଏହି ପୁରସ୍କାର ପ୍ରଦାନ କରେ।",
+      "officialReference": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ପ୍ରକାଶନ ଓ ୱେବ୍ ଅଭିଲେଖ"
+    }
+  ],
+  "recipients": [
+    {
+      "id": "rec_jnan_1973",
+      "awardId": "jnanpith",
+      "awardYear": 1973,
+      "recipientNameOdia": "ଗୋପୀନାଥ ମହାନ୍ତି",
+      "recipientNameEnglish": "Gopinath Mohanty",
+      "awardedWorkOdia": "ମାଟିମଟାଳ (ଉପନ୍ୟାସ)",
+      "linkedWriterId": "gopinath_mohanty"
+    },
+    {
+      "id": "rec_jnan_1986",
+      "awardId": "jnanpith",
+      "awardYear": 1986,
+      "recipientNameOdia": "ସଚ୍ଚିଦାନନ୍ଦ ରାଉତରାୟ",
+      "recipientNameEnglish": "Sachidananda Routray",
+      "awardedWorkOdia": "ସାମଗ୍ରିକ ଓଡ଼ିଆ ସାହିତ୍ୟ ଅବଦାନ",
+      "linkedWriterId": "sachidananda_routray"
+    },
+    {
+      "id": "rec_jnan_1993",
+      "awardId": "jnanpith",
+      "awardYear": 1993,
+      "recipientNameOdia": "ସୀତାକାନ୍ତ ମହାପାତ୍ର",
+      "recipientNameEnglish": "Sitakanta Mahapatra",
+      "awardedWorkOdia": "ସାମଗ୍ରିକ ଓଡ଼ିଆ ସାହିତ୍ୟ ଅବଦାନ",
+      "linkedWriterId": "sitakanta_mahapatra"
+    },
+    {
+      "id": "rec_jnan_2011",
+      "awardId": "jnanpith",
+      "awardYear": 2011,
+      "recipientNameOdia": "ପ୍ରତିଭା ରାୟ",
+      "recipientNameEnglish": "Pratibha Ray",
+      "awardedWorkOdia": "ସାମଗ୍ରିକ ଓଡ଼ିଆ ସାହିତ୍ୟ ଅବଦାନ",
+      "linkedWriterId": "pratibha_ray"
+    },
+    {
+      "id": "rec_sa_1955",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1955,
+      "recipientNameOdia": "ଗୋପୀନାଥ ମହାନ୍ତି",
+      "recipientNameEnglish": "Gopinath Mohanty",
+      "awardedWorkOdia": "ଅମୃତର ସନ୍ତାନ (ଉପନ୍ୟାସ)",
+      "linkedWriterId": "gopinath_mohanty"
+    },
+    {
+      "id": "rec_sa_1963",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1963,
+      "recipientNameOdia": "ସଚ୍ଚିଦାନନ୍ଦ ରାଉତରାୟ",
+      "recipientNameEnglish": "Sachidananda Routray",
+      "awardedWorkOdia": "କବିତା-୧୯୬୨ (କବିତା ସଙ୍କଳନ)",
+      "linkedWriterId": "sachidananda_routray"
+    },
+    {
+      "id": "rec_sa_1964",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1964,
+      "recipientNameOdia": "ପଣ୍ଡିତ ନୀଳକଣ୍ଠ ଦାସ",
+      "recipientNameEnglish": "Nilakantha Das",
+      "awardedWorkOdia": "ଆତ୍ମଜୀବନୀ",
+      "linkedWriterId": "nilakantha_das"
+    },
+    {
+      "id": "rec_sa_1969",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1969,
+      "recipientNameOdia": "ସୁରେନ୍ଦ୍ର ମହାନ୍ତି",
+      "recipientNameEnglish": "Surendra Mohanty",
+      "awardedWorkOdia": "ନୀଳଶୈଳ (ଐତିହାସିକ ଉପନ୍ୟାସ)",
+      "linkedWriterId": "surendra_mohanty"
+    },
+    {
+      "id": "rec_sa_1972",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1972,
+      "recipientNameOdia": "ମନୋଜ ଦାସ",
+      "recipientNameEnglish": "Manoj Das",
+      "awardedWorkOdia": "ମନୋଜ ଦାସଙ୍କ କଥା ଓ କାହାଣୀ",
+      "linkedWriterId": "manoj_das"
+    },
+    {
+      "id": "rec_sa_1974",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1974,
+      "recipientNameOdia": "ସୀତାକାନ୍ତ ମହାପାତ୍ର",
+      "recipientNameEnglish": "Sitakanta Mahapatra",
+      "awardedWorkOdia": "ଶବ୍ଦର ଆକାଶ (କବିତା)",
+      "linkedWriterId": "sitakanta_mahapatra"
+    },
+    {
+      "id": "rec_sa_1977",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1977,
+      "recipientNameOdia": "ରମାକାନ୍ତ ରଥ",
+      "recipientNameEnglish": "Ramakanta Rath",
+      "awardedWorkOdia": "ସପ୍ତମ ଋତୁ (କବିତା)",
+      "linkedWriterId": "ramakanta_rath"
+    },
+    {
+      "id": "rec_sa_1990",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1990,
+      "recipientNameOdia": "ବୀଣାପାଣି ମହାନ୍ତି",
+      "recipientNameEnglish": "Binapani Mohanty",
+      "awardedWorkOdia": "ପାଟଦେଇ (କ୍ଷୁଦ୍ରଗଳ୍ପ ସଙ୍କଳନ)",
+      "linkedWriterId": "binapani_mohanty"
+    },
+    {
+      "id": "rec_sa_2000",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2000,
+      "recipientNameOdia": "ପ୍ରତିଭା ରାୟ",
+      "recipientNameEnglish": "Pratibha Ray",
+      "awardedWorkOdia": "ଉଲ୍ଲଂଘନ (କ୍ଷୁଦ୍ରଗଳ୍ପ ସଙ୍କଳନ)",
+      "linkedWriterId": "pratibha_ray"
+    },
+    {
+      "id": "rec_saraswati_1992",
+      "awardId": "saraswati_samman",
+      "awardYear": 1992,
+      "recipientNameOdia": "ରମାକାନ୍ତ ରଥ",
+      "recipientNameEnglish": "Ramakanta Rath",
+      "awardedWorkOdia": "ଶ୍ରୀରାଧା (ଦୀର୍ଘ କବିତା)",
+      "linkedWriterId": "ramakanta_rath"
+    },
+    {
+      "id": "rec_saraswati_2000",
+      "awardId": "saraswati_samman",
+      "awardYear": 2000,
+      "recipientNameOdia": "ମନୋଜ ଦାସ",
+      "recipientNameEnglish": "Manoj Das",
+      "awardedWorkOdia": "ଅମୃତ ଫଳ (ଉପନ୍ୟାସ)",
+      "linkedWriterId": "manoj_das"
+    },
+    {
+      "id": "rec_moorti_1991",
+      "awardId": "moortidevi",
+      "awardYear": 1991,
+      "recipientNameOdia": "ପ୍ରତିଭା ରାୟ",
+      "recipientNameEnglish": "Pratibha Ray",
+      "awardedWorkOdia": "ଯାଜ୍ଞସେନୀ (ଉପନ୍ୟାସ)",
+      "linkedWriterId": "pratibha_ray"
+    },
+    {
+      "id": "rec_sarala_1980",
+      "awardId": "sarala_award",
+      "awardYear": 1980,
+      "recipientNameOdia": "ସୁରେନ୍ଦ୍ର ମହାନ୍ତି",
+      "recipientNameEnglish": "Surendra Mohanty",
+      "awardedWorkOdia": "ନୀଳଶୈଳ",
+      "linkedWriterId": "surendra_mohanty"
+    },
+    {
+      "id": "rec_sarala_1984",
+      "awardId": "sarala_award",
+      "awardYear": 1984,
+      "recipientNameOdia": "ରମାକାନ୍ତ ରଥ",
+      "recipientNameEnglish": "Ramakanta Rath",
+      "awardedWorkOdia": "ସଚିତ୍ର ଅନ୍ଧାର",
+      "linkedWriterId": "ramakanta_rath"
+    },
+    {
+      "id": "rec_sarala_1985",
+      "awardId": "sarala_award",
+      "awardYear": 1985,
+      "recipientNameOdia": "ପ୍ରତିଭା ରାୟ",
+      "recipientNameEnglish": "Pratibha Ray",
+      "awardedWorkOdia": "ଯାଜ୍ଞସେନୀ",
+      "linkedWriterId": "pratibha_ray"
+    },
+    {
+      "id": "rec_sarala_1990",
+      "awardId": "sarala_award",
+      "awardYear": 1990,
+      "recipientNameOdia": "ବୀଣାପାଣି ମହାନ୍ତି",
+      "recipientNameEnglish": "Binapani Mohanty",
+      "awardedWorkOdia": "ପାଟଦେଇ",
+      "linkedWriterId": "binapani_mohanty"
+    },
+    {
+      "id": "rec_atibadi_2018",
+      "awardId": "atibadi_jagannath",
+      "awardYear": 2018,
+      "recipientNameOdia": "ରମାକାନ୍ତ ରଥ",
+      "recipientNameEnglish": "Ramakanta Rath",
+      "awardedWorkOdia": "ଆଜୀବନ ସାହିତ୍ୟ ସାଧନା",
+      "linkedWriterId": "ramakanta_rath"
+    },
+    {
+      "id": "rec_atibadi_2020",
+      "awardId": "atibadi_jagannath",
+      "awardYear": 2020,
+      "recipientNameOdia": "ବୀଣାପାଣି ମହାନ୍ତି",
+      "recipientNameEnglish": "Binapani Mohanty",
+      "awardedWorkOdia": "ଆଜୀବନ ସାହିତ୍ୟ ସାଧନା",
+      "linkedWriterId": "binapani_mohanty"
+    }
+  ]
+}

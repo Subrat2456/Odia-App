@@ -1,0 +1,6 @@
+{
+  "name": "ଓଡ଼ିଆ ସାହିତ୍ୟ ଯୁଗ",
+  "description": "Odia Sahitya Yuga — Complete offline-first Odia literature encyclopedia, literary periods, writers, original text reader, grammar, literary theory, and UGC NET examination preparation app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

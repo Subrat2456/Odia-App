@@ -1,0 +1,139 @@
+package com.subrat.odiasahityayuga.ui.periods
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.os.bundleOf
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
+import com.example.R
+import com.example.databinding.FragmentDetailScrollBinding
+import com.subrat.odiasahityayuga.adapters.AcademicSectionInflater
+import com.subrat.odiasahityayuga.data.entities.LiteraryPeriodEntity
+import com.subrat.odiasahityayuga.data.entities.WriterEntity
+import com.subrat.odiasahityayuga.utils.AcademicUtils
+import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
+import kotlinx.coroutines.launch
+
+class PeriodDetailFragment : Fragment() {
+
+    private var _binding: FragmentDetailScrollBinding? = null
+    private val binding get() = _binding!!
+    private val vm: SahityaMainViewModel by activityViewModels()
+
+    private var currentPeriod: LiteraryPeriodEntity? = null
+    private var isBookmarked = false
+    private var linkedWriters: List<WriterEntity> = emptyList()
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentDetailScrollBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val periodId = arguments?.getString("periodId").orEmpty()
+        binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+
+        binding.btnPrimaryAction.visibility = View.VISIBLE
+        binding.btnPrimaryAction.text = "ପାଠକ ମୋଡ୍"
+        binding.btnSecondaryAction.visibility = View.VISIBLE
+
+        binding.btnPrimaryAction.setOnClickListener {
+            if (periodId.isNotBlank()) {
+                findNavController().navigate(
+                    R.id.readerFragment,
+                    bundleOf("itemType" to "PERIOD", "itemId" to periodId)
+                )
+            }
+        }
+        binding.btnSecondaryAction.setOnClickListener {
+            val p = currentPeriod ?: return@setOnClickListener
+            vm.toggleBookmark("PERIOD", p.id, p.nameOdia, p.timeRangeOdia, isBookmarked)
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    vm.repository.observePeriod(periodId).collect { period ->
+                        if (period != null) {
+                            currentPeriod = period
+                            renderPeriod(period)
+                        }
+                    }
+                }
+                launch {
+                    vm.repository.getWritersByPeriod(periodId).collect { writers ->
+                        linkedWriters = writers
+                        currentPeriod?.let { renderPeriod(it) }
+                    }
+                }
+                launch {
+                    vm.repository.isBookmarked("PERIOD", periodId).collect { bm ->
+                        isBookmarked = bm
+                        binding.btnSecondaryAction.text = if (bm) "ସାଇତା ହୋଇଛି" else "ବୁକ୍‌ମାର୍କ"
+                        binding.btnSecondaryAction.setIconResource(
+                            if (bm) R.drawable.ic_bookmark else R.drawable.ic_bookmark_border
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun renderPeriod(p: LiteraryPeriodEntity) {
+        binding.toolbar.title = p.nameOdia
+        binding.tvDetailBadge.text =
+            "କ୍ରମ ${AcademicUtils.toOdiaDigits(p.orderIndex)} • ${p.categoryLabelOdia}"
+        binding.tvDetailTitle.text = p.nameOdia
+        binding.tvDetailSubtitle.text = "${p.nameEnglish} • ସମୟସୀମା: ${p.timeRangeOdia}"
+
+        binding.sectionsContainer.removeAllViews()
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧. ସଂକ୍ଷିପ୍ତ ପରିଚୟ", p.summaryOdia)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୨. ଐତିହାସିକ ପୃଷ୍ଠଭୂମି", p.historicalBackground)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୩. ସାମାଜିକ ଅବସ୍ଥା", p.socialConditions)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୪. ରାଜନୈତିକ ପୃଷ୍ଠଭୂମି", p.politicalBackground)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୫. ଧାର୍ମିକ ଓ ଦାର୍ଶନିକ ପ୍ରଭାବ", p.religiousInfluences)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୬. ସାହିତ୍ୟିକ ବୈଶିଷ୍ଟ୍ୟ", p.literaryCharacteristics)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୭. ଭାଷା ଓ ଶୈଳୀ", p.languageStyle)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୮. ପ୍ରମୁଖ ସାହିତ୍ୟିକ ଓ କୃତି", "${p.majorWritersSummary}\n\nପ୍ରମୁଖ କୃତି: ${p.majorWorksSummary}")
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୯. ସାହିତ୍ୟିକ ଆନ୍ଦୋଳନ ଓ ଧାରା", p.literaryMovementsNote)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧୦. ଓଡ଼ିଆ ସାହିତ୍ୟକୁ ଅବଦାନ", p.contributions)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧୧. ସୀମାବଦ୍ଧତା", p.limitations)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧୨. ଯୁଗବିଭାଜନ ଉପରେ ଗବେଷକଙ୍କ ମତଭେଦ", p.scholarlyDebates)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧୩. ପରୀକ୍ଷା ଉପଯୋଗୀ ବିନ୍ଦୁ (UGC NET / University)", p.examNotes)
+        AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧୪. ଗବେଷଣା ସନ୍ଦର୍ଭ", p.referencesText)
+
+        if (linkedWriters.isNotEmpty()) {
+            AcademicSectionInflater.addSectionBlock(
+                binding.sectionsContainer,
+                "ଏହି ଯୁଗର ସ୍ୱତନ୍ତ୍ର ସାହିତ୍ୟିକ ପ୍ରବନ୍ଧ (${AcademicUtils.toOdiaDigits(linkedWriters.size)})",
+                "ପ୍ରତ୍ୟେକ ସାହିତ୍ୟିକଙ୍କ ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବନ୍ଧ ପଢ଼ିବା ପାଇଁ ନିମ୍ନରେ କ୍ଲିକ୍ କରନ୍ତୁ:"
+            )
+            linkedWriters.forEach { w ->
+                AcademicSectionInflater.addSimpleClickableCard(
+                    container = binding.sectionsContainer,
+                    badge = w.literaryTitle.takeIf { it != "ପ୍ରାମାଣିକ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ" } ?: w.eraGroup,
+                    title = w.nameOdia,
+                    subtitle = "${w.nameEnglish} • ${w.lifespanOdia}",
+                    body = w.majorWorksSummary
+                ) {
+                    findNavController().navigate(
+                        R.id.writerProfileFragment,
+                        bundleOf("writerId" to w.id)
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

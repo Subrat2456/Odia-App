@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:clipToPadding="false"
+    android:paddingBottom="28dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorSurface"
+            app:title="@string/title_settings"
+            app:titleTextColor="?attr/colorPrimary" />
+
+        <!-- Reading Theme Card -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Sahitya.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/noto_serif_oriya"
+                    android:text="ପଠନ ଓ ଆପ୍ ଥିମ୍ (Theme Mode)"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupThemeMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipThemeLight"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ଆଲୋକ (Ivory)" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipThemeSepia"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ସେପିଆ (Sepia)" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipThemeDark"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ଅନ୍ଧାର (Dark)" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipThemeAmoled"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="AMOLED Black" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/noto_serif_oriya"
+                    android:text="ଓଡ଼ିଆ ଫଣ୍ଟ ଶୈଳୀ (Odia Font Family)"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupFontFamily"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFontSans"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Noto Sans Oriya" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFontSerif"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Noto Serif Oriya" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFontSystem"
+                        style="@style/Widget.Sahitya.Chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="System" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView
+                    android:id="@+id/tvFontSizeValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="ଅକ୍ଷର ଆକାର: 17 sp"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderFontSize"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stepSize="1.0"
+                    android:value="17.0"
+                    android:valueFrom="12.0"
+                    android:valueTo="36.0" />
+
+                <TextView
+                    android:id="@+id/tvLineSpacingValue"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="ଧାଡ଼ି ବ୍ୟବଧାନ: 1.45x"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textSize="14sp" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderLineSpacing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stepSize="0.05"
+                    android:value="1.45"
+                    android:valueFrom="1.15"
+                    android:valueTo="2.0" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchBilingual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:text="ଦ୍ୱିଭାଷୀ ଉପଶୀର୍ଷକ (Odia + English Subtitles)" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Data Backup & App Links -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportUserBackup"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
+                android:text="ବ୍ୟକ୍ତିଗତ ନୋଟ୍ ଓ ବୁକ୍‌ମାର୍କ ବ୍ୟାକ୍‌ଅପ୍ (Export JSON)" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenDownloads"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
+                android:text="ଅଫଲାଇନ୍ ତଥ୍ୟ ସୂଚୀ ଓ ପ୍ୟାକେଜ୍ ଆମଦାନୀ" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenSources"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginBottom="10dp"
+                android:text="ପ୍ରାମାଣିକ ସନ୍ଦର୍ଭ ଓ ଗ୍ରନ୍ଥସୂଚୀ (Sources)" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenAbout"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:text="ଆପ୍ ସମ୍ପର୍କରେ, ଗୋପନୀୟତା ଓ କପିରାଇଟ୍ ନୀତି" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

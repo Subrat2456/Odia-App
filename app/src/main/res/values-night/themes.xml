@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OdiaSahityaYuga" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_primary</item>
+        <item name="colorOnPrimary">#0A1A33</item>
+        <item name="colorPrimaryContainer">@color/navy_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_navy_container</item>
+
+        <item name="colorSecondary">@color/teal_secondary</item>
+        <item name="colorOnSecondary">#062527</item>
+        <item name="colorSecondaryContainer">@color/teal_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_teal_container</item>
+
+        <item name="colorTertiary">@color/gold_accent</item>
+        <item name="colorOnTertiary">#2E1E00</item>
+        <item name="colorTertiaryContainer">@color/gold_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_gold_container</item>
+
+        <item name="android:colorBackground">@color/ivory_background</item>
+        <item name="colorSurface">@color/ivory_surface</item>
+        <item name="colorSurfaceVariant">@color/ivory_surface_variant</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline_subtle</item>
+
+        <item name="android:fontFamily">@font/noto_sans_oriya</item>
+        <item name="fontFamily">@font/noto_sans_oriya</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

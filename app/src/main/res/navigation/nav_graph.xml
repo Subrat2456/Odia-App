@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.subrat.odiasahityayuga.ui.splash.SplashFragment"
+        android:label="@string/app_name" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.subrat.odiasahityayuga.ui.home.HomeFragment"
+        android:label="@string/nav_home" />
+
+    <fragment
+        android:id="@+id/timelineFragment"
+        android:name="com.subrat.odiasahityayuga.ui.periods.TimelineFragment"
+        android:label="@string/title_timeline" />
+
+    <fragment
+        android:id="@+id/periodDetailFragment"
+        android:name="com.subrat.odiasahityayuga.ui.periods.PeriodDetailFragment"
+        android:label="@string/title_timeline">
+        <argument
+            android:name="periodId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/writersListFragment"
+        android:name="com.subrat.odiasahityayuga.ui.writers.WritersListFragment"
+        android:label="@string/title_writers">
+        <argument
+            android:name="periodId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/writerProfileFragment"
+        android:name="com.subrat.odiasahityayuga.ui.writers.WriterProfileFragment"
+        android:label="@string/title_writers">
+        <argument
+            android:name="writerId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/writerWorksFragment"
+        android:name="com.subrat.odiasahityayuga.ui.works.WriterWorksFragment"
+        android:label="@string/title_library">
+        <argument
+            android:name="writerId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/workDetailFragment"
+        android:name="com.subrat.odiasahityayuga.ui.works.WorkDetailFragment"
+        android:label="@string/title_library">
+        <argument
+            android:name="workId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/readerFragment"
+        android:name="com.subrat.odiasahityayuga.ui.reader.ReaderFragment"
+        android:label="@string/app_name">
+        <argument
+            android:name="itemType"
+            app:argType="string" />
+        <argument
+            android:name="itemId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/wordByWordFragment"
+        android:name="com.subrat.odiasahityayuga.ui.reader.WordByWordFragment"
+        android:label="@string/title_word_by_word">
+        <argument
+            android:name="workId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dictionaryFragment"
+        android:name="com.subrat.odiasahityayuga.ui.library.DictionaryFragment"
+        android:label="@string/title_dictionary">
+        <argument
+            android:name="initialQuery"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/grammarFragment"
+        android:name="com.subrat.odiasahityayuga.ui.library.GrammarFragment"
+        android:label="@string/title_grammar" />
+
+    <fragment
+        android:id="@+id/theoryFragment"
+        android:name="com.subrat.odiasahityayuga.ui.library.TheoryFragment"
+        android:label="@string/title_theory" />
+
+    <fragment
+        android:id="@+id/awardsFragment"
+        android:name="com.subrat.odiasahityayuga.ui.library.AwardsFragment"
+        android:label="@string/title_awards" />
+
+    <fragment
+        android:id="@+id/syllabusFragment"
+        android:name="com.subrat.odiasahityayuga.ui.library.SyllabusFragment"
+        android:label="@string/title_syllabus" />
+
+    <fragment
+        android:id="@+id/examHubFragment"
+        android:name="com.subrat.odiasahityayuga.ui.exam.ExamHubFragment"
+        android:label="@string/title_exam_hub" />
+
+    <fragment
+        android:id="@+id/pyqBankFragment"
+        android:name="com.subrat.odiasahityayuga.ui.exam.PyqBankFragment"
+        android:label="@string/title_exam_hub" />
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.subrat.odiasahityayuga.ui.exam.QuizFragment"
+        android:label="@string/title_quiz">
+        <argument
+            android:name="subjectFilter"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/mockTestFragment"
+        android:name="com.subrat.odiasahityayuga.ui.exam.MockTestFragment"
+        android:label="@string/title_mock_test" />
+
+    <fragment
+        android:id="@+id/resultsAnalyticsFragment"
+        android:name="com.subrat.odiasahityayuga.ui.exam.ResultsAnalyticsFragment"
+        android:label="@string/title_results">
+        <argument
+            android:name="latestResultId"
+            android:defaultValue="-1L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/libraryFragment"
+        android:name="com.subrat.odiasahityayuga.ui.library.LibraryFragment"
+        android:label="@string/title_library" />
+
+    <fragment
+        android:id="@+id/bookmarksFragment"
+        android:name="com.subrat.odiasahityayuga.ui.tools.BookmarksFragment"
+        android:label="@string/title_bookmarks" />
+
+    <fragment
+        android:id="@+id/notesFragment"
+        android:name="com.subrat.odiasahityayuga.ui.tools.NotesFragment"
+        android:label="@string/title_notes">
+        <argument
+            android:name="linkedType"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="linkedId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/compareWritersFragment"
+        android:name="com.subrat.odiasahityayuga.ui.tools.CompareWritersFragment"
+        android:label="@string/title_compare">
+        <argument
+            android:name="writerAId"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="writerBId"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/studyPlannerFragment"
+        android:name="com.subrat.odiasahityayuga.ui.tools.StudyPlannerFragment"
+        android:label="@string/title_planner" />
+
+    <fragment
+        android:id="@+id/globalSearchFragment"
+        android:name="com.subrat.odiasahityayuga.ui.search.GlobalSearchFragment"
+        android:label="@string/title_global_search">
+        <argument
+            android:name="initialQuery"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/readingHistoryFragment"
+        android:name="com.subrat.odiasahityayuga.ui.tools.ReadingHistoryFragment"
+        android:label="@string/title_history" />
+
+    <fragment
+        android:id="@+id/downloadsContentFragment"
+        android:name="com.subrat.odiasahityayuga.ui.tools.DownloadsContentFragment"
+        android:label="@string/title_downloads" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.subrat.odiasahityayuga.ui.settings.SettingsFragment"
+        android:label="@string/title_settings" />
+
+    <fragment
+        android:id="@+id/sourcesReferencesFragment"
+        android:name="com.subrat.odiasahityayuga.ui.settings.SourcesReferencesFragment"
+        android:label="@string/title_sources" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.subrat.odiasahityayuga.ui.settings.AboutFragment"
+        android:label="@string/title_about" />
+
+</navigation>

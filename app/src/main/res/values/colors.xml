@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Academic Heritage Palette — Deep Navy, Muted Teal, Heritage Gold, Warm Ivory -->
+    <color name="navy_primary">#13294B</color>
+    <color name="navy_primary_dark">#0B1A33</color>
+    <color name="navy_container">#DCE6F7</color>
+    <color name="on_navy_container">#0C1F3C</color>
+
+    <color name="teal_secondary">#1F6B6E</color>
+    <color name="teal_container">#D3EFEF</color>
+    <color name="on_teal_container">#0A3335</color>
+
+    <color name="gold_accent">#C4922B</color>
+    <color name="gold_container">#FAF0D7</color>
+    <color name="on_gold_container">#4B3404</color>
+
+    <!-- Light Surface System (Warm Ivory) -->
+    <color name="ivory_background">#FBF8F1</color>
+    <color name="ivory_surface">#FFFFFF</color>
+    <color name="ivory_surface_variant">#F2ECE0</color>
+    <color name="outline_subtle">#DDD5C7</color>
+    <color name="text_primary">#1B2230</color>
+    <color name="text_secondary">#515B6C</color>
+
+    <!-- Reader Modes -->
+    <color name="reader_light_bg">#FBF8F1</color>
+    <color name="reader_light_text">#1B2230</color>
+    <color name="reader_sepia_bg">#F4ECD8</color>
+    <color name="reader_sepia_text">#3B2E1E</color>
+    <color name="reader_dark_bg">#15181E</color>
+    <color name="reader_dark_text">#E7E9EE</color>
+    <color name="reader_amoled_bg">#000000</color>
+    <color name="reader_amoled_text">#F0F2F5</color>
+
+    <!-- Semantic Status -->
+    <color name="status_correct">#1F7A4D</color>
+    <color name="status_wrong">#B3261E</color>
+    <color name="status_review">#B87B14</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
