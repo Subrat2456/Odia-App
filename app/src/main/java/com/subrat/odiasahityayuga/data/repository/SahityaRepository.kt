@@ -148,19 +148,40 @@ class SahityaRepository(
     val allReferences: Flow<List<ReferenceSourceEntity>> = db.userStudyDao().getAllReferences()
     val allContentVersions: Flow<List<ContentVersionEntity>> = db.userStudyDao().getAllContentVersions()
 
+    suspend fun addPeriod(period: LiteraryPeriodEntity) = db.literaryPeriodDao().insert(period)
+    suspend fun addWriter(writer: WriterEntity) = db.writerDao().insert(writer)
+    suspend fun addWork(work: LiteraryWorkEntity) = db.literaryWorkDao().insert(work)
+    suspend fun addOriginalTextSection(section: OriginalTextSectionEntity) = db.originalTextDao().insert(section)
+    suspend fun addDictionaryWord(word: DictionaryWordEntity) = db.dictionaryDao().insert(word)
+    suspend fun addGrammarChapter(chapter: GrammarChapterEntity) = db.grammarDao().insert(chapter)
+    suspend fun addTheory(theory: LiteraryTheoryEntity) = db.theoryDao().insert(theory)
+    suspend fun addAward(award: LiteraryAwardEntity) = db.awardDao().insertAward(award)
+    suspend fun addAwardRecipient(recipient: AwardRecipientEntity) = db.awardDao().insertRecipient(recipient)
+    suspend fun addSyllabus(syllabus: SyllabusEntity) = db.syllabusDao().insert(syllabus)
+    suspend fun addQuestion(question: QuestionEntity) = db.questionDao().insert(question)
+    suspend fun addBookmark(bookmark: BookmarkEntity) = db.userStudyDao().upsertBookmark(bookmark)
+    suspend fun addReference(reference: ReferenceSourceEntity) = db.userStudyDao().insertReference(reference)
+
     suspend fun importOfflinePackage(rawJson: String): PackageImportResult =
         importer.importExternalPackageJson(rawJson)
 
     suspend fun globalSearch(rawQuery: String): GlobalSearchResult = withContext(Dispatchers.IO) {
         val q = AcademicUtils.normalizeSearchQuery(rawQuery)
-        if (q.length < 2) return@withContext GlobalSearchResult()
+        if (q.isBlank()) return@withContext GlobalSearchResult()
         GlobalSearchResult(
             periods = db.literaryPeriodDao().searchPeriods(q),
             writers = db.writerDao().searchWriters(q),
             works = db.literaryWorkDao().searchWorks(q),
             words = db.dictionaryDao().searchWords(q),
+            grammarChapters = db.grammarDao().searchGrammar(q),
+            theories = db.theoryDao().searchTheories(q),
+            awards = db.awardDao().searchAwards(q),
             recipients = db.awardDao().searchRecipients(q),
-            questions = db.questionDao().searchQuestions(q)
+            syllabi = db.syllabusDao().searchSyllabi(q),
+            questions = db.questionDao().searchQuestions(q),
+            notes = db.userStudyDao().searchNotesSync(q),
+            bookmarks = db.userStudyDao().searchBookmarks(q),
+            references = db.userStudyDao().searchReferences(q)
         )
     }
 

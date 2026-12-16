@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.subrat.odiasahityayuga.data.database.OdiaSahityaDatabase
-import com.subrat.odiasahityayuga.data.entities.PersonalNoteEntity
+import com.subrat.odiasahityayuga.data.entities.*
 import com.subrat.odiasahityayuga.data.importer.ContentImporter
 import com.subrat.odiasahityayuga.data.repository.SahityaRepository
 import com.subrat.odiasahityayuga.domain.models.InitStatus
@@ -107,7 +107,119 @@ class ExampleRobolectricTest {
         )
         assertEquals(1, repository.allNotes.first().size)
 
+        val noteSearch = repository.globalSearch("ମହାଯାତ୍ରା")
+        assertTrue(noteSearch.notes.any { it.title == "UGC NET ନୋଟ୍" })
+
+        val bmSearch = repository.globalSearch("ସାରଳା")
+        assertTrue(bmSearch.bookmarks.any { it.itemId == "sarala_das" })
+
         val backupJson = repository.exportUserDataBackupJson()
         assertTrue(backupJson.contains("UGC NET ନୋଟ୍"))
+    }
+
+    @Test
+    fun customAddAcrossAllEntities_persistsAndAppearsInGlobalSearch() = runBlocking {
+        repository.ensureInitialized()
+
+        repository.addDictionaryWord(
+            DictionaryWordEntity(
+                id = "custom_word_test",
+                wordOdia = "କାବ୍ୟଶ୍ରୀ",
+                transliteration = "Kavyashri",
+                partOfSpeech = "ବିଶେଷ୍ୟ",
+                spellingVariants = "",
+                simpleMeaning = "କାବ୍ୟର ସୌନ୍ଦର୍ଯ୍ୟ",
+                contextualMeaning = "ସାହିତ୍ୟିକ ଆଲୋଚନା",
+                literaryUsage = "କବିଙ୍କ କାବ୍ୟଶ୍ରୀ ପ୍ରଶଂସନୀୟ",
+                synonyms = "ଶୋଭା",
+                antonyms = ""
+            )
+        )
+        repository.addGrammarChapter(
+            GrammarChapterEntity(
+                id = "custom_gram_test",
+                chapterOrder = 99,
+                titleOdia = "ବିଶେଷ ଅଳଙ୍କାର ଅଭ୍ୟାସ",
+                titleEnglish = "Special Alankara",
+                categoryOdia = "ଅଳଙ୍କାର",
+                definitionOdia = "ଶବ୍ଦ ଓ ଅର୍ଥର ସୌନ୍ଦର୍ଯ୍ୟ",
+                rulesOdia = "ଉପମା ଓ ରୂପକ",
+                examplesOdia = "ଚନ୍ଦ୍ରମୁଖୀ",
+                exercisesJson = "[]"
+            )
+        )
+        repository.addTheory(
+            LiteraryTheoryEntity(
+                id = "custom_theory_test",
+                orderIndex = 99,
+                moduleCategory = "KAVYATATWA",
+                moduleLabelOdia = "କାବ୍ୟତତ୍ତ୍ୱ",
+                titleOdia = "ଧ୍ୱନି ସିଦ୍ଧାନ୍ତ ପରୀକ୍ଷା",
+                titleEnglish = "Dhvani Theory Note",
+                theoristName = "ଆନନ୍ଦବର୍ଦ୍ଧନ",
+                eraOrPeriod = "ଶାସ୍ତ୍ରୀୟ",
+                summaryOdia = "ବ୍ୟଙ୍ଗ୍ୟାର୍ଥର ପ୍ରାଧାନ୍ୟ",
+                detailedExplanation = "ଧ୍ୱନ୍ୟାଲୋକ ଆଧାରିତ",
+                odiaExamples = "ଚିଲିକା କାବ୍ୟ",
+                criticalRelevance = "ଉଚ୍ଚତର ଗବେଷଣା",
+                referencesText = "ଧ୍ୱନ୍ୟାଲୋକ"
+            )
+        )
+        repository.addSyllabus(
+            SyllabusEntity(
+                id = "custom_syl_test",
+                levelCode = "UGC_NET",
+                levelLabelOdia = "UGC NET",
+                universityName = "NTA UGC",
+                courseName = "Odia Code 23",
+                semesterOrPaper = "Unit-X",
+                unitTitle = "ଗବେଷଣା ପ୍ରଣାଳୀ ସ୍ୱତନ୍ତ୍ର ଏକକ",
+                chaptersSummary = "ପାଠ ସମୀକ୍ଷା ଓ ପାଣ୍ଡୁଲିପି ବିଜ୍ଞାନ",
+                linkedPeriodIds = "",
+                linkedWriterIds = "",
+                syllabusVersion = "Custom"
+            )
+        )
+        repository.addQuestion(
+            QuestionEntity(
+                id = "custom_q_test",
+                linkedType = "GENERAL",
+                linkedId = "custom",
+                questionFormat = "MCQ",
+                marksWeight = 2,
+                examName = "Practice",
+                examYear = 2025,
+                isOfficialPyq = false,
+                subjectTagOdia = "ପାଣ୍ଡୁଲିପି",
+                questionText = "କାବ୍ୟଶ୍ରୀ ପରୀକ୍ଷା ପ୍ରଶ୍ନ?",
+                optionA = "କ",
+                optionB = "ଖ",
+                optionC = "ଗ",
+                optionD = "ଘ",
+                correctOptionIndex = 0,
+                descriptiveAnswer = "",
+                explanation = "ସଠିକ୍",
+                sourceCitation = "Custom"
+            )
+        )
+        repository.addReference(
+            ReferenceSourceEntity(
+                id = "custom_ref_test",
+                author = "ଡ. ଗବେଷକ",
+                title = "ଓଡ଼ିଆ ପାଣ୍ଡୁଲିପି ଅଭିଲେଖ",
+                publisher = "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ",
+                editionAndYear = "୨୦୨୫",
+                categoryOdia = "ଗବେଷଣା",
+                urlOrArchive = "Archive",
+                verificationDate = "୨୦୨୫"
+            )
+        )
+
+        assertTrue(repository.globalSearch("କାବ୍ୟଶ୍ରୀ").words.any { it.id == "custom_word_test" })
+        assertTrue(repository.globalSearch("ବିଶେଷ ଅଳଙ୍କାର").grammarChapters.any { it.id == "custom_gram_test" })
+        assertTrue(repository.globalSearch("ଧ୍ୱନି ସିଦ୍ଧାନ୍ତ ପରୀକ୍ଷା").theories.any { it.id == "custom_theory_test" })
+        assertTrue(repository.globalSearch("ପାଣ୍ଡୁଲିପି ବିଜ୍ଞାନ").syllabi.any { it.id == "custom_syl_test" })
+        assertTrue(repository.globalSearch("କାବ୍ୟଶ୍ରୀ").questions.any { it.id == "custom_q_test" })
+        assertTrue(repository.globalSearch("ଓଡ଼ିଆ ପାଣ୍ଡୁଲିପି ଅଭିଲେଖ").references.any { it.id == "custom_ref_test" })
     }
 }

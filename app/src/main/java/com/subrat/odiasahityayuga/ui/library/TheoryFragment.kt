@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -18,6 +19,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.LiteraryTheoryEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -30,6 +32,7 @@ class TheoryFragment : Fragment() {
 
     private var allTheories: List<LiteraryTheoryEntity> = emptyList()
     private var selectedCat = "ALL"
+    private var query = ""
     private lateinit var adapter: AcademicCardAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -42,6 +45,25 @@ class TheoryFragment : Fragment() {
         binding.toolbar.title = getString(R.string.title_theory)
         binding.toolbar.setNavigationIcon(R.drawable.ic_back)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+
+        binding.tilSearch.visibility = View.VISIBLE
+        binding.tilSearch.hint = "ତତ୍ତ୍ୱ, ପ୍ରବକ୍ତା ବା ବିଷୟ ଖୋଜନ୍ତୁ..."
+        binding.etSearch.doAfterTextChanged {
+            query = it?.toString().orEmpty()
+            applyFilter()
+        }
+
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ତତ୍ତ୍ୱ"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            AddEntryDialogs.showAddTheoryDialog(
+                context = requireContext(),
+                vm = vm,
+                prefillTitle = query.trim(),
+                nextOrder = allTheories.size + 1
+            )
+        }
 
         setupChips()
 
@@ -99,7 +121,16 @@ class TheoryFragment : Fragment() {
     }
 
     private fun applyFilter() {
-        val filtered = allTheories.filter { selectedCat == "ALL" || it.moduleCategory == selectedCat }
+        val q = AcademicUtils.normalizeSearchQuery(query).lowercase()
+        val filtered = allTheories.filter { t ->
+            val catOk = selectedCat == "ALL" || t.moduleCategory == selectedCat
+            val qOk = q.isBlank() ||
+                t.titleOdia.lowercase().contains(q) ||
+                t.titleEnglish.lowercase().contains(q) ||
+                t.theoristName.lowercase().contains(q) ||
+                t.summaryOdia.lowercase().contains(q)
+            catOk && qOk
+        }
         adapter.submitList(filtered.map { t ->
             AcademicCardModel(
                 id = t.id,

@@ -114,6 +114,73 @@ class SahityaMainViewModel(application: Application) : AndroidViewModel(applicat
         }
     }
 
+    fun addPeriod(period: LiteraryPeriodEntity) {
+        viewModelScope.launch {
+            repository.addPeriod(period)
+            refreshInventory()
+        }
+    }
+
+    fun addWriter(writer: WriterEntity) {
+        viewModelScope.launch {
+            repository.addWriter(writer)
+            refreshInventory()
+        }
+    }
+
+    fun addWork(work: LiteraryWorkEntity) {
+        viewModelScope.launch {
+            repository.addWork(work)
+            refreshInventory()
+        }
+    }
+
+    fun addOriginalTextSection(section: OriginalTextSectionEntity) {
+        viewModelScope.launch { repository.addOriginalTextSection(section) }
+    }
+
+    fun addDictionaryWord(word: DictionaryWordEntity) {
+        viewModelScope.launch {
+            repository.addDictionaryWord(word)
+            refreshInventory()
+        }
+    }
+
+    fun addGrammarChapter(chapter: GrammarChapterEntity) {
+        viewModelScope.launch { repository.addGrammarChapter(chapter) }
+    }
+
+    fun addTheory(theory: LiteraryTheoryEntity) {
+        viewModelScope.launch { repository.addTheory(theory) }
+    }
+
+    fun addAward(award: LiteraryAwardEntity) {
+        viewModelScope.launch { repository.addAward(award) }
+    }
+
+    fun addAwardRecipient(recipient: AwardRecipientEntity) {
+        viewModelScope.launch { repository.addAwardRecipient(recipient) }
+    }
+
+    fun addSyllabus(syllabus: SyllabusEntity) {
+        viewModelScope.launch { repository.addSyllabus(syllabus) }
+    }
+
+    fun addQuestion(question: QuestionEntity) {
+        viewModelScope.launch {
+            repository.addQuestion(question)
+            refreshInventory()
+        }
+    }
+
+    fun addBookmark(bookmark: BookmarkEntity) {
+        viewModelScope.launch { repository.addBookmark(bookmark) }
+    }
+
+    fun addReference(reference: ReferenceSourceEntity) {
+        viewModelScope.launch { repository.addReference(reference) }
+    }
+
     fun setThemeMode(mode: AppThemeMode) {
         viewModelScope.launch { preferences.setThemeMode(mode) }
     }

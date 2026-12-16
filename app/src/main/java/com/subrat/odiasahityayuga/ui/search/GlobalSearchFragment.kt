@@ -1,5 +1,6 @@
 package com.subrat.odiasahityayuga.ui.search
 
+import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,9 +16,12 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.R
 import com.example.databinding.FragmentListScreenBinding
+import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.*
+import com.subrat.odiasahityayuga.domain.models.GlobalSearchResult
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -27,6 +31,14 @@ class GlobalSearchFragment : Fragment() {
     private var _binding: FragmentListScreenBinding? = null
     private val binding get() = _binding!!
     private val vm: SahityaMainViewModel by activityViewModels()
+
+    private var latestResult = GlobalSearchResult()
+    private var selectedCategory = "ALL"
+    private var cachedPeriods: List<LiteraryPeriodEntity> = emptyList()
+    private var cachedWriters: List<WriterEntity> = emptyList()
+    private var cachedAwards: List<LiteraryAwardEntity> = emptyList()
+    private var cachedWorks: List<LiteraryWorkEntity> = emptyList()
+    private lateinit var adapter: AcademicCardAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentListScreenBinding.inflate(inflater, container, false)
@@ -42,12 +54,33 @@ class GlobalSearchFragment : Fragment() {
         binding.tilSearch.visibility = View.VISIBLE
         binding.tilSearch.hint = getString(R.string.search_hint_global)
 
-        val adapter = AcademicCardAdapter(onClick = { card ->
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ଯୋଡ଼ନ୍ତୁ"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            val currentQuery = binding.etSearch.text?.toString()?.trim().orEmpty()
+            AddEntryDialogs.showQuickAddChooserDialog(
+                context = requireContext(),
+                vm = vm,
+                prefillText = currentQuery,
+                periods = cachedPeriods,
+                writers = cachedWriters,
+                awards = cachedAwards,
+                works = cachedWorks
+            )
+        }
+
+        setupCategoryChips()
+
+        adapter = AcademicCardAdapter(onClick = { card ->
             when (val p = card.payload) {
                 is WriterEntity -> findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to p.id))
                 is LiteraryPeriodEntity -> findNavController().navigate(R.id.periodDetailFragment, bundleOf("periodId" to p.id))
                 is LiteraryWorkEntity -> findNavController().navigate(R.id.workDetailFragment, bundleOf("workId" to p.id))
                 is DictionaryWordEntity -> findNavController().navigate(R.id.dictionaryFragment, bundleOf("initialQuery" to p.wordOdia))
+                is GrammarChapterEntity -> findNavController().navigate(R.id.grammarFragment)
+                is LiteraryTheoryEntity -> findNavController().navigate(R.id.theoryFragment)
+                is LiteraryAwardEntity -> findNavController().navigate(R.id.awardsFragment)
                 is AwardRecipientEntity -> {
                     val wid = p.linkedWriterId
                     if (!wid.isNullOrBlank()) {
@@ -56,7 +89,24 @@ class GlobalSearchFragment : Fragment() {
                         findNavController().navigate(R.id.awardsFragment)
                     }
                 }
+                is SyllabusEntity -> findNavController().navigate(R.id.syllabusFragment)
                 is QuestionEntity -> findNavController().navigate(R.id.pyqBankFragment)
+                is PersonalNoteEntity -> findNavController().navigate(R.id.notesFragment)
+                is BookmarkEntity -> {
+                    when (p.itemType) {
+                        "WRITER" -> findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to p.itemId))
+                        "PERIOD" -> findNavController().navigate(R.id.periodDetailFragment, bundleOf("periodId" to p.itemId))
+                        "WORK" -> findNavController().navigate(R.id.workDetailFragment, bundleOf("workId" to p.itemId))
+                        else -> findNavController().navigate(R.id.bookmarksFragment)
+                    }
+                }
+                is ReferenceSourceEntity -> {
+                    AlertDialog.Builder(requireContext())
+                        .setTitle(p.title)
+                        .setMessage("ଲେଖକ: ${p.author}\nପ୍ରକାଶକ: ${p.publisher} (${p.editionAndYear})\nବିଭାଗ: ${p.categoryOdia}\nଅଭିଲେଖ: ${p.urlOrArchive}")
+                        .setPositiveButton("ଠିକ୍ ଅଛି", null)
+                        .show()
+                }
             }
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -70,41 +120,124 @@ class GlobalSearchFragment : Fragment() {
             binding.etSearch.setText(initial)
         } else {
             binding.tvEmptyState.visibility = View.VISIBLE
-            binding.tvEmptyState.text = "ଓଡ଼ିଆ ବା ଇଂରାଜୀରେ ଅତିକମ୍‌ରେ ୨ ଅକ୍ଷର ଲେଖି ଖୋଜନ୍ତୁ (ଉଦା: ରାଧାନାଥ, Radhanath, ଚିଲିକା, ସାରଳା, ଜ୍ଞାନପୀଠ)…"
+            binding.tvEmptyState.text =
+                "ଓଡ଼ିଆ ବା ଇଂରାଜୀରେ ଲେଖି ସମଗ୍ର କୋଷରୁ ଖୋଜନ୍ତୁ (ସାହିତ୍ୟିକ, ଯୁଗ, କୃତି, ଶବ୍ଦ, ବ୍ୟାକରଣ, ତତ୍ତ୍ୱ, ପୁରସ୍କାର, ପାଠ୍ୟକ୍ରମ, ପ୍ରଶ୍ନ, ନୋଟ୍ ଓ ସନ୍ଦର୍ଭ) କିମ୍ବା ‘+ ନୂତନ ଯୋଡ଼ନ୍ତୁ’ ଦବାନ୍ତୁ।"
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.searchResult.collect { res ->
-                    val cards = mutableListOf<AcademicCardModel>()
-                    res.writers.forEach { w ->
-                        cards.add(AcademicCardModel("w_${w.id}", "ସାହିତ୍ୟିକ", w.periodNameOdia, w.nameOdia, "${w.nameEnglish} • ${w.lifespanOdia}", w.majorWorksSummary, w))
-                    }
-                    res.periods.forEach { p ->
-                        cards.add(AcademicCardModel("p_${p.id}", "ସାହିତ୍ୟ ଯୁଗ", p.timeRangeOdia, p.nameOdia, p.nameEnglish, p.summaryOdia, p))
-                    }
-                    res.works.forEach { wk ->
-                        cards.add(AcademicCardModel("wk_${wk.id}", "ସାହିତ୍ୟ କୃତି", wk.genreOdia, wk.titleOdia, "${wk.writerNameOdia} • ${wk.publicationYear}", wk.introduction, wk))
-                    }
-                    res.words.forEach { wd ->
-                        cards.add(AcademicCardModel("wd_${wd.id}", "ଅଭିଧାନ ଶବ୍ଦ", wd.partOfSpeech, wd.wordOdia, wd.transliteration, wd.simpleMeaning, wd))
-                    }
-                    res.recipients.forEach { r ->
-                        cards.add(AcademicCardModel("r_${r.id}", "ପୁରସ୍କାର ବିଜେତା", AcademicUtils.toOdiaDigits(r.awardYear), r.recipientNameOdia, r.awardedWorkOdia, "", r))
-                    }
-                    res.questions.forEach { q ->
-                        cards.add(AcademicCardModel("q_${q.id}", "ପ୍ରଶ୍ନୋତ୍ତର", q.examName, q.questionText, q.subjectTagOdia, "", q))
-                    }
-                    adapter.submitList(cards)
-                    val qLen = binding.etSearch.text?.toString()?.trim()?.length ?: 0
-                    if (qLen >= 2) {
-                        binding.tvListCountMeta.visibility = View.VISIBLE
-                        binding.tvListCountMeta.text = "ମୋଟ ${AcademicUtils.toOdiaDigits(cards.size)} ଟି ଫଳାଫଳ ମିଳିଲା"
-                        binding.tvEmptyState.text = getString(R.string.empty_results)
-                        binding.tvEmptyState.visibility = if (cards.isEmpty()) View.VISIBLE else View.GONE
+                launch { vm.repository.allPeriods.collect { cachedPeriods = it } }
+                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
+                launch { vm.repository.allAwards.collect { cachedAwards = it } }
+                launch { vm.repository.allWorks.collect { cachedWorks = it } }
+                launch {
+                    vm.searchResult.collect { res ->
+                        latestResult = res
+                        renderResults()
                     }
                 }
             }
+        }
+    }
+
+    private fun setupCategoryChips() {
+        binding.chipScrollContainer.visibility = View.VISIBLE
+        val filters = listOf(
+            "ALL" to "ସମସ୍ତ",
+            "WRITER" to "ସାହିତ୍ୟିକ",
+            "PERIOD" to "ଯୁଗ",
+            "WORK" to "କୃତି",
+            "WORD" to "ଅଭିଧାନ",
+            "GRAMMAR_THEORY" to "ବ୍ୟାକରଣ / ତତ୍ତ୍ୱ",
+            "AWARD_SYLLABUS" to "ପୁରସ୍କାର / ପାଠ୍ୟକ୍ରମ",
+            "QUESTION" to "ପ୍ରଶ୍ନୋତ୍ତର",
+            "PERSONAL" to "ନୋଟ୍ / ବୁକ୍‌ମାର୍କ / ସନ୍ଦର୍ଭ"
+        )
+        binding.chipGroupFilters.removeAllViews()
+        filters.forEachIndexed { idx, (key, label) ->
+            val chip = Chip(requireContext()).apply {
+                text = label
+                isCheckable = true
+                isChecked = idx == 0
+                setOnClickListener {
+                    selectedCategory = key
+                    renderResults()
+                }
+            }
+            binding.chipGroupFilters.addView(chip)
+        }
+    }
+
+    private fun renderResults() {
+        val res = latestResult
+        val cards = mutableListOf<AcademicCardModel>()
+
+        if (selectedCategory == "ALL" || selectedCategory == "WRITER") {
+            res.writers.forEach { w ->
+                cards.add(AcademicCardModel("w_${w.id}", "ସାହିତ୍ୟିକ", w.periodNameOdia, w.nameOdia, "${w.nameEnglish} • ${w.lifespanOdia}", w.majorWorksSummary, w))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "PERIOD") {
+            res.periods.forEach { p ->
+                cards.add(AcademicCardModel("p_${p.id}", "ସାହିତ୍ୟ ଯୁଗ", p.timeRangeOdia, p.nameOdia, p.nameEnglish, p.summaryOdia, p))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "WORK") {
+            res.works.forEach { wk ->
+                cards.add(AcademicCardModel("wk_${wk.id}", "ସାହିତ୍ୟ କୃତି", wk.genreOdia, wk.titleOdia, "${wk.writerNameOdia} • ${wk.publicationYear}", wk.introduction, wk))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "WORD") {
+            res.words.forEach { wd ->
+                cards.add(AcademicCardModel("wd_${wd.id}", "ଅଭିଧାନ ଶବ୍ଦ", wd.partOfSpeech, wd.wordOdia, wd.transliteration, wd.simpleMeaning, wd))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "GRAMMAR_THEORY") {
+            res.grammarChapters.forEach { g ->
+                cards.add(AcademicCardModel("g_${g.id}", "ବ୍ୟାକରଣ", g.categoryOdia, g.titleOdia, g.titleEnglish, g.definitionOdia, g))
+            }
+            res.theories.forEach { t ->
+                cards.add(AcademicCardModel("t_${t.id}", "ସାହିତ୍ୟତତ୍ତ୍ୱ", t.moduleLabelOdia, t.titleOdia, t.theoristName, t.summaryOdia, t))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "AWARD_SYLLABUS") {
+            res.awards.forEach { a ->
+                cards.add(AcademicCardModel("a_${a.id}", "ସାହିତ୍ୟ ପୁରସ୍କାର", a.establishedYear, a.nameOdia, a.awardingInstitution, a.historyAndObjective, a))
+            }
+            res.recipients.forEach { r ->
+                cards.add(AcademicCardModel("r_${r.id}", "ପୁରସ୍କାର ବିଜେତା", AcademicUtils.toOdiaDigits(r.awardYear), r.recipientNameOdia, r.awardedWorkOdia, "", r))
+            }
+            res.syllabi.forEach { s ->
+                cards.add(AcademicCardModel("s_${s.id}", "ପାଠ୍ୟକ୍ରମ", s.levelLabelOdia, s.unitTitle, "${s.universityName} • ${s.semesterOrPaper}", s.chaptersSummary, s))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "QUESTION") {
+            res.questions.forEach { q ->
+                cards.add(AcademicCardModel("q_${q.id}", "ପ୍ରଶ୍ନୋତ୍ତର", q.examName, q.questionText, q.subjectTagOdia, "", q))
+            }
+        }
+        if (selectedCategory == "ALL" || selectedCategory == "PERSONAL") {
+            res.notes.forEach { n ->
+                cards.add(AcademicCardModel("n_${n.id}", "ବ୍ୟକ୍ତିଗତ ନୋଟ୍", n.tags.ifBlank { "ନୋଟ୍" }, n.title, n.linkedItemTitle, n.content, n))
+            }
+            res.bookmarks.forEach { b ->
+                cards.add(AcademicCardModel("b_${b.id}", "ବୁକ୍‌ମାର୍କ", b.itemType, b.title, b.subtitle, "", b))
+            }
+            res.references.forEach { ref ->
+                cards.add(AcademicCardModel("ref_${ref.id}", "ସନ୍ଦର୍ଭ ଗ୍ରନ୍ଥ", ref.categoryOdia, ref.title, ref.author, "${ref.publisher} (${ref.editionAndYear})", ref))
+            }
+        }
+
+        adapter.submitList(cards)
+        val qLen = binding.etSearch.text?.toString()?.trim()?.length ?: 0
+        if (qLen >= 1) {
+            binding.tvListCountMeta.visibility = View.VISIBLE
+            binding.tvListCountMeta.text = "ମୋଟ ${AcademicUtils.toOdiaDigits(cards.size)} ଟି ଫଳାଫଳ ମିଳିଲା"
+            binding.tvEmptyState.text = "କୌଣସି ଫଳାଫଳ ମିଳିଲା ନାହିଁ। ତଳେ ‘+ ନୂତନ ଯୋଡ଼ନ୍ତୁ’ ବଟନ୍‌ରୁ ଏହି ବିଷୟ ଯୋଡ଼ିପାରିବେ।"
+            binding.tvEmptyState.visibility = if (cards.isEmpty()) View.VISIBLE else View.GONE
+        } else {
+            binding.tvListCountMeta.visibility = View.GONE
+            binding.tvEmptyState.visibility = View.VISIBLE
         }
     }
 

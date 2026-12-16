@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -22,6 +23,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicSectionInflater
 import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
 import com.subrat.odiasahityayuga.data.entities.OriginalTextSectionEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -33,8 +35,10 @@ class WordByWordFragment : Fragment() {
     private val vm: SahityaMainViewModel by activityViewModels()
 
     private var availableWorks: List<LiteraryWorkEntity> = emptyList()
+    private var allWorks: List<LiteraryWorkEntity> = emptyList()
     private var selectedWorkId: String = ""
     private var currentSection: OriginalTextSectionEntity? = null
+    private var searchQuery: String = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentWordByWordBinding.inflate(inflater, container, false)
@@ -45,24 +49,51 @@ class WordByWordFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         selectedWorkId = arguments?.getString("workId").orEmpty()
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        binding.btnAddOriginalSection.setOnClickListener {
+            AddEntryDialogs.showAddOriginalSectionDialog(
+                context = requireContext(),
+                vm = vm,
+                works = allWorks.ifEmpty { availableWorks },
+                preselectedWorkId = selectedWorkId
+            )
+        }
+        binding.etSearchWord.doAfterTextChanged {
+            searchQuery = it?.toString().orEmpty().trim()
+            buildWorkChips()
+            currentSection?.let { sec ->
+                if (searchQuery.isNotBlank()) {
+                    lookupTappedWord(searchQuery, AcademicUtils.parseWordMeanings(sec.shabdarthaJson))
+                } else {
+                    binding.cardWordMeaningPopup.visibility = View.GONE
+                }
+            }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.repository.worksWithOriginalText.collect { works ->
-                    availableWorks = works
-                    if (selectedWorkId.isBlank() && works.isNotEmpty()) {
-                        selectedWorkId = works.first().id
+                launch { vm.repository.allWorks.collect { allWorks = it } }
+                launch {
+                    vm.repository.worksWithOriginalText.collect { works ->
+                        availableWorks = works
+                        if (selectedWorkId.isBlank() && works.isNotEmpty()) {
+                            selectedWorkId = works.first().id
+                        }
+                        buildWorkChips()
+                        loadSectionsForSelectedWork()
                     }
-                    buildWorkChips()
-                    loadSectionsForSelectedWork()
                 }
             }
         }
     }
 
     private fun buildWorkChips() {
+        val q = AcademicUtils.normalizeSearchQuery(searchQuery).lowercase()
+        val filtered = availableWorks.filter { wk ->
+            q.isBlank() || wk.titleOdia.lowercase().contains(q) || wk.writerNameOdia.lowercase().contains(q)
+        }.ifEmpty { availableWorks }
+
         binding.chipGroupSections.removeAllViews()
-        availableWorks.forEach { wk ->
+        filtered.forEach { wk ->
             val chip = Chip(requireContext()).apply {
                 text = wk.titleOdia
                 isCheckable = true
@@ -91,7 +122,6 @@ class WordByWordFragment : Fragment() {
         binding.tvMulaSectionTitle.text = sec.sectionTitle
         binding.cardWordMeaningPopup.visibility = View.GONE
 
-        // Make every Odia word in Mula Patha tappable for instant dictionary / glossary lookup
         val raw = sec.mulaPatha
         val spannable = SpannableString(raw)
         val wordMeanings = AcademicUtils.parseWordMeanings(sec.shabdarthaJson)
@@ -115,7 +145,6 @@ class WordByWordFragment : Fragment() {
         binding.tvTappableMulaPatha.text = spannable
         binding.tvTappableMulaPatha.movementMethod = LinkMovementMethod.getInstance()
 
-        // Render all 11 scholarly learning layers
         val container = binding.layersContainer
         container.removeAllViews()
 
@@ -159,7 +188,7 @@ class WordByWordFragment : Fragment() {
                     "ପଦ: ${dictMatch.partOfSpeech}\nସରଳ ଅର୍ଥ: ${dictMatch.simpleMeaning}\nସାହିତ୍ୟିକ ପ୍ରୟୋଗ: ${dictMatch.literaryUsage}"
             } else {
                 binding.tvPopupMeaning.text =
-                    "ଏହି ଶବ୍ଦଟିର ବିଶେଷ ଅର୍ଥ ପାଇଁ ନିମ୍ନସ୍ଥ ‘ଶବ୍ଦାର୍ଥ’ ଓ ‘ସରଳାର୍ଥ’ ବିଭାଗ ଦେଖନ୍ତୁ କିମ୍ବା ଅଭିଧାନରେ ସନ୍ଧାନ କରନ୍ତୁ।"
+                    "ଏହି ଶବ୍ଦଟିର ବିଶେଷ ଅର୍ଥ ପାଇଁ ନିମ୍ନସ୍ଥ ‘ଶବ୍ଦାର୍ଥ’ ଓ ‘ସରଳାର୍ଥ’ ବିଭାଗ ଦେଖନ୍ତୁ କିମ୍ବା ଅଭିଧାନରେ ଯୋଡ଼ନ୍ତୁ।"
             }
         }
     }

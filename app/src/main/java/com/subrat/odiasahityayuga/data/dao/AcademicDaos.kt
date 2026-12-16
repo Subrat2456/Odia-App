@@ -31,6 +31,9 @@ interface LiteraryPeriodDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<LiteraryPeriodEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: LiteraryPeriodEntity)
 }
 
 @Dao
@@ -115,6 +118,9 @@ interface LiteraryWorkDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<LiteraryWorkEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: LiteraryWorkEntity)
 }
 
 @Dao
@@ -127,6 +133,9 @@ interface OriginalTextDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<OriginalTextSectionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: OriginalTextSectionEntity)
 }
 
 @Dao
@@ -155,6 +164,9 @@ interface DictionaryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<DictionaryWordEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: DictionaryWordEntity)
 }
 
 @Dao
@@ -162,8 +174,25 @@ interface GrammarDao {
     @Query("SELECT * FROM grammar_chapters ORDER BY chapterOrder ASC")
     fun getAllChapters(): Flow<List<GrammarChapterEntity>>
 
+    @Query(
+        """
+        SELECT * FROM grammar_chapters
+        WHERE titleOdia LIKE '%' || :q || '%'
+           OR titleEnglish LIKE '%' || :q || '%'
+           OR categoryOdia LIKE '%' || :q || '%'
+           OR definitionOdia LIKE '%' || :q || '%'
+           OR rulesOdia LIKE '%' || :q || '%'
+           OR examplesOdia LIKE '%' || :q || '%'
+        ORDER BY chapterOrder ASC
+        """
+    )
+    suspend fun searchGrammar(q: String): List<GrammarChapterEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<GrammarChapterEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: GrammarChapterEntity)
 }
 
 @Dao
@@ -174,8 +203,24 @@ interface TheoryDao {
     @Query("SELECT * FROM literary_theories WHERE moduleCategory = :category ORDER BY orderIndex ASC")
     fun getTheoriesByCategory(category: String): Flow<List<LiteraryTheoryEntity>>
 
+    @Query(
+        """
+        SELECT * FROM literary_theories
+        WHERE titleOdia LIKE '%' || :q || '%'
+           OR titleEnglish LIKE '%' || :q || '%'
+           OR theoristName LIKE '%' || :q || '%'
+           OR moduleLabelOdia LIKE '%' || :q || '%'
+           OR summaryOdia LIKE '%' || :q || '%'
+        ORDER BY orderIndex ASC
+        """
+    )
+    suspend fun searchTheories(q: String): List<LiteraryTheoryEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<LiteraryTheoryEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: LiteraryTheoryEntity)
 }
 
 @Dao
@@ -189,6 +234,18 @@ interface AwardDao {
     @Query("SELECT * FROM award_recipients ORDER BY awardYear DESC")
     fun getAllRecipients(): Flow<List<AwardRecipientEntity>>
 
+    @Query(
+        """
+        SELECT * FROM literary_awards
+        WHERE nameOdia LIKE '%' || :q || '%'
+           OR nameEnglish LIKE '%' || :q || '%'
+           OR awardingInstitution LIKE '%' || :q || '%'
+           OR historyAndObjective LIKE '%' || :q || '%'
+        ORDER BY orderIndex ASC
+        """
+    )
+    suspend fun searchAwards(q: String): List<LiteraryAwardEntity>
+
     @Query("SELECT * FROM award_recipients WHERE recipientNameOdia LIKE '%' || :q || '%' OR recipientNameEnglish LIKE '%' || :q || '%' OR awardedWorkOdia LIKE '%' || :q || '%'")
     suspend fun searchRecipients(q: String): List<AwardRecipientEntity>
 
@@ -196,7 +253,13 @@ interface AwardDao {
     suspend fun insertAwards(items: List<LiteraryAwardEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAward(item: LiteraryAwardEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRecipients(items: List<AwardRecipientEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertRecipient(item: AwardRecipientEntity)
 }
 
 @Dao
@@ -207,8 +270,24 @@ interface SyllabusDao {
     @Query("SELECT * FROM syllabi WHERE levelCode = :level ORDER BY semesterOrPaper ASC")
     fun getSyllabiByLevel(level: String): Flow<List<SyllabusEntity>>
 
+    @Query(
+        """
+        SELECT * FROM syllabi
+        WHERE unitTitle LIKE '%' || :q || '%'
+           OR levelLabelOdia LIKE '%' || :q || '%'
+           OR universityName LIKE '%' || :q || '%'
+           OR semesterOrPaper LIKE '%' || :q || '%'
+           OR chaptersSummary LIKE '%' || :q || '%'
+        ORDER BY levelCode ASC, semesterOrPaper ASC
+        """
+    )
+    suspend fun searchSyllabi(q: String): List<SyllabusEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<SyllabusEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: SyllabusEntity)
 }
 
 @Dao
@@ -236,6 +315,9 @@ interface QuestionDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(items: List<QuestionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(item: QuestionEntity)
 }
 
 @Dao
@@ -255,6 +337,9 @@ interface UserStudyDao {
 
     @Query("DELETE FROM bookmarks WHERE itemType = :type AND itemId = :id")
     suspend fun deleteBookmark(type: String, id: String)
+
+    @Query("SELECT * FROM bookmarks WHERE title LIKE '%' || :q || '%' OR subtitle LIKE '%' || :q || '%' ORDER BY createdAt DESC")
+    suspend fun searchBookmarks(q: String): List<BookmarkEntity>
 
     // Highlights
     @Query("SELECT * FROM highlights ORDER BY createdAt DESC")
@@ -278,6 +363,9 @@ interface UserStudyDao {
 
     @Query("SELECT * FROM personal_notes WHERE title LIKE '%' || :q || '%' OR content LIKE '%' || :q || '%' OR tags LIKE '%' || :q || '%' ORDER BY updatedAt DESC")
     fun searchNotes(q: String): Flow<List<PersonalNoteEntity>>
+
+    @Query("SELECT * FROM personal_notes WHERE title LIKE '%' || :q || '%' OR content LIKE '%' || :q || '%' OR tags LIKE '%' || :q || '%' ORDER BY updatedAt DESC")
+    suspend fun searchNotesSync(q: String): List<PersonalNoteEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertNote(note: PersonalNoteEntity): Long
@@ -328,8 +416,23 @@ interface UserStudyDao {
     @Query("SELECT * FROM reference_sources ORDER BY categoryOdia ASC, author ASC")
     fun getAllReferences(): Flow<List<ReferenceSourceEntity>>
 
+    @Query(
+        """
+        SELECT * FROM reference_sources
+        WHERE title LIKE '%' || :q || '%'
+           OR author LIKE '%' || :q || '%'
+           OR publisher LIKE '%' || :q || '%'
+           OR categoryOdia LIKE '%' || :q || '%'
+        ORDER BY categoryOdia ASC, author ASC
+        """
+    )
+    suspend fun searchReferences(q: String): List<ReferenceSourceEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertReferences(items: List<ReferenceSourceEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertReference(item: ReferenceSourceEntity)
 
     @Query("SELECT * FROM content_versions ORDER BY installedAt DESC")
     fun getAllContentVersions(): Flow<List<ContentVersionEntity>>

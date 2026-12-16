@@ -19,6 +19,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.QuestionEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -50,6 +51,17 @@ class PyqBankFragment : Fragment() {
         binding.etSearch.doAfterTextChanged {
             query = it?.toString().orEmpty()
             applyFilter()
+        }
+
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ପ୍ରଶ୍ନ"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            AddEntryDialogs.showAddQuestionDialog(
+                context = requireContext(),
+                vm = vm,
+                prefillQuestion = query.trim()
+            )
         }
 
         setupChips()

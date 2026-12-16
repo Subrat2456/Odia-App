@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -18,6 +19,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.SyllabusEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -30,6 +32,7 @@ class SyllabusFragment : Fragment() {
 
     private var allSyllabi: List<SyllabusEntity> = emptyList()
     private var selectedLevel = "ALL"
+    private var query = ""
     private lateinit var adapter: AcademicCardAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -42,6 +45,20 @@ class SyllabusFragment : Fragment() {
         binding.toolbar.title = getString(R.string.title_syllabus)
         binding.toolbar.setNavigationIcon(R.drawable.ic_back)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+
+        binding.tilSearch.visibility = View.VISIBLE
+        binding.tilSearch.hint = "ପାଠ୍ୟକ୍ରମ ଏକକ, ବିଶ୍ୱବିଦ୍ୟାଳୟ ବା ବିଷୟ ଖୋଜନ୍ତୁ..."
+        binding.etSearch.doAfterTextChanged {
+            query = it?.toString().orEmpty()
+            applyFilter()
+        }
+
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ପାଠ୍ୟକ୍ରମ"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            AddEntryDialogs.showAddSyllabusDialog(requireContext(), vm)
+        }
 
         setupChips()
 
@@ -93,7 +110,17 @@ class SyllabusFragment : Fragment() {
     }
 
     private fun applyFilter() {
-        val filtered = allSyllabi.filter { selectedLevel == "ALL" || it.levelCode == selectedLevel }
+        val q = AcademicUtils.normalizeSearchQuery(query).lowercase()
+        val filtered = allSyllabi.filter { s ->
+            val lvlOk = selectedLevel == "ALL" || s.levelCode == selectedLevel
+            val qOk = q.isBlank() ||
+                s.unitTitle.lowercase().contains(q) ||
+                s.universityName.lowercase().contains(q) ||
+                s.semesterOrPaper.lowercase().contains(q) ||
+                s.chaptersSummary.lowercase().contains(q) ||
+                s.levelLabelOdia.lowercase().contains(q)
+            lvlOk && qOk
+        }
         adapter.submitList(filtered.map { s ->
             AcademicCardModel(
                 id = s.id,
@@ -107,6 +134,7 @@ class SyllabusFragment : Fragment() {
         })
         binding.tvListCountMeta.visibility = View.VISIBLE
         binding.tvListCountMeta.text = "ମୋଟ ${AcademicUtils.toOdiaDigits(filtered.size)} ଟି ପାଠ୍ୟକ୍ରମ ଏକକ"
+        binding.tvEmptyState.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

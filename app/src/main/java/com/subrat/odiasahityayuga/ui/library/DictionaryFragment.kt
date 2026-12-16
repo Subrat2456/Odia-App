@@ -18,6 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.DictionaryWordEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -46,6 +47,17 @@ class DictionaryFragment : Fragment() {
         binding.tilSearch.hint = "ଓଡ଼ିଆ ଶବ୍ଦ ବା ଇଂରାଜୀ ଉଚ୍ଚାରଣ ଖୋଜନ୍ତୁ..."
         val initQ = arguments?.getString("initialQuery").orEmpty()
         if (initQ.isNotBlank()) binding.etSearch.setText(initQ)
+
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ଶବ୍ଦ"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            AddEntryDialogs.showAddDictionaryWordDialog(
+                context = requireContext(),
+                vm = vm,
+                prefillWord = binding.etSearch.text?.toString()?.trim().orEmpty()
+            )
+        }
 
         adapter = AcademicCardAdapter(onClick = { card ->
             val word = card.payload as? DictionaryWordEntity ?: return@AcademicCardAdapter

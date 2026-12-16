@@ -18,6 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.PeriodListAdapter
 import com.subrat.odiasahityayuga.data.entities.LiteraryPeriodEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -49,6 +50,18 @@ class TimelineFragment : Fragment() {
         binding.etSearch.doAfterTextChanged {
             query = it?.toString().orEmpty()
             applyFilter()
+        }
+
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ଯୁଗ"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            AddEntryDialogs.showAddPeriodDialog(
+                context = requireContext(),
+                vm = vm,
+                prefillName = query.trim(),
+                nextOrderIndex = allPeriods.size + 1
+            )
         }
 
         setupCategoryChips()

@@ -64,14 +64,55 @@ class CompareWritersFragment : Fragment() {
 
     private fun pickWriter(isFirst: Boolean) {
         if (writers.isEmpty()) return
-        val names = writers.map { "${it.nameOdia} (${it.periodNameOdia})" }.toTypedArray()
-        AlertDialog.Builder(requireContext())
+        val ctx = requireContext()
+        val layout = android.widget.LinearLayout(ctx).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            val pad = (16 * resources.displayMetrics.density).toInt()
+            setPadding(pad, pad / 2, pad, 0)
+        }
+        val etSearch = android.widget.EditText(ctx).apply {
+            hint = "ସାହିତ୍ୟିକ ଖୋଜନ୍ତୁ (Odia / English)..."
+        }
+        val listView = android.widget.ListView(ctx)
+        var filtered = writers
+        val listAdapter = android.widget.ArrayAdapter(
+            ctx,
+            android.R.layout.simple_list_item_1,
+            filtered.map { "${it.nameOdia} (${it.periodNameOdia})" }.toMutableList()
+        )
+        listView.adapter = listAdapter
+        layout.addView(etSearch)
+        layout.addView(listView)
+
+        val dialog = AlertDialog.Builder(ctx)
             .setTitle(if (isFirst) "ପ୍ରଥମ ସାହିତ୍ୟିକ ଚୟନ କରନ୍ତୁ" else "ଦ୍ୱିତୀୟ ସାହିତ୍ୟିକ ଚୟନ କରନ୍ତୁ")
-            .setItems(names) { _, idx ->
-                if (isFirst) writerA = writers[idx] else writerB = writers[idx]
+            .setView(layout)
+            .setNegativeButton("ବାତିଲ୍", null)
+            .create()
+
+        etSearch.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                val q = s?.toString()?.trim()?.lowercase().orEmpty()
+                filtered = writers.filter { w ->
+                    q.isBlank() || w.nameOdia.lowercase().contains(q) || w.nameEnglish.lowercase().contains(q) || w.periodNameOdia.lowercase().contains(q)
+                }
+                listAdapter.clear()
+                listAdapter.addAll(filtered.map { "${it.nameOdia} (${it.periodNameOdia})" })
+                listAdapter.notifyDataSetChanged()
+            }
+        })
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+            val picked = filtered.getOrNull(position)
+            if (picked != null) {
+                if (isFirst) writerA = picked else writerB = picked
                 renderComparison()
             }
-            .show()
+            dialog.dismiss()
+        }
+        dialog.show()
     }
 
     private fun renderComparison() {

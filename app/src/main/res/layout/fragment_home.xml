@@ -103,6 +103,16 @@
                     android:text="@string/search_hint_global"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="14sp" />
+
+                <ImageButton
+                    android:id="@+id/btnHomeQuickAdd"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_quick_add"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_add"
+                    app:tint="?attr/colorPrimary" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

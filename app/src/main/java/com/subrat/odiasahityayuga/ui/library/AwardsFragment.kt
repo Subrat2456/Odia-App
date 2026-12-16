@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -20,6 +21,8 @@ import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.AwardRecipientEntity
 import com.subrat.odiasahityayuga.data.entities.LiteraryAwardEntity
+import com.subrat.odiasahityayuga.data.entities.WriterEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -32,7 +35,9 @@ class AwardsFragment : Fragment() {
 
     private var awards: List<LiteraryAwardEntity> = emptyList()
     private var recipients: List<AwardRecipientEntity> = emptyList()
+    private var cachedWriters: List<WriterEntity> = emptyList()
     private var selectedAwardId = "ALL"
+    private var query = ""
     private lateinit var adapter: AcademicCardAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -45,6 +50,25 @@ class AwardsFragment : Fragment() {
         binding.toolbar.title = getString(R.string.title_awards)
         binding.toolbar.setNavigationIcon(R.drawable.ic_back)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+
+        binding.tilSearch.visibility = View.VISIBLE
+        binding.tilSearch.hint = "ପୁରସ୍କାର, ବିଜେତା ବା କୃତି ଖୋଜନ୍ତୁ..."
+        binding.etSearch.doAfterTextChanged {
+            query = it?.toString().orEmpty()
+            renderList()
+        }
+
+        binding.fabAction.visibility = View.VISIBLE
+        binding.fabAction.text = "ନୂତନ ବିଜେତା"
+        binding.fabAction.setIconResource(R.drawable.ic_add)
+        binding.fabAction.setOnClickListener {
+            AddEntryDialogs.showAddAwardRecipientDialog(
+                context = requireContext(),
+                vm = vm,
+                awards = awards,
+                writers = cachedWriters
+            )
+        }
 
         adapter = AcademicCardAdapter(onClick = { card ->
             when (val p = card.payload) {
@@ -72,6 +96,7 @@ class AwardsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
                 launch {
                     vm.repository.allAwards.collect { list ->
                         awards = list
@@ -117,21 +142,37 @@ class AwardsFragment : Fragment() {
     }
 
     private fun renderList() {
+        val q = AcademicUtils.normalizeSearchQuery(query).lowercase()
         val cards = mutableListOf<AcademicCardModel>()
         val targetAwards = awards.filter { selectedAwardId == "ALL" || it.id == selectedAwardId }
         targetAwards.forEach { a ->
-            cards.add(
-                AcademicCardModel(
-                    id = "award_${a.id}",
-                    badgePrimary = "ପୁରସ୍କାର ପରିଚୟ",
-                    badgeSecondary = a.establishedYear,
-                    title = a.nameOdia,
-                    subtitle = "${a.nameEnglish} • ${a.awardingInstitution}",
-                    body = "ପ୍ରଥମ ଓଡ଼ିଆ ବିଜେତା: ${a.firstOdiaRecipient}\n${a.historyAndObjective}",
-                    payload = a
+            val awardMatches = q.isBlank() ||
+                a.nameOdia.lowercase().contains(q) ||
+                a.nameEnglish.lowercase().contains(q) ||
+                a.awardingInstitution.lowercase().contains(q)
+            val recs = recipients.filter { r ->
+                r.awardId == a.id && (
+                    q.isBlank() ||
+                        r.recipientNameOdia.lowercase().contains(q) ||
+                        r.recipientNameEnglish.lowercase().contains(q) ||
+                        r.awardedWorkOdia.lowercase().contains(q) ||
+                        r.awardYear.toString().contains(q)
+                    )
+            }.sortedByDescending { it.awardYear }
+
+            if (awardMatches || recs.isNotEmpty()) {
+                cards.add(
+                    AcademicCardModel(
+                        id = "award_${a.id}",
+                        badgePrimary = "ପୁରସ୍କାର ପରିଚୟ",
+                        badgeSecondary = a.establishedYear,
+                        title = a.nameOdia,
+                        subtitle = "${a.nameEnglish} • ${a.awardingInstitution}",
+                        body = "ପ୍ରଥମ ଓଡ଼ିଆ ବିଜେତା: ${a.firstOdiaRecipient}\n${a.historyAndObjective}",
+                        payload = a
+                    )
                 )
-            )
-            val recs = recipients.filter { it.awardId == a.id }.sortedByDescending { it.awardYear }
+            }
             recs.forEach { r ->
                 cards.add(
                     AcademicCardModel(
@@ -149,7 +190,8 @@ class AwardsFragment : Fragment() {
         adapter.submitList(cards)
         binding.tvListCountMeta.visibility = View.VISIBLE
         binding.tvListCountMeta.text =
-            "${AcademicUtils.toOdiaDigits(targetAwards.size)} ଟି ସମ୍ମାନ • ବିଜେତାଙ୍କ ପ୍ରବନ୍ଧ ପଢ଼ିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ"
+            "${AcademicUtils.toOdiaDigits(cards.size)} ଟି ତଥ୍ୟ • ବିଜେତାଙ୍କ ପ୍ରବନ୍ଧ ପଢ଼ିବାକୁ କ୍ଲିକ୍ କରନ୍ତୁ"
+        binding.tvEmptyState.visibility = if (cards.isEmpty()) View.VISIBLE else View.GONE
     }
 
     override fun onDestroyView() {

@@ -59,11 +59,20 @@ data class GlobalSearchResult(
     val writers: List<WriterEntity> = emptyList(),
     val works: List<LiteraryWorkEntity> = emptyList(),
     val words: List<DictionaryWordEntity> = emptyList(),
+    val grammarChapters: List<GrammarChapterEntity> = emptyList(),
+    val theories: List<LiteraryTheoryEntity> = emptyList(),
+    val awards: List<LiteraryAwardEntity> = emptyList(),
     val recipients: List<AwardRecipientEntity> = emptyList(),
-    val questions: List<QuestionEntity> = emptyList()
+    val syllabi: List<SyllabusEntity> = emptyList(),
+    val questions: List<QuestionEntity> = emptyList(),
+    val notes: List<PersonalNoteEntity> = emptyList(),
+    val bookmarks: List<BookmarkEntity> = emptyList(),
+    val references: List<ReferenceSourceEntity> = emptyList()
 ) {
     val totalCount: Int
-        get() = periods.size + writers.size + works.size + words.size + recipients.size + questions.size
+        get() = periods.size + writers.size + works.size + words.size +
+            grammarChapters.size + theories.size + awards.size + recipients.size +
+            syllabi.size + questions.size + notes.size + bookmarks.size + references.size
 }
 
 data class ContentInventorySummary(
