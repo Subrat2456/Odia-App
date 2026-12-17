@@ -65,9 +65,59 @@ class ExampleRobolectricTest {
 
         assertEquals("Expected all 30 literary periods", 30, inventory.totalPeriods)
         assertTrue("Expected at least 165 individual writers, got $totalWriters", totalWriters >= 165)
-        assertTrue("Expected at least 10 literary works, got ${inventory.totalWorks}", inventory.totalWorks >= 10)
-        assertTrue("Expected at least 50 questions, got ${inventory.totalQuestions}", inventory.totalQuestions >= 50)
-        assertTrue("Expected at least 30 dictionary words, got ${inventory.totalDictionaryWords}", inventory.totalDictionaryWords >= 30)
+        assertTrue("Expected at least 180 literary works, got ${inventory.totalWorks}", inventory.totalWorks >= 180)
+        assertTrue("Expected at least 90 questions, got ${inventory.totalQuestions}", inventory.totalQuestions >= 90)
+        assertTrue("Expected at least 70 dictionary words, got ${inventory.totalDictionaryWords}", inventory.totalDictionaryWords >= 70)
+
+        val grammarCount = repository.allGrammarChapters.first().size
+        val theoryCount = repository.allTheories.first().size
+        val syllabusCount = repository.allSyllabi.first().size
+        val awardCount = repository.allAwards.first().size
+        val recipientCount = repository.allAwardRecipients.first().size
+        val refCount = repository.allReferences.first().size
+
+        assertTrue("Expected at least 12 grammar chapters, got $grammarCount", grammarCount >= 12)
+        assertTrue("Expected at least 13 literary theories, got $theoryCount", theoryCount >= 13)
+        assertTrue("Expected at least 13 syllabi, got $syllabusCount", syllabusCount >= 13)
+        assertTrue("Expected at least 8 awards, got $awardCount", awardCount >= 8)
+        assertTrue("Expected at least 50 award recipients, got $recipientCount", recipientCount >= 50)
+        assertTrue("Expected at least 17 references, got $refCount", refCount >= 17)
+
+        val allWriters = repository.writersChronological.first()
+        val allWorks = repository.allWorks.first()
+        val writerIds = allWriters.map { it.id }.toSet()
+        val workIds = allWorks.map { it.id }.toSet()
+
+        // Every seeded writer must have populated sections with non-blank body and at least 1 linked work
+        allWriters.forEach { w ->
+            val secs = AcademicUtils.parseArticleSections(w.articleSectionsJson)
+            assertTrue("Writer ${w.id} should have article sections", secs.isNotEmpty())
+            assertTrue("Writer ${w.id} sections must have non-blank body", secs.all { it.body.isNotBlank() })
+            assertTrue(
+                "Writer ${w.id} (${w.nameOdia}) should have at least 1 LiteraryWorkEntity",
+                allWorks.any { it.writerId == w.id }
+            )
+            val bibs = AcademicUtils.parseBibliography(w.bibliographyJson)
+            bibs.forEach { bib ->
+                if (bib.linkedWorkId.isNotBlank()) {
+                    assertTrue(
+                        "Writer ${w.id} bib linkedWorkId '${bib.linkedWorkId}' missing from works",
+                        workIds.contains(bib.linkedWorkId)
+                    )
+                }
+            }
+        }
+
+        // Every award recipient linkedWriterId must resolve to a seeded writer
+        repository.allAwardRecipients.first().forEach { rec ->
+            val lid = rec.linkedWriterId
+            if (!lid.isNullOrBlank()) {
+                assertTrue(
+                    "AwardRecipient '${rec.id}' references unknown writer '$lid'",
+                    writerIds.contains(lid)
+                )
+            }
+        }
 
         val radhanath = repository.getWriterById("radhanath_ray")
         assertNotNull(radhanath)
@@ -107,6 +157,9 @@ class ExampleRobolectricTest {
         assertTrue(jnanpithSearch.writers.size >= 4)
         assertTrue(repository.globalSearch("ଗଣକବି").writers.any { it.id == "baishnab_pani" })
         assertTrue(repository.globalSearch("ବିଜ୍ଞାନ ସାହିତ୍ୟ").writers.any { it.id == "gokulananda_mohapatra" })
+
+        // Verify full-screen AddEntryFragment resource exists
+        assertNotNull(context.resources.getLayout(R.layout.fragment_add_entry))
     }
 
     @Test
@@ -122,7 +175,7 @@ class ExampleRobolectricTest {
         repository.toggleBookmark("WRITER", "sarala_das", "ସାରଳା ଦାସ", "ସାରଳା ଯୁଗ", false)
         assertTrue(repository.isBookmarked("WRITER", "sarala_das").first())
 
-        repository.saveNote(
+        val savedId = repository.saveNote(
             PersonalNoteEntity(
                 linkedItemType = "WRITER",
                 linkedItemId = "radhanath_ray",
@@ -133,6 +186,9 @@ class ExampleRobolectricTest {
             )
         )
         assertEquals(1, repository.allNotes.first().size)
+        val fetchedNote = repository.getNoteById(savedId)
+        assertNotNull(fetchedNote)
+        assertEquals("UGC NET ନୋଟ୍", fetchedNote!!.title)
 
         val noteSearch = repository.globalSearch("ମହାଯାତ୍ରା")
         assertTrue(noteSearch.notes.any { it.title == "UGC NET ନୋଟ୍" })

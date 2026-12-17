@@ -15,6 +15,7 @@ import com.example.R
 import com.example.databinding.FragmentDetailScrollBinding
 import com.subrat.odiasahityayuga.adapters.AcademicSectionInflater
 import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
 
@@ -61,6 +62,9 @@ class WorkDetailFragment : Fragment() {
                         if (work != null) {
                             currentWork = work
                             renderWork(work)
+                        } else {
+                            currentWork = null
+                            renderMissingWork(workId)
                         }
                     }
                 }
@@ -77,8 +81,50 @@ class WorkDetailFragment : Fragment() {
         }
     }
 
+    private fun renderMissingWork(workId: String) {
+        binding.toolbar.title = "କୃତି ବିବରଣୀ"
+        binding.tvDetailBadge.text = "ଅଜ୍ଞାତ କୃତି"
+        binding.tvDetailTitle.text = "କୃତି ବିବରଣୀ ମିଳିଲା ନାହିଁ"
+        binding.tvDetailSubtitle.text = "ଦୟାକରି ଗ୍ରନ୍ଥାଳୟରୁ ଅନ୍ୟ କୃତି ବାଛନ୍ତୁ କିମ୍ବା ନୂତନ କୃତି ଯୋଡ଼ନ୍ତୁ।"
+        binding.btnPrimaryAction.visibility = View.VISIBLE
+        binding.btnPrimaryAction.text = "ନୂତନ କୃତି ଯୋଡ଼ନ୍ତୁ"
+        binding.btnPrimaryAction.setOnClickListener {
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf("entryType" to AddEntryFragment.TYPE_WORK)
+            )
+        }
+        binding.btnSecondaryAction.visibility = View.GONE
+
+        binding.sectionsContainer.removeAllViews()
+        AcademicSectionInflater.addSectionBlock(
+            binding.sectionsContainer,
+            "ସୂଚନା",
+            "ଚୟନିତ କୃତି (${workId.ifBlank { "—" }}) ତଥ୍ୟାଧାରରେ ଉପଲବ୍ଧ ନାହିଁ କିମ୍ବା ହଟାଯାଇଛି। ଆପଣ ତଳୁ ଗ୍ରନ୍ଥାଳୟକୁ ଯାଇ ଅନ୍ୟ କୃତି ପଢ଼ିପାରିବେ କିମ୍ବା ନୂତନ କୃତି ଯୋଡ଼ିପାରିବେ।"
+        )
+        AcademicSectionInflater.addSimpleClickableCard(
+            container = binding.sectionsContainer,
+            badge = "ସାହିତ୍ୟ ଗ୍ରନ୍ଥାଳୟ",
+            title = "ସମସ୍ତ କୃତି ତାଲିକା ଦେଖନ୍ତୁ",
+            subtitle = "Open Literary Works Library",
+            body = "ଓଡ଼ିଆ ସାହିତ୍ୟର ସମସ୍ତ ଯୁଗର ମୌଳିକ କୃତି ଓ ସମୀକ୍ଷା ପଢ଼ିବା ପାଇଁ ଏଠାରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+        ) {
+            findNavController().navigate(R.id.libraryFragment)
+        }
+    }
+
     private fun renderWork(w: LiteraryWorkEntity) {
         binding.toolbar.title = w.titleOdia
+        binding.btnPrimaryAction.visibility = View.VISIBLE
+        binding.btnPrimaryAction.text = "ପାଠକ ମୋଡ୍"
+        binding.btnPrimaryAction.setOnClickListener {
+            findNavController().navigate(
+                R.id.readerFragment,
+                bundleOf("itemType" to "WORK", "itemId" to w.id)
+            )
+        }
+        binding.btnSecondaryAction.visibility = View.VISIBLE
+
         val domainBadge = if (w.isPublicDomain) "ସାର୍ବଜନୀନ କ୍ଷେତ୍ର (Public Domain)" else "କପିରାଇଟ୍ ସୁରକ୍ଷିତ (ମୌଳିକ ସମୀକ୍ଷା)"
         binding.tvDetailBadge.text = "${w.genreOdia} • $domainBadge"
         binding.tvDetailTitle.text = w.titleOdia

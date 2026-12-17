@@ -17,9 +17,8 @@ import com.example.R
 import com.example.databinding.FragmentListScreenBinding
 import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.WriterListAdapter
-import com.subrat.odiasahityayuga.data.entities.LiteraryPeriodEntity
 import com.subrat.odiasahityayuga.data.entities.WriterEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -31,7 +30,6 @@ class WritersListFragment : Fragment() {
     private val vm: SahityaMainViewModel by activityViewModels()
 
     private var allWriters: List<WriterEntity> = emptyList()
-    private var cachedPeriods: List<LiteraryPeriodEntity> = emptyList()
     private var eraFilter = "ALL"
     private var sortByAlpha = false
     private var query = ""
@@ -77,11 +75,13 @@ class WritersListFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ ସାହିତ୍ୟିକ"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddWriterDialog(
-                context = requireContext(),
-                vm = vm,
-                periods = cachedPeriods,
-                prefillName = query.trim()
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_WRITER,
+                    "prefillTitle" to query.trim(),
+                    "prefillId" to periodArg
+                )
             )
         }
 
@@ -98,7 +98,6 @@ class WritersListFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.allPeriods.collect { cachedPeriods = it } }
                 launch {
                     val flow = if (periodArg.isNotBlank()) {
                         vm.repository.getWritersByPeriod(periodArg)

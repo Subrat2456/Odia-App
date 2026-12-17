@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -18,7 +19,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.DictionaryWordEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -52,10 +53,12 @@ class DictionaryFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ ଶବ୍ଦ"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddDictionaryWordDialog(
-                context = requireContext(),
-                vm = vm,
-                prefillWord = binding.etSearch.text?.toString()?.trim().orEmpty()
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_DICTIONARY,
+                    "prefillTitle" to binding.etSearch.text?.toString()?.trim().orEmpty()
+                )
             )
         }
 

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -17,7 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.ReferenceSourceEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -54,10 +55,12 @@ class SourcesReferencesFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ ସନ୍ଦର୍ଭ"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddReferenceDialog(
-                context = requireContext(),
-                vm = vm,
-                prefillTitle = query.trim()
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_REFERENCE,
+                    "prefillTitle" to query.trim()
+                )
             )
         }
 

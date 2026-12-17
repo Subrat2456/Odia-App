@@ -257,10 +257,20 @@ class WriterProfileFragment : Fragment() {
                             subtitle = item.publisher.ifBlank { item.theme },
                             body = "${item.theme}\nଗୁରୁତ୍ୱ: ${item.importance}"
                         ) {
-                            if (item.linkedWorkId.isNotBlank()) {
+                            val targetWorkId = item.linkedWorkId.ifBlank {
+                                linkedWorks.firstOrNull {
+                                    it.titleOdia.equals(item.title, ignoreCase = true)
+                                }?.id.orEmpty()
+                            }
+                            if (targetWorkId.isNotBlank()) {
                                 findNavController().navigate(
                                     R.id.workDetailFragment,
-                                    bundleOf("workId" to item.linkedWorkId)
+                                    bundleOf("workId" to targetWorkId)
+                                )
+                            } else {
+                                findNavController().navigate(
+                                    R.id.writerWorksFragment,
+                                    bundleOf("writerId" to w.id)
                                 )
                             }
                         }

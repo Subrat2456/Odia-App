@@ -21,8 +21,7 @@ import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.AwardRecipientEntity
 import com.subrat.odiasahityayuga.data.entities.LiteraryAwardEntity
-import com.subrat.odiasahityayuga.data.entities.WriterEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -35,7 +34,6 @@ class AwardsFragment : Fragment() {
 
     private var awards: List<LiteraryAwardEntity> = emptyList()
     private var recipients: List<AwardRecipientEntity> = emptyList()
-    private var cachedWriters: List<WriterEntity> = emptyList()
     private var selectedAwardId = "ALL"
     private var query = ""
     private lateinit var adapter: AcademicCardAdapter
@@ -62,11 +60,9 @@ class AwardsFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ ବିଜେତା"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddAwardRecipientDialog(
-                context = requireContext(),
-                vm = vm,
-                awards = awards,
-                writers = cachedWriters
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf("entryType" to AddEntryFragment.TYPE_AWARD_RECIPIENT)
             )
         }
 
@@ -96,7 +92,6 @@ class AwardsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
                 launch {
                     vm.repository.allAwards.collect { list ->
                         awards = list

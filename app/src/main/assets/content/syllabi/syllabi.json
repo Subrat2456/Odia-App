@@ -115,5 +115,57 @@
     "linkedPeriodIds": "p16_sabuja,p20_post_indep,p23_feminist,p28_folk",
     "linkedWriterIds": "fakir_mohan_senapati,kalindi_charan_panigrahi,gopinath_mohanty,surendra_mohanty,manoj_das,pratibha_ray,binapani_mohanty,nilakantha_das",
     "syllabusVersion": "UGC-NTA Official Code 23"
+  },
+  {
+    "id": "syl_osstet_rht",
+    "levelCode": "BED",
+    "levelLabelOdia": "OSSTET / RHT / LTR ଓଡ଼ିଆ ଶିକ୍ଷକ ପରୀକ୍ଷା",
+    "universityName": "BSE Odisha & OSSC (TGT Arts / Odia Teacher)",
+    "courseName": "Odisha Secondary School Teacher Eligibility & Recruitment",
+    "semesterOrPaper": "ଗଦ୍ୟ, ପଦ୍ୟ, ବ୍ୟାକରଣ ଓ ଶିକ୍ଷାଦାନ ପଦ୍ଧତି",
+    "unitTitle": "OSSTET / LTR: କାବ୍ୟ, କଥାସାହିତ୍ୟ, ଶୁଦ୍ଧ ବନାନ ଓ ବ୍ୟାକରଣ",
+    "chaptersSummary": "ସାରଳା ଦାସ, ଜଗନ୍ନାଥ ଦାସ, ଉପେନ୍ଦ୍ର ଭଞ୍ଜ, ରାଧାନାଥ ରାୟ, ଗଙ୍ଗାଧର ମେହେର, ଗୋପବନ୍ଧୁ, ଫକୀରମୋହନ, ଗୋଦାବରୀଶ; କାରକ-ବିଭକ୍ତି, ସମାସ, ସନ୍ଧି, କୃଦନ୍ତ-ତଦ୍ଧିତ, ଣତ୍ୱ-ଷତ୍ୱ ବିଧି ଓ ବୋଧଗମ୍ୟତା।",
+    "linkedPeriodIds": "p04_sarala,p05_panchasakha,p07_riti,p14_radhanath,p15_satyabadi",
+    "linkedWriterIds": "sarala_das,jagannath_das,upendra_bhanja,radhanath_ray,gangadhar_meher,gopabandhu_das,fakir_mohan_senapati,godabarish_mishra",
+    "syllabusVersion": "BSE / OSSC Latest"
+  },
+  {
+    "id": "syl_opsc_ssb",
+    "levelCode": "UGC_NET",
+    "levelLabelOdia": "OPSC / SSB ଓଡ଼ିଆ ଅଧ୍ୟାପକ ଓ OAS ମେନ୍ସ",
+    "universityName": "Odisha Public Service Commission & State Selection Board",
+    "courseName": "OPSC Civil Services Optional & SSB Lecturer in Odia",
+    "semesterOrPaper": "Paper I & II — ସମଗ୍ର ଓଡ଼ିଆ ସାହିତ୍ୟର ଇତିହାସ ଓ ପାଠ୍ୟଗ୍ରନ୍ଥ",
+    "unitTitle": "OPSC / SSB: ଭାଷା-ଇତିହାସ, ଧାର୍ମିକ-ରୀତି-ଆଧୁନିକ ଯୁଗ ଓ ପାଠ୍ୟବିଶ୍ଳେଷଣ",
+    "chaptersSummary": "ଓଡ଼ିଆ ଲିପି-ଭାଷାର ବିକାଶ, ଚର୍ଯ୍ୟାପଦ, ନାଥ ସାହିତ୍ୟ, ସାରଳା ମହାଭାରତ, ଭାଗବତ, ରସକଲ୍ଲୋଳ, ବିଦଗ୍ଧ ଚିନ୍ତାମଣି, ଚିଲିକା, ତପସ୍ୱିନୀ, ଛ ମାଣ ଆଠ ଗୁଣ୍ଠ, ମାଟିର ମଣିଷ, ପରଜା, ଅରଣ୍ୟ ଫସଲ, ଶ୍ରୀରାଧା।",
+    "linkedPeriodIds": "p01_ancient_inscriptions,p02_charyagiti,p04_sarala,p05_panchasakha,p07_riti,p14_radhanath,p16_sabuja,p20_post_indep,p21_nabya",
+    "linkedWriterIds": "sarala_das,jagannath_das,dinakrushna_das,abhimanyu_samantasinghar,radhanath_ray,fakir_mohan_senapati,kalindi_charan_panigrahi,gopinath_mohanty,manoranjan_das,ramakanta_rath",
+    "syllabusVersion": "OPSC / SSB Official"
+  },
+  {
+    "id": "syl_phd_cw",
+    "levelCode": "MA",
+    "levelLabelOdia": "PhD କୋର୍ସୱାର୍କ ଓ ଗବେଷଣା (Research Methodology)",
+    "universityName": "ଉତ୍କଳ, ରେଭେନ୍ସା, ସମ୍ବଲପୁର, ବ୍ରହ୍ମପୁର, ଓଡ଼ିଆ ବିଶ୍ୱବିଦ୍ୟାଳୟ (ସତ୍ୟବାଦୀ)",
+    "courseName": "Ph.D. Coursework in Odia Studies",
+    "semesterOrPaper": "Research Methodology, Textual Criticism & Publication Ethics",
+    "unitTitle": "PhD: ପାଣ୍ଡୁଲିପି ବିଜ୍ଞାନ, ପାଠାଲୋଚନା, ଥିସିସ୍ ଲେଖନ ଓ ଗବେଷଣା ନୈତିକତା",
+    "chaptersSummary": "ତାଳପତ୍ର ପୋଥି ସଂରକ୍ଷଣ ଓ ସୂଚୀକରଣ, ପାଠାନ୍ତର ବିଚାର, ଅଭିଲେଖାଗାର ଗବେଷଣା, ଗୁଣାତ୍ମକ-ତୁଳନାତ୍ମକ ପଦ୍ଧତି, MLA ସନ୍ଦର୍ଭ, ଚୌର୍ଯ୍ୟବୃତ୍ତି ନିବାରଣ (UGC CPE-RPE)।",
+    "linkedPeriodIds": "p01_ancient_inscriptions,p04_sarala,p27_criticism,p30_digital",
+    "linkedWriterIds": "artaballabha_mohanty,natabar_samantaray,kunjabihari_tripathy,khageshwar_mahapatra,dasharathi_das",
+    "syllabusVersion": "UGC PhD Regulations"
+  },
+  {
+    "id": "syl_ba_drama_essays",
+    "levelCode": "BA",
+    "levelLabelOdia": "+୩ / ବି.ଏ. ଓଡ଼ିଆ — ନାଟକ, ପ୍ରବନ୍ଧ ଓ ସାମ୍ବାଦିକତା",
+    "universityName": "ଓଡ଼ିଶା ରାଜ୍ୟ ଉଚ୍ଚଶିକ୍ଷା ପରିଷଦ (OSHEC)",
+    "courseName": "B.A. Odia Honours — Drama, Essay & Journalism",
+    "semesterOrPaper": "ସେମିଷ୍ଟାର ୫ ଓ ୬ — ଓଡ଼ିଆ ନାଟ୍ୟ, ଗଦ୍ୟ ଓ ପତ୍ରପତ୍ରିକା",
+    "unitTitle": "ଓଡ଼ିଆ ନାଟକ, ପ୍ରବନ୍ଧ, କୋଶ ସାହିତ୍ୟ ଓ ପତ୍ରପତ୍ରିକାର ଇତିହାସ",
+    "chaptersSummary": "ଜଗନମୋହନ ଲାଲ ('ବାବାଜୀ'), ରାମଶଙ୍କର ରାୟ ('କାଞ୍ଚି-କାବେରୀ'), ଅଶ୍ୱିନୀ କୁମାର ଘୋଷ, କାଳୀଚରଣ ପଟ୍ଟନାୟକ, ମନୋରଞ୍ଜନ ଦାସ, ଗୋପାଳ ଛୋଟରାୟ, ବିଜୟ ମିଶ୍ର; ଉତ୍କଳ ଦୀପିକା, ଉତ୍କଳ ସାହିତ୍ୟ, ସତ୍ୟବାଦୀ, ଡଗର; ପୂର୍ଣ୍ଣଚନ୍ଦ୍ର ଓଡ଼ିଆ ଭାଷାକୋଷ।",
+    "linkedPeriodIds": "p13_modern_bg,p14_radhanath,p20_post_indep,p26_journalism",
+    "linkedWriterIds": "jagannmohan_lal,ramashankar_ray,aswini_kumar_ghosh,kalicharana_pattanayak,manoranjan_das,gopal_chhotray,bijay_mishra,gourishankar_ray,bishwanath_kar,gopalachandra_praharaj",
+    "syllabusVersion": "CBCS Model Syllabus"
   }
 ]

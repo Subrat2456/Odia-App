@@ -25,8 +25,15 @@ class ContentImporter(
     ) = withContext(Dispatchers.IO) {
         val existingPeriods = db.literaryPeriodDao().count()
         val existingWriters = db.writerDao().count()
+        val existingWorks = db.literaryWorkDao().count()
         val existingQuestions = db.questionDao().count()
-        if (existingPeriods >= 30 && existingWriters >= 160 && existingQuestions >= 30) {
+        val existingWords = db.dictionaryDao().count()
+        if (existingPeriods >= 30 &&
+            existingWriters >= 160 &&
+            existingWorks >= 180 &&
+            existingQuestions >= 85 &&
+            existingWords >= 65
+        ) {
             onProgress(100, "ସ୍ଥାନୀୟ ତଥ୍ୟଭଣ୍ଡାର ପ୍ରସ୍ତୁତ ଅଛି")
             return@withContext
         }
@@ -49,10 +56,15 @@ class ContentImporter(
         val enrichedDetailedWriters = ComprehensiveCatalogBuilder.enrichExistingWriters(rawDetailedWriters)
         val detailedIds = enrichedDetailedWriters.map { it.id }.toSet()
         val catalogWriters = ComprehensiveCatalogBuilder.buildAdditionalWriters(detailedIds)
-        val allWriters = enrichedDetailedWriters + catalogWriters
+        val rawAllWriters = enrichedDetailedWriters + catalogWriters
 
         onProgress(56, "ସାହିତ୍ୟ କୃତି ଓ ମୂଳପାଠ ସଂରକ୍ଷଣ ହେଉଛି...")
-        val works = parseWorks(readAssetText("content/literary_works/works.json"), verificationDate)
+        val jsonWorks = parseWorks(readAssetText("content/literary_works/works.json"), verificationDate)
+        val (works, allWriters) = ComprehensiveWorksBuilder.buildWorksAndLinkWriters(
+            allWriters = rawAllWriters,
+            existingWorks = jsonWorks,
+            verificationDate = verificationDate
+        )
         val originalTexts = parseOriginalTexts(readAssetText("content/original_texts/texts.json"))
 
         onProgress(68, "ଓଡ଼ିଆ ଅଭିଧାନ, ବ୍ୟାକରଣ ଓ ସାହିତ୍ୟତତ୍ତ୍ୱ ଯୋଡ଼ାଯାଉଛି...")

@@ -230,4 +230,42 @@
         android:name="com.subrat.odiasahityayuga.ui.settings.AboutFragment"
         android:label="@string/title_about" />
 
+    <fragment
+        android:id="@+id/addEntryFragment"
+        android:name="com.subrat.odiasahityayuga.ui.common.AddEntryFragment"
+        android:label="ନୂତନ ବିଷୟ ଯୋଡ଼ନ୍ତୁ">
+        <argument
+            android:name="entryType"
+            android:defaultValue="CHOOSER"
+            app:argType="string" />
+        <argument
+            android:name="allowTypeSwitch"
+            android:defaultValue="false"
+            app:argType="boolean" />
+        <argument
+            android:name="prefillTitle"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="prefillId"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="linkedType"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="linkedTitle"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="noteId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="nextOrder"
+            android:defaultValue="1"
+            app:argType="integer" />
+    </fragment>
+
 </navigation>

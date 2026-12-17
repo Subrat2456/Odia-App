@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -23,7 +24,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicSectionInflater
 import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
 import com.subrat.odiasahityayuga.data.entities.OriginalTextSectionEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -35,7 +36,6 @@ class WordByWordFragment : Fragment() {
     private val vm: SahityaMainViewModel by activityViewModels()
 
     private var availableWorks: List<LiteraryWorkEntity> = emptyList()
-    private var allWorks: List<LiteraryWorkEntity> = emptyList()
     private var selectedWorkId: String = ""
     private var currentSection: OriginalTextSectionEntity? = null
     private var searchQuery: String = ""
@@ -50,11 +50,12 @@ class WordByWordFragment : Fragment() {
         selectedWorkId = arguments?.getString("workId").orEmpty()
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.btnAddOriginalSection.setOnClickListener {
-            AddEntryDialogs.showAddOriginalSectionDialog(
-                context = requireContext(),
-                vm = vm,
-                works = allWorks.ifEmpty { availableWorks },
-                preselectedWorkId = selectedWorkId
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_ORIGINAL_SECTION,
+                    "prefillId" to selectedWorkId
+                )
             )
         }
         binding.etSearchWord.doAfterTextChanged {
@@ -71,7 +72,6 @@ class WordByWordFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.allWorks.collect { allWorks = it } }
                 launch {
                     vm.repository.worksWithOriginalText.collect { works ->
                         availableWorks = works

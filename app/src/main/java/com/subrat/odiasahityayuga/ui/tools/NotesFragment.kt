@@ -5,8 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.LinearLayout
+import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -20,6 +19,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.PersonalNoteEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -50,12 +50,12 @@ class NotesFragment : Fragment() {
 
         binding.fabAction.visibility = View.VISIBLE
         binding.fabAction.text = "ନୂତନ ନୋଟ୍"
-        binding.fabAction.setOnClickListener { showNoteEditorDialog(null) }
+        binding.fabAction.setOnClickListener { openNoteEditor(0L) }
 
         adapter = AcademicCardAdapter(
             onClick = { card ->
                 val note = card.payload as? PersonalNoteEntity ?: return@AcademicCardAdapter
-                showNoteEditorDialog(note)
+                openNoteEditor(note.id)
             },
             onLongClick = { card ->
                 val note = card.payload as? PersonalNoteEntity ?: return@AcademicCardAdapter
@@ -102,57 +102,14 @@ class NotesFragment : Fragment() {
         binding.tvEmptyState.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
     }
 
-    private fun showNoteEditorDialog(existing: PersonalNoteEntity?) {
-        val layout = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(48, 24, 48, 8)
-        }
-        val etTitle = EditText(requireContext()).apply {
-            hint = "ନୋଟ୍ ଶୀର୍ଷକ"
-            setText(existing?.title.orEmpty())
-        }
-        val etTags = EditText(requireContext()).apply {
-            hint = "ଟ୍ୟାଗ୍ (ଉଦା: UGC NET, ରାଧାନାଥ)"
-            setText(existing?.tags.orEmpty())
-        }
-        val etContent = EditText(requireContext()).apply {
-            hint = "ଆପଣଙ୍କର ଅଧ୍ୟୟନ ନୋଟ୍ ଏଠାରେ ଲେଖନ୍ତୁ..."
-            minLines = 4
-            setText(existing?.content.orEmpty())
-        }
-        layout.addView(etTitle)
-        layout.addView(etTags)
-        layout.addView(etContent)
-
-        val builder = AlertDialog.Builder(requireContext())
-            .setTitle(if (existing == null) "ନୂତନ ଅଧ୍ୟୟନ ନୋଟ୍" else "ନୋଟ୍ ସମ୍ପାଦନା")
-            .setView(layout)
-            .setPositiveButton("ସଂରକ୍ଷଣ") { _, _ ->
-                val title = etTitle.text.toString().trim()
-                val content = etContent.text.toString().trim()
-                if (title.isNotEmpty() || content.isNotEmpty()) {
-                    vm.saveNote(
-                        PersonalNoteEntity(
-                            id = existing?.id ?: 0L,
-                            linkedItemType = existing?.linkedItemType ?: "GENERAL",
-                            linkedItemId = existing?.linkedItemId ?: "",
-                            linkedItemTitle = existing?.linkedItemTitle ?: "",
-                            title = title.ifBlank { "ଶୀର୍ଷକହୀନ ନୋଟ୍" },
-                            content = content,
-                            tags = etTags.text.toString().trim(),
-                            createdAt = existing?.createdAt ?: System.currentTimeMillis(),
-                            updatedAt = System.currentTimeMillis()
-                        )
-                    )
-                }
-            }
-            .setNegativeButton("ବାତିଲ୍", null)
-        if (existing != null) {
-            builder.setNeutralButton("ସେୟାର") { _, _ ->
-                AcademicUtils.shareText(requireContext(), existing.title, existing.content)
-            }
-        }
-        builder.show()
+    private fun openNoteEditor(noteId: Long) {
+        findNavController().navigate(
+            R.id.addEntryFragment,
+            bundleOf(
+                "entryType" to AddEntryFragment.TYPE_NOTE,
+                "noteId" to noteId
+            )
+        )
     }
 
     override fun onDestroyView() {

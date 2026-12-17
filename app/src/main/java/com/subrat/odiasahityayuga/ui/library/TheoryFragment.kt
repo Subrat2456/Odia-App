@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -19,7 +20,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.LiteraryTheoryEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -57,11 +58,13 @@ class TheoryFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ ତତ୍ତ୍ୱ"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddTheoryDialog(
-                context = requireContext(),
-                vm = vm,
-                prefillTitle = query.trim(),
-                nextOrder = allTheories.size + 1
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_THEORY,
+                    "prefillTitle" to query.trim(),
+                    "nextOrder" to (allTheories.size + 1)
+                )
             )
         }
 

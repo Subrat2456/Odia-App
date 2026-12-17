@@ -112,6 +112,7 @@ class SahityaRepository(
 
     val allNotes: Flow<List<PersonalNoteEntity>> = db.userStudyDao().getAllNotes()
     fun searchNotes(q: String): Flow<List<PersonalNoteEntity>> = db.userStudyDao().searchNotes(q)
+    suspend fun getNoteById(id: Long): PersonalNoteEntity? = db.userStudyDao().getNoteById(id)
     suspend fun saveNote(note: PersonalNoteEntity): Long = db.userStudyDao().upsertNote(note)
     suspend fun deleteNote(note: PersonalNoteEntity) = db.userStudyDao().deleteNote(note)
 

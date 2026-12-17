@@ -5,8 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.LinearLayout
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -14,10 +13,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.R
 import com.example.databinding.FragmentStudyPlannerBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.StudyGoalEntity
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -36,7 +37,12 @@ class StudyPlannerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
-        binding.fabAddGoal.setOnClickListener { showAddGoalDialog() }
+        binding.fabAddGoal.setOnClickListener {
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf("entryType" to AddEntryFragment.TYPE_STUDY_GOAL)
+            )
+        }
 
         val adapter = AcademicCardAdapter(
             onClick = { card ->
@@ -82,43 +88,6 @@ class StudyPlannerFragment : Fragment() {
         }
     }
 
-    private fun showAddGoalDialog() {
-        val layout = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(48, 24, 48, 8)
-        }
-        val etTitle = EditText(requireContext()).apply { hint = "ଅଧ୍ୟୟନ ଲକ୍ଷ୍ୟ (ଉଦା: ରାଧାନାଥ ଯୁଗ ଓ ଚିଲିକା ସମାପ୍ତ)" }
-        val etLevel = EditText(requireContext()).apply { hint = "ପରୀକ୍ଷା ସ୍ତର (UGC NET / MA / BA / +2)" }
-        val etDate = EditText(requireContext()).apply { hint = "ଲକ୍ଷ୍ୟ ତାରିଖ (ଉଦା: ଆଜି / ଏହି ସପ୍ତାହ)" }
-        val etDesc = EditText(requireContext()).apply { hint = "ବିସ୍ତୃତ ବିବରଣୀ" }
-        layout.addView(etTitle)
-        layout.addView(etLevel)
-        layout.addView(etDate)
-        layout.addView(etDesc)
-
-        AlertDialog.Builder(requireContext())
-            .setTitle("ନୂତନ ଅଧ୍ୟୟନ ଲକ୍ଷ୍ୟ ଯୋଡ଼ନ୍ତୁ")
-            .setView(layout)
-            .setPositiveButton("ଯୋଡ଼ନ୍ତୁ") { _, _ ->
-                val title = etTitle.text.toString().trim()
-                if (title.isNotEmpty()) {
-                    vm.saveStudyGoal(
-                        StudyGoalEntity(
-                            title = title,
-                            targetExam = etLevel.text.toString().trim().ifBlank { "UGC NET Odia" },
-                            targetDateLabel = etDate.text.toString().trim().ifBlank { "ଏହି ସପ୍ତାହ" },
-                            dailyMinutesTarget = 60,
-                            completedMinutesToday = 0,
-                            subjectsSummary = etDesc.text.toString().trim(),
-                            revisionNotes = "",
-                            isCompleted = false
-                        )
-                    )
-                }
-            }
-            .setNegativeButton("ବାତିଲ୍", null)
-            .show()
-    }
 
     override fun onDestroyView() {
         super.onDestroyView()

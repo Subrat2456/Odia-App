@@ -312,20 +312,25 @@ object ComprehensiveCatalogBuilder {
         }
 
         val sections = JSONArray().apply {
-            put(section("୧", "ଉପକ୍ରମ ଓ ସାହିତ୍ୟିକ ପରିଚୟ", shortIntro))
-            put(section("୨", "ଯୁଗ, ଧାରା ଓ ଐତିହାସିକ ପୃଷ୍ଠଭୂମି", "${spec.nameOdia} ଓଡ଼ିଆ ସାହିତ୍ୟର ${spec.periodNameOdia}ର ଜଣେ ପ୍ରମୁଖ ପ୍ରତିନିଧି। ${spec.literaryPhilosophy}$extraAcademic"))
-            put(section("୩", "ପ୍ରମୁଖ କୃତି ଓ ବିଷୟବସ୍ତୁ", "ତାଙ୍କ ସାହିତ୍ୟିକ କୃତିସମ୍ଭାର (${spec.majorWorksSummary}) ଓଡ଼ିଆ ସାହିତ୍ୟର '${spec.primaryGenres}' ବିଭାଗକୁ ସମୃଦ୍ଧ କରିଛି।"))
-            put(section("୪", "ଭାଷା, ଶୈଳୀ ଓ କଳାତ୍ମକ ବୈଶିଷ୍ଟ୍ୟ", styleNote))
-            put(section("୫", "ପରୀକ୍ଷା ଉପଯୋଗୀ ସାରାଂଶ ଓ ମୂଲ୍ୟାଙ୍କନ (+୨/+୩/PG/NET)", examAnswer))
+            put(section(1, "ଉପକ୍ରମ ଓ ସାହିତ୍ୟିକ ପରିଚୟ", shortIntro))
+            put(section(2, "ଯୁଗ, ଧାରା ଓ ଐତିହାସିକ ପୃଷ୍ଠଭୂମି", "${spec.nameOdia} ଓଡ଼ିଆ ସାହିତ୍ୟର ${spec.periodNameOdia}ର ଜଣେ ପ୍ରମୁଖ ପ୍ରତିନିଧି। ${spec.literaryPhilosophy}$extraAcademic"))
+            put(section(3, "ପ୍ରମୁଖ କୃତି ଓ ବିଷୟବସ୍ତୁ", "ତାଙ୍କ ସାହିତ୍ୟିକ କୃତିସମ୍ଭାର (${spec.majorWorksSummary}) ଓଡ଼ିଆ ସାହିତ୍ୟର '${spec.primaryGenres}' ବିଭାଗକୁ ସମୃଦ୍ଧ କରିଛି।"))
+            put(section(4, "ଭାଷା, ଶୈଳୀ ଓ କଳାତ୍ମକ ବୈଶିଷ୍ଟ୍ୟ", styleNote))
+            put(section(5, "ପରୀକ୍ଷା ଉପଯୋଗୀ ସାରାଂଶ ଓ ମୂଲ୍ୟାଙ୍କନ (+୨/+୩/PG/NET)", examAnswer))
         }
 
+        val firstCategory = spec.primaryGenres.split(",").firstOrNull()?.trim().orEmpty().ifBlank { "ସାହିତ୍ୟ" }
+        val parsedWorkTitles = ComprehensiveWorksBuilder.splitWorksOutsideParens(spec.majorWorksSummary)
         val bib = JSONArray().apply {
-            spec.majorWorksSummary.split(",").map { it.trim() }.filter { it.isNotBlank() }.forEach { wTitle ->
+            parsedWorkTitles.forEach { wTitle ->
                 put(JSONObject().apply {
+                    put("category", firstCategory)
                     put("title", wTitle)
-                    put("genre", spec.primaryGenres.split(",").firstOrNull()?.trim() ?: "ସାହିତ୍ୟ")
                     put("year", spec.lifespanOdia)
-                    put("note", "${spec.nameOdia}ଙ୍କ ଉଲ୍ଲେଖନୀୟ ରଚନା")
+                    put("publisher", spec.periodNameOdia)
+                    put("theme", spec.literaryPhilosophy)
+                    put("importance", "${spec.nameOdia}ଙ୍କ ଉଲ୍ଲେଖନୀୟ ରଚନା")
+                    put("linkedWorkId", ComprehensiveWorksBuilder.workIdFor(spec.id, wTitle))
                 })
             }
         }
@@ -333,16 +338,19 @@ object ComprehensiveCatalogBuilder {
         val chars = JSONArray().apply {
             put(JSONObject().apply {
                 put("title", "ସାହିତ୍ୟିକ ଦୃଷ୍ଟିଭଙ୍ଗୀ")
-                put("detail", spec.literaryPhilosophy)
+                put("explanation", spec.literaryPhilosophy)
+                put("exampleQuote", "")
             })
             put(JSONObject().apply {
                 put("title", "ଭାଷା ଓ ଶୈଳୀ")
-                put("detail", styleNote)
+                put("explanation", styleNote)
+                put("exampleQuote", "")
             })
             if (spec.academicNote.isNotBlank()) {
                 put(JSONObject().apply {
                     put("title", "ଗବେଷଣା ସୂଚନା")
-                    put("detail", spec.academicNote)
+                    put("explanation", spec.academicNote)
+                    put("exampleQuote", "")
                 })
             }
         }
@@ -409,9 +417,11 @@ object ComprehensiveCatalogBuilder {
         put("value", value)
     }
 
-    private fun section(number: String, heading: String, content: String) = JSONObject().apply {
+    private fun section(number: Int, heading: String, body: String) = JSONObject().apply {
         put("number", number)
         put("heading", heading)
-        put("content", content)
+        put("body", body)
+        put("quotation", "")
+        put("subPoints", JSONArray())
     }
 }

@@ -21,7 +21,7 @@ import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.*
 import com.subrat.odiasahityayuga.domain.models.GlobalSearchResult
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -34,10 +34,6 @@ class GlobalSearchFragment : Fragment() {
 
     private var latestResult = GlobalSearchResult()
     private var selectedCategory = "ALL"
-    private var cachedPeriods: List<LiteraryPeriodEntity> = emptyList()
-    private var cachedWriters: List<WriterEntity> = emptyList()
-    private var cachedAwards: List<LiteraryAwardEntity> = emptyList()
-    private var cachedWorks: List<LiteraryWorkEntity> = emptyList()
     private lateinit var adapter: AcademicCardAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -59,14 +55,13 @@ class GlobalSearchFragment : Fragment() {
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
             val currentQuery = binding.etSearch.text?.toString()?.trim().orEmpty()
-            AddEntryDialogs.showQuickAddChooserDialog(
-                context = requireContext(),
-                vm = vm,
-                prefillText = currentQuery,
-                periods = cachedPeriods,
-                writers = cachedWriters,
-                awards = cachedAwards,
-                works = cachedWorks
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_CHOOSER,
+                    "allowTypeSwitch" to true,
+                    "prefillTitle" to currentQuery
+                )
             )
         }
 
@@ -126,10 +121,6 @@ class GlobalSearchFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.allPeriods.collect { cachedPeriods = it } }
-                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
-                launch { vm.repository.allAwards.collect { cachedAwards = it } }
-                launch { vm.repository.allWorks.collect { cachedWorks = it } }
                 launch {
                     vm.searchResult.collect { res ->
                         latestResult = res

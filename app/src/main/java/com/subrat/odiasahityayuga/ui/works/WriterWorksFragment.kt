@@ -18,8 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
-import com.subrat.odiasahityayuga.data.entities.WriterEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -31,7 +30,6 @@ class WriterWorksFragment : Fragment() {
     private val vm: SahityaMainViewModel by activityViewModels()
 
     private var allWorks: List<LiteraryWorkEntity> = emptyList()
-    private var allWriters: List<WriterEntity> = emptyList()
     private var query = ""
     private lateinit var adapter: AcademicCardAdapter
 
@@ -58,12 +56,13 @@ class WriterWorksFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ କୃତି"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddWorkDialog(
-                context = requireContext(),
-                vm = vm,
-                writers = allWriters,
-                preselectedWriterId = writerId,
-                prefillTitle = query.trim()
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_WORK,
+                    "prefillId" to writerId,
+                    "prefillTitle" to query.trim()
+                )
             )
         }
 
@@ -78,7 +77,6 @@ class WriterWorksFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.writersChronological.collect { allWriters = it } }
                 launch {
                     vm.repository.observeWriter(writerId).collect { w ->
                         if (w != null) {
@@ -120,6 +118,7 @@ class WriterWorksFragment : Fragment() {
         binding.tvListCountMeta.visibility = View.VISIBLE
         binding.tvListCountMeta.text =
             "ବିସ୍ତୃତ ବିଶ୍ଳେଷଣ ଉପଲବ୍ଧ: ${AcademicUtils.toOdiaDigits(items.size)} ଟି କୃତି"
+        binding.tvEmptyState.text = "ଏହି ସାହିତ୍ୟିକଙ୍କ କୌଣସି କୃତି ତାଲିକାଭୁକ୍ତ ହୋଇନାହିଁ। ନୂତନ କୃତି ଯୋଡ଼ିବାକୁ ‘+ ନୂତନ କୃତି’ ଦବାନ୍ତୁ।"
         binding.tvEmptyState.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
     }
 

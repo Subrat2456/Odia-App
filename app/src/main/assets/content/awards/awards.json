@@ -76,6 +76,17 @@
       "firstOdiaRecipient": "ଉପନ୍ୟାସ, କବିତା, କ୍ଷୁଦ୍ରଗଳ୍ପ, ନାଟକ, ପ୍ରବନ୍ଧ, ଜୀବନୀ, ଅନୁବାଦ ଓ ଶିଶୁ ସାହିତ୍ୟ ଆଦି ବିଭିନ୍ନ ବିଭାଗରେ ପ୍ରଦତ୍ତ",
       "historyAndObjective": "ଓଡ଼ିଶା ରାଜ୍ୟର ବିଭିନ୍ନ ସାହିତ୍ୟ ବିଭାଗରେ ଶ୍ରେଷ୍ଠ ପୁସ୍ତକଗୁଡ଼ିକୁ ଚିହ୍ନଟ କରି ସମ୍ମାନିତ କରିବା ପାଇଁ ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ଏହି ପୁରସ୍କାର ପ୍ରଦାନ କରେ।",
       "officialReference": "ଓଡ଼ିଶା ସାହିତ୍ୟ ଏକାଡେମୀ ପ୍ରକାଶନ ଓ ୱେବ୍ ଅଭିଲେଖ"
+    },
+    {
+      "id": "yuva_bal_akademi",
+      "orderIndex": 8,
+      "nameOdia": "ଯୁବ ପୁରସ୍କାର ଓ ବାଳ ସାହିତ୍ୟ ପୁରସ୍କାର",
+      "nameEnglish": "Sahitya Akademi Yuva & Bal Sahitya Puraskar",
+      "awardingInstitution": "ସାହିତ୍ୟ ଏକାଡେମୀ, ନୂଆଦିଲ୍ଲୀ",
+      "establishedYear": "୨୦୧୦–୨୦୧୧",
+      "firstOdiaRecipient": "ଗାୟତ୍ରୀବାଳା ପଣ୍ଡା (ଯୁବ ପୁରସ୍କାର ୨୦୧୧) ଓ ପୁଣ୍ୟପ୍ରଭା ଦେବୀ / ଦାଶ ବେନହୁର (ବାଳ ସାହିତ୍ୟ)",
+      "historyAndObjective": "ଓଡ଼ିଆ ଭାଷାର ଉଦୀୟମାନ ତରୁଣ ସାହିତ୍ୟିକ ଏବଂ ଶିଶୁ-କିଶୋର ସାହିତ୍ୟ ସ୍ରଷ୍ଟାମାନଙ୍କୁ ଉତ୍ସାହିତ କରିବା ପାଇଁ କେନ୍ଦ୍ର ସାହିତ୍ୟ ଏକାଡେମୀ ଦ୍ୱାରା ପ୍ରଦତ୍ତ ଜାତୀୟ ପୁରସ୍କାର।",
+      "officialReference": "Sahitya Akademi Yuva & Bal Sahitya Archive"
     }
   ],
   "recipients": [
@@ -276,6 +287,375 @@
       "recipientNameEnglish": "Binapani Mohanty",
       "awardedWorkOdia": "ଆଜୀବନ ସାହିତ୍ୟ ସାଧନା",
       "linkedWriterId": "binapani_mohanty"
+    },
+    {
+      "id": "rec_sa_1958",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1958,
+      "recipientNameOdia": "କାହ୍ନୁଚରଣ ମହାନ୍ତି",
+      "recipientNameEnglish": "Kahnucharan Mohanty",
+      "awardedWorkOdia": "କା (ଉପନ୍ୟାସ)",
+      "linkedWriterId": "kahnucharan_mohanty"
+    },
+    {
+      "id": "rec_sa_1965",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1965,
+      "recipientNameOdia": "ବୈକୁଣ୍ଠନାଥ ପଟ୍ଟନାୟକ",
+      "recipientNameEnglish": "Baikunthanath Pattanayak",
+      "awardedWorkOdia": "ଉତ୍ତରାୟଣ (କବିତା)",
+      "linkedWriterId": "baikunthanath_pattanayak"
+    },
+    {
+      "id": "rec_sa_1966",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1966,
+      "recipientNameOdia": "ଗୋଦାବରୀଶ ମିଶ୍ର",
+      "recipientNameEnglish": "Godabarish Mishra",
+      "awardedWorkOdia": "ଅର୍ଦ୍ଧଶତାବ୍ଦୀର ଓଡ଼ିଶା ଓ ତହିଁରେ ମୋ ସ୍ଥାନ (ମରଣୋତ୍ତର)",
+      "linkedWriterId": "godabarish_mishra"
+    },
+    {
+      "id": "rec_sa_1970",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1970,
+      "recipientNameOdia": "ବିନୋଦଚନ୍ଦ୍ର ନାୟକ",
+      "recipientNameEnglish": "Binodchandra Nayak",
+      "awardedWorkOdia": "ସରୀସୃପ (କବିତା)",
+      "linkedWriterId": "binodchandra_nayak"
+    },
+    {
+      "id": "rec_sa_1971",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1971,
+      "recipientNameOdia": "ମନୋରଞ୍ଜନ ଦାସ",
+      "recipientNameEnglish": "Manoranjan Das",
+      "awardedWorkOdia": "ଅରଣ୍ୟ ଫସଲ (ନାଟକ)",
+      "linkedWriterId": "manoranjan_das"
+    },
+    {
+      "id": "rec_sa_1976",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1976,
+      "recipientNameOdia": "କିଶୋରୀଚରଣ ଦାସ",
+      "recipientNameEnglish": "Kishori Charan Das",
+      "awardedWorkOdia": "ଠାକୁର ଘର (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "kishori_charan_das"
+    },
+    {
+      "id": "rec_sa_1979",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1979,
+      "recipientNameOdia": "କୁଞ୍ଜବିହାରୀ ଦାଶ",
+      "recipientNameEnglish": "Kunjabihari Dash",
+      "awardedWorkOdia": "ମୋ କାହାଣୀ (ଆତ୍ମଜୀବନୀ)",
+      "linkedWriterId": "kunjabihari_dash"
+    },
+    {
+      "id": "rec_sa_1981",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1981,
+      "recipientNameOdia": "ଅଖିଳମୋହନ ପଟ୍ଟନାୟକ",
+      "recipientNameEnglish": "Akhila Mohan Pattanayak",
+      "awardedWorkOdia": "ଓ ଅନ୍ଧଗଳି (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "akhila_mohan_pattanayak"
+    },
+    {
+      "id": "rec_sa_1982",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1982,
+      "recipientNameOdia": "ଗୋପାଳ ଛୋଟରାୟ",
+      "recipientNameEnglish": "Gopal Chhotray",
+      "awardedWorkOdia": "ହାସ୍ୟରସର ନାଟକ",
+      "linkedWriterId": "gopal_chhotray"
+    },
+    {
+      "id": "rec_sa_1983",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1983,
+      "recipientNameOdia": "ହରେକୃଷ୍ଣ ମହତାବ",
+      "recipientNameEnglish": "Harekrushna Mahatab",
+      "awardedWorkOdia": "ଗାଁ ମଜଲିସ୍ (ପ୍ରବନ୍ଧ)",
+      "linkedWriterId": "harekrushna_mahatab"
+    },
+    {
+      "id": "rec_sa_1984",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1984,
+      "recipientNameOdia": "ମହାପାତ୍ର ନୀଳମଣି ସାହୁ",
+      "recipientNameEnglish": "Mahapatra Nilamani Sahoo",
+      "awardedWorkOdia": "ଅଭିଶପ୍ତ ଗନ୍ଧର୍ବ (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "mahapatra_nilamani_sahoo"
+    },
+    {
+      "id": "rec_sa_1985",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1985,
+      "recipientNameOdia": "ରାଜେନ୍ଦ୍ର କିଶୋର ପଣ୍ଡା",
+      "recipientNameEnglish": "Rajendra Kishore Panda",
+      "awardedWorkOdia": "ଶୈଳକଳ୍ପ (କବିତା)",
+      "linkedWriterId": "rajendra_kishore_panda"
+    },
+    {
+      "id": "rec_sa_1986",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1986,
+      "recipientNameOdia": "ସୌଭାଗ୍ୟ କୁମାର ମିଶ୍ର",
+      "recipientNameEnglish": "Soubhagya Kumar Mishra",
+      "awardedWorkOdia": "ଦ୍ୱା ସୁପର୍ଣ୍ଣା (କବିତା)",
+      "linkedWriterId": "soubhagya_kumar_mishra"
+    },
+    {
+      "id": "rec_sa_1987",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1987,
+      "recipientNameOdia": "ନିତ୍ୟାନନ୍ଦ ମହାପାତ୍ର",
+      "recipientNameEnglish": "Nityananda Mahapatra",
+      "awardedWorkOdia": "ଘରଡିହ (ଉପନ୍ୟାସ)",
+      "linkedWriterId": "nityananda_mahapatra"
+    },
+    {
+      "id": "rec_sa_1988",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1988,
+      "recipientNameOdia": "ସୌରୀନ୍ଦ୍ର ବାରିକ",
+      "recipientNameEnglish": "Sourindra Barik",
+      "awardedWorkOdia": "ଆକାଶ ପରି ନିବିଡ଼ (କବିତା)",
+      "linkedWriterId": "sourindra_barik"
+    },
+    {
+      "id": "rec_sa_1991",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1991,
+      "recipientNameOdia": "ଜଗନ୍ନାଥ ପ୍ରସାଦ ଦାସ",
+      "recipientNameEnglish": "Jagannath Prasad Das",
+      "awardedWorkOdia": "ଆହ୍ନିକ (କବିତା)",
+      "linkedWriterId": "jagannath_prasad_das"
+    },
+    {
+      "id": "rec_sa_1992",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1992,
+      "recipientNameOdia": "ରବି ପଟ୍ଟନାୟକ",
+      "recipientNameEnglish": "Rabi Pattanayak",
+      "awardedWorkOdia": "ବିଚିତ୍ରବର୍ଣ୍ଣା (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "rabi_pattanayak"
+    },
+    {
+      "id": "rec_sa_1994",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1994,
+      "recipientNameOdia": "ଗୁରୁପ୍ରସାଦ ମହାନ୍ତି",
+      "recipientNameEnglish": "Guruprasad Mohanty",
+      "awardedWorkOdia": "ସମୁଦ୍ର ସ୍ନାନ (କବିତା)",
+      "linkedWriterId": "guruprasad_mohanty"
+    },
+    {
+      "id": "rec_sa_1997",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1997,
+      "recipientNameOdia": "ଚନ୍ଦ୍ରଶେଖର ରଥ",
+      "recipientNameEnglish": "Chandrasekhar Rath",
+      "awardedWorkOdia": "ସବୁଜାକ ସ୍ୱପ୍ନ (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "chandrasekhar_rath"
+    },
+    {
+      "id": "rec_sa_1998",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1998,
+      "recipientNameOdia": "ଚିତ୍ତରଞ୍ଜନ ଦାସ",
+      "recipientNameEnglish": "Chitta Ranjan Das",
+      "awardedWorkOdia": "ବିଶ୍ୱକୁ ଗବାକ୍ଷ (ପ୍ରବନ୍ଧ)",
+      "linkedWriterId": "chitta_ranjan_das"
+    },
+    {
+      "id": "rec_sa_1999",
+      "awardId": "sahitya_akademi",
+      "awardYear": 1999,
+      "recipientNameOdia": "ହରପ୍ରସାଦ ଦାସ",
+      "recipientNameEnglish": "Haraprasad Das",
+      "awardedWorkOdia": "ଗର୍ଭଗୃହ (କବିତା)",
+      "linkedWriterId": "haraprasad_das"
+    },
+    {
+      "id": "rec_sa_2001",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2001,
+      "recipientNameOdia": "ପ୍ରତିଭା ଶତପଥୀ",
+      "recipientNameEnglish": "Pratibha Satapathy",
+      "awardedWorkOdia": "ତନ୍ମୟ ଧୂଳି (କବିତା)",
+      "linkedWriterId": "pratibha_satapathy"
+    },
+    {
+      "id": "rec_sa_2002",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2002,
+      "recipientNameOdia": "ଶରତ କୁମାର ମହାନ୍ତି",
+      "recipientNameEnglish": "Sarat Kumar Mohanty",
+      "awardedWorkOdia": "ଗାନ୍ଧୀ ମଣିଷ (ପ୍ରବନ୍ଧ)",
+      "linkedWriterId": "sarat_kumar_mohanty"
+    },
+    {
+      "id": "rec_sa_2005",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2005,
+      "recipientNameOdia": "ରାମଚନ୍ଦ୍ର ବେହେରା",
+      "recipientNameEnglish": "Ramachandra Behera",
+      "awardedWorkOdia": "ଗୋପପୁର (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "ramachandra_behera"
+    },
+    {
+      "id": "rec_sa_2012",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2012,
+      "recipientNameOdia": "ଗୌରହରି ଦାସ",
+      "recipientNameEnglish": "Gourahari Das",
+      "awardedWorkOdia": "କାନ୍ତା ଓ ଅନ୍ୟାନ୍ୟ ଗଳ୍ପ",
+      "linkedWriterId": "gaurahari_das"
+    },
+    {
+      "id": "rec_sa_2013",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2013,
+      "recipientNameOdia": "ବିଜୟ ମିଶ୍ର",
+      "recipientNameEnglish": "Bijay Mishra",
+      "awardedWorkOdia": "ବାନପ୍ରସ୍ଥ (ନାଟକ)",
+      "linkedWriterId": "bijay_mishra"
+    },
+    {
+      "id": "rec_sa_2015",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2015,
+      "recipientNameOdia": "ବିଭୂତି ପଟ୍ଟନାୟକ",
+      "recipientNameEnglish": "Bibhuti Pattanayak",
+      "awardedWorkOdia": "ମହିଷାସୁରର ମୁହଁ (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "bibhuti_pattanayak"
+    },
+    {
+      "id": "rec_sa_2016",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2016,
+      "recipientNameOdia": "ପାରମିତା ଶତପଥୀ",
+      "recipientNameEnglish": "Paramita Satapathy",
+      "awardedWorkOdia": "ପ୍ରାପ୍ତି (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "paramita_satapathy"
+    },
+    {
+      "id": "rec_sa_2018",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2018,
+      "recipientNameOdia": "ଦାଶରଥି ଦାସ",
+      "recipientNameEnglish": "Dasharathi Das",
+      "awardedWorkOdia": "ପ୍ରସଙ୍ଗ ପୁରୁଣା ଭାବନା ନୂଆ (ସମାଲୋଚନା)",
+      "linkedWriterId": "dasharathi_das"
+    },
+    {
+      "id": "rec_sa_2019",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2019,
+      "recipientNameOdia": "ତରୁଣକାନ୍ତି ମିଶ୍ର",
+      "recipientNameEnglish": "Tarunkanti Mishra",
+      "awardedWorkOdia": "ଭାସ୍ୱତୀ (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "tarunkanti_mishra"
+    },
+    {
+      "id": "rec_sa_2020",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2020,
+      "recipientNameOdia": "ଯଶୋଧାରା ମିଶ୍ର",
+      "recipientNameEnglish": "Yasodhara Mishra",
+      "awardedWorkOdia": "ସମୁଦ୍ରକୂଳ ଘର (କ୍ଷୁଦ୍ରଗଳ୍ପ)",
+      "linkedWriterId": "yasodhara_mishra"
+    },
+    {
+      "id": "rec_sa_2021",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2021,
+      "recipientNameOdia": "ହୃଷୀକେଶ ମଲ୍ଲିକ",
+      "recipientNameEnglish": "Hrushikesh Mallick",
+      "awardedWorkOdia": "ସରିଯାଇଥିବା ଅପେରା (କବିତା)",
+      "linkedWriterId": "hrushikesh_mallick"
+    },
+    {
+      "id": "rec_sa_2022",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2022,
+      "recipientNameOdia": "ଗାୟତ୍ରୀବାଳା ପଣ୍ଡା",
+      "recipientNameEnglish": "Gayatribala Panda",
+      "awardedWorkOdia": "ଦୟାନଦୀ (କବିତା)",
+      "linkedWriterId": "gayatribala_panda"
+    },
+    {
+      "id": "rec_sa_2023",
+      "awardId": "sahitya_akademi",
+      "awardYear": 2023,
+      "recipientNameOdia": "ଆଶୁତୋଷ ପରିଡ଼ା",
+      "recipientNameEnglish": "Ashutosh Parida",
+      "awardedWorkOdia": "ଅପ୍ରସ୍ତୁତ ମୃତ୍ୟୁ (କବିତା)",
+      "linkedWriterId": "ashutosh_parida"
+    },
+    {
+      "id": "rec_atibadi_1993",
+      "awardId": "atibadi_jagannath",
+      "awardYear": 1993,
+      "recipientNameOdia": "ରାଧାମୋହନ ଗଡ଼ନାୟକ",
+      "recipientNameEnglish": "Radhamohan Gadanayak",
+      "awardedWorkOdia": "ଆଜୀବନ ସାହିତ୍ୟ ସାଧନା (ପ୍ରଥମ ବିଜେତା)",
+      "linkedWriterId": "radhamohan_gadanayak"
+    },
+    {
+      "id": "rec_atibadi_2007",
+      "awardId": "atibadi_jagannath",
+      "awardYear": 2007,
+      "recipientNameOdia": "ମନୋଜ ଦାସ",
+      "recipientNameEnglish": "Manoj Das",
+      "awardedWorkOdia": "ଆଜୀବନ ସାହିତ୍ୟ ସାଧନା",
+      "linkedWriterId": "manoj_das"
+    },
+    {
+      "id": "rec_osa_mayadhar",
+      "awardId": "odisha_sahitya_akademi",
+      "awardYear": 1966,
+      "recipientNameOdia": "ମାୟାଧର ମାନସିଂହ",
+      "recipientNameEnglish": "Mayadhar Mansingh",
+      "awardedWorkOdia": "ଜୀବନ-ଚିତା ଓ କାବ୍ୟ ସାଧନା",
+      "linkedWriterId": "mayadhar_mansingh"
+    },
+    {
+      "id": "rec_osa_kalicharana",
+      "awardId": "odisha_sahitya_akademi",
+      "awardYear": 1973,
+      "recipientNameOdia": "କାଳୀଚରଣ ପଟ୍ଟନାୟକ",
+      "recipientNameEnglish": "Kalicharana Pattanayak",
+      "awardedWorkOdia": "ନାଟକ ଓ ମଞ୍ଚସାହିତ୍ୟ",
+      "linkedWriterId": "kalicharana_pattanayak"
+    },
+    {
+      "id": "rec_osa_faturananda",
+      "awardId": "odisha_sahitya_akademi",
+      "awardYear": 1984,
+      "recipientNameOdia": "ଫତୁରାନନ୍ଦ (ରାମଚନ୍ଦ୍ର ମିଶ୍ର)",
+      "recipientNameEnglish": "Faturananda",
+      "awardedWorkOdia": "ହାସ୍ୟ ଓ ବ୍ୟଙ୍ଗ ସାହିତ୍ୟ",
+      "linkedWriterId": "faturananda"
+    },
+    {
+      "id": "rec_yuva_2011",
+      "awardId": "yuva_bal_akademi",
+      "awardYear": 2011,
+      "recipientNameOdia": "ଗାୟତ୍ରୀବାଳା ପଣ୍ଡା",
+      "recipientNameEnglish": "Gayatribala Panda",
+      "awardedWorkOdia": "ଗାଁ (ଯୁବ ପୁରସ୍କାର — କବିତା)",
+      "linkedWriterId": "gayatribala_panda"
+    },
+    {
+      "id": "rec_bal_2014",
+      "awardId": "yuva_bal_akademi",
+      "awardYear": 2014,
+      "recipientNameOdia": "ଦାଶ ବେନହୁର (ଜିତେନ୍ଦ୍ର ନାରାୟଣ ଦାଶ)",
+      "recipientNameEnglish": "Dash Benhur",
+      "awardedWorkOdia": "ସାମଗ୍ରିକ ଶିଶୁ ସାହିତ୍ୟ (ବାଳ ସାହିତ୍ୟ ପୁରସ୍କାର)",
+      "linkedWriterId": "dash_benhur"
     }
   ]
 }

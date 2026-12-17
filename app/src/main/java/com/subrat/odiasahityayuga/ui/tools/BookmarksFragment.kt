@@ -19,10 +19,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.BookmarkEntity
-import com.subrat.odiasahityayuga.data.entities.LiteraryPeriodEntity
-import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
-import com.subrat.odiasahityayuga.data.entities.WriterEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -34,9 +31,6 @@ class BookmarksFragment : Fragment() {
     private val vm: SahityaMainViewModel by activityViewModels()
 
     private var allBookmarks: List<BookmarkEntity> = emptyList()
-    private var cachedWriters: List<WriterEntity> = emptyList()
-    private var cachedPeriods: List<LiteraryPeriodEntity> = emptyList()
-    private var cachedWorks: List<LiteraryWorkEntity> = emptyList()
     private var query = ""
     private lateinit var adapter: AcademicCardAdapter
 
@@ -62,12 +56,9 @@ class BookmarksFragment : Fragment() {
         binding.fabAction.text = "ନୂତନ ବୁକ୍‌ମାର୍କ"
         binding.fabAction.setIconResource(R.drawable.ic_add)
         binding.fabAction.setOnClickListener {
-            AddEntryDialogs.showAddBookmarkDialog(
-                context = requireContext(),
-                vm = vm,
-                writers = cachedWriters,
-                periods = cachedPeriods,
-                works = cachedWorks
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf("entryType" to AddEntryFragment.TYPE_BOOKMARK)
             )
         }
 
@@ -99,14 +90,9 @@ class BookmarksFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
-                launch { vm.repository.allPeriods.collect { cachedPeriods = it } }
-                launch { vm.repository.allWorks.collect { cachedWorks = it } }
-                launch {
-                    vm.repository.allBookmarks.collect { list ->
-                        allBookmarks = list
-                        applyFilter()
-                    }
+                vm.repository.allBookmarks.collect { list ->
+                    allBookmarks = list
+                    applyFilter()
                 }
             }
         }

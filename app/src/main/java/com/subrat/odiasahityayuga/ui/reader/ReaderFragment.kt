@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.reader
 
-import android.app.AlertDialog
 import android.graphics.Color
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -10,11 +9,10 @@ import android.text.style.BackgroundColorSpan
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
@@ -24,10 +22,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.R
 import com.example.databinding.FragmentReaderBinding
-import com.subrat.odiasahityayuga.data.entities.HighlightEntity
-import com.subrat.odiasahityayuga.data.entities.PersonalNoteEntity
 import com.subrat.odiasahityayuga.data.local.AppThemeMode
 import com.subrat.odiasahityayuga.data.local.ReaderSettings
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.Job
@@ -115,7 +112,16 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
             toggleAutoScroll()
         }
         binding.btnAddHighlightNote.setOnClickListener {
-            showAddHighlightOrNoteDialog()
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_HIGHLIGHT_NOTE,
+                    "linkedType" to itemType,
+                    "prefillId" to itemId,
+                    "linkedTitle" to articleTitle,
+                    "prefillTitle" to articleTitle
+                )
+            )
         }
         binding.btnExportPdf.setOnClickListener {
             exportPdf()
@@ -354,55 +360,6 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
         }
     }
 
-    private fun showAddHighlightOrNoteDialog() {
-        val layout = LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(48, 24, 48, 8)
-        }
-        val etTitle = EditText(requireContext()).apply {
-            hint = "ନୋଟ୍ / ହାଇଲାଇଟ୍ ଶୀର୍ଷକ"
-            setText(articleTitle)
-        }
-        val etContent = EditText(requireContext()).apply {
-            hint = "ଆପଣଙ୍କର ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ଟିପ୍ପଣୀ ବା ଉଦ୍ଧୃତି ଲେଖନ୍ତୁ..."
-            minLines = 3
-        }
-        layout.addView(etTitle)
-        layout.addView(etContent)
-
-        AlertDialog.Builder(requireContext())
-            .setTitle("ନୋଟ୍ ଓ ହାଇଲାଇଟ୍ ସଂରକ୍ଷଣ")
-            .setView(layout)
-            .setPositiveButton("ସଂରକ୍ଷଣ କରନ୍ତୁ") { _, _ ->
-                val noteBody = etContent.text.toString().trim()
-                if (noteBody.isNotEmpty()) {
-                    vm.saveNote(
-                        PersonalNoteEntity(
-                            linkedItemType = itemType,
-                            linkedItemId = itemId,
-                            linkedItemTitle = articleTitle,
-                            title = etTitle.text.toString().trim().ifBlank { articleTitle },
-                            content = noteBody,
-                            tags = itemType
-                        )
-                    )
-                    vm.addHighlight(
-                        HighlightEntity(
-                            itemType = itemType,
-                            itemId = itemId,
-                            itemTitle = articleTitle,
-                            sectionTitle = etTitle.text.toString().trim().ifBlank { articleTitle },
-                            highlightedText = noteBody,
-                            noteText = noteBody,
-                            colorHex = "#C4922B"
-                        )
-                    )
-                    Toast.makeText(requireContext(), "ନୋଟ୍ ଓ ହାଇଲାଇଟ୍ ସୁରକ୍ଷିତ ହେଲା!", Toast.LENGTH_SHORT).show()
-                }
-            }
-            .setNegativeButton("ବାତିଲ୍", null)
-            .show()
-    }
 
     private fun exportPdf() {
         val text = buildFullPlainText()

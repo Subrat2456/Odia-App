@@ -16,11 +16,7 @@ import com.example.R
 import com.example.databinding.FragmentHomeBinding
 import com.subrat.odiasahityayuga.adapters.ModuleTileAdapter
 import com.subrat.odiasahityayuga.adapters.ModuleTileModel
-import com.subrat.odiasahityayuga.data.entities.LiteraryAwardEntity
-import com.subrat.odiasahityayuga.data.entities.LiteraryPeriodEntity
-import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
-import com.subrat.odiasahityayuga.data.entities.WriterEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -30,11 +26,6 @@ class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private val vm: SahityaMainViewModel by activityViewModels()
-
-    private var cachedPeriods: List<LiteraryPeriodEntity> = emptyList()
-    private var cachedWriters: List<WriterEntity> = emptyList()
-    private var cachedAwards: List<LiteraryAwardEntity> = emptyList()
-    private var cachedWorks: List<LiteraryWorkEntity> = emptyList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
@@ -56,13 +47,12 @@ class HomeFragment : Fragment() {
             findNavController().navigate(R.id.globalSearchFragment)
         }
         binding.btnHomeQuickAdd.setOnClickListener {
-            AddEntryDialogs.showQuickAddChooserDialog(
-                context = requireContext(),
-                vm = vm,
-                periods = cachedPeriods,
-                writers = cachedWriters,
-                awards = cachedAwards,
-                works = cachedWorks
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_CHOOSER,
+                    "allowTypeSwitch" to true
+                )
             )
         }
         binding.cardStatPeriods.setOnClickListener {
@@ -133,10 +123,6 @@ class HomeFragment : Fragment() {
     private fun observeDynamicData() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.allPeriods.collect { cachedPeriods = it } }
-                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
-                launch { vm.repository.allAwards.collect { cachedAwards = it } }
-                launch { vm.repository.allWorks.collect { cachedWorks = it } }
                 launch {
                     vm.inventory.collect { inv ->
                         if (inv != null) {

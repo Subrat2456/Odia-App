@@ -364,6 +364,9 @@ interface UserStudyDao {
     @Query("SELECT * FROM personal_notes")
     suspend fun getAllNotesSync(): List<PersonalNoteEntity>
 
+    @Query("SELECT * FROM personal_notes WHERE id = :id LIMIT 1")
+    suspend fun getNoteById(id: Long): PersonalNoteEntity?
+
     @Query("SELECT * FROM personal_notes WHERE title LIKE '%' || :q || '%' OR content LIKE '%' || :q || '%' OR tags LIKE '%' || :q || '%' ORDER BY updatedAt DESC")
     fun searchNotes(q: String): Flow<List<PersonalNoteEntity>>
 

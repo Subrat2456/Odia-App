@@ -21,8 +21,7 @@ import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.adapters.ModuleTileAdapter
 import com.subrat.odiasahityayuga.adapters.ModuleTileModel
 import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
-import com.subrat.odiasahityayuga.data.entities.WriterEntity
-import com.subrat.odiasahityayuga.ui.common.AddEntryDialogs
+import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -49,7 +48,6 @@ class LibraryFragment : Fragment() {
     )
 
     private var allWorks: List<LiteraryWorkEntity> = emptyList()
-    private var cachedWriters: List<WriterEntity> = emptyList()
     private var query = ""
     private lateinit var tileAdapter: ModuleTileAdapter
     private lateinit var worksAdapter: AcademicCardAdapter
@@ -96,11 +94,12 @@ class LibraryFragment : Fragment() {
         }
 
         binding.fabAddWork.setOnClickListener {
-            AddEntryDialogs.showAddWorkDialog(
-                context = requireContext(),
-                vm = vm,
-                writers = cachedWriters,
-                prefillTitle = query
+            findNavController().navigate(
+                R.id.addEntryFragment,
+                bundleOf(
+                    "entryType" to AddEntryFragment.TYPE_WORK,
+                    "prefillTitle" to query.trim()
+                )
             )
         }
 
@@ -108,7 +107,6 @@ class LibraryFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch { vm.repository.writersChronological.collect { cachedWriters = it } }
                 launch {
                     vm.repository.allWorks.collect { works ->
                         allWorks = works
