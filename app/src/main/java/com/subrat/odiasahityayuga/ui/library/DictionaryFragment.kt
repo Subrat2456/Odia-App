@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.library
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -19,6 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.DictionaryWordEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -64,21 +64,13 @@ class DictionaryFragment : Fragment() {
 
         adapter = AcademicCardAdapter(onClick = { card ->
             val word = card.payload as? DictionaryWordEntity ?: return@AcademicCardAdapter
-            val detail = buildString {
-                append("ଉଚ୍ଚାରଣ: ${word.transliteration}\n")
-                append("ପଦ ବିଭାଗ: ${word.partOfSpeech}\n")
-                if (word.spellingVariants.isNotBlank()) append("ବନାନ ଭେଦ: ${word.spellingVariants}\n")
-                append("\nସରଳ ଅର୍ଥ:\n${word.simpleMeaning}\n")
-                append("\nପ୍ରସଙ୍ଗଗତ ଅର୍ଥ:\n${word.contextualMeaning}\n")
-                append("\nସାହିତ୍ୟିକ ପ୍ରୟୋଗ:\n${word.literaryUsage}\n")
-                if (word.synonyms.isNotBlank()) append("\nପ୍ରତିଶବ୍ଦ: ${word.synonyms}\n")
-                if (word.antonyms.isNotBlank()) append("ବିପରୀତ ଶବ୍ଦ: ${word.antonyms}")
-            }
-            AlertDialog.Builder(requireContext())
-                .setTitle(word.wordOdia)
-                .setMessage(detail)
-                .setPositiveButton("ଠିକ୍ ଅଛି", null)
-                .show()
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_DICTIONARY,
+                    "itemId" to word.id
+                )
+            )
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter

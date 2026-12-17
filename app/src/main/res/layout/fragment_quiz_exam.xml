@@ -60,145 +60,207 @@
         android:layout_height="4dp"
         app:indicatorColor="@color/gold_accent" />
 
-    <androidx.core.widget.NestedScrollView
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:clipToPadding="false"
-        android:padding="16dp">
+        android:layout_weight="1">
 
-        <LinearLayout
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/quizQuestionScroll"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tvQuestionTag"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textColor="?attr/colorSecondary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <com.google.android.material.chip.Chip
-                    android:id="@+id/chipMarkReview"
-                    style="@style/Widget.Material3.Chip.Filter"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="ପୁନର୍ବିଚାର (Review)" />
-            </LinearLayout>
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Sahitya.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp">
-
-                <TextView
-                    android:id="@+id/tvQuestionText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/noto_serif_oriya"
-                    android:lineSpacingMultiplier="1.35"
-                    android:padding="16dp"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-            </com.google.android.material.card.MaterialCardView>
-
-            <RadioGroup
-                android:id="@+id/rgOptions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp">
-
-                <RadioButton
-                    android:id="@+id/rbOptionA"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:background="?attr/colorSurface"
-                    android:minHeight="52dp"
-                    android:padding="12dp"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="15sp" />
-
-                <RadioButton
-                    android:id="@+id/rbOptionB"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:background="?attr/colorSurface"
-                    android:minHeight="52dp"
-                    android:padding="12dp"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="15sp" />
-
-                <RadioButton
-                    android:id="@+id/rbOptionC"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:background="?attr/colorSurface"
-                    android:minHeight="52dp"
-                    android:padding="12dp"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="15sp" />
-
-                <RadioButton
-                    android:id="@+id/rbOptionD"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:background="?attr/colorSurface"
-                    android:minHeight="52dp"
-                    android:padding="12dp"
-                    android:textColor="?attr/colorOnSurface"
-                    android:textSize="15sp" />
-            </RadioGroup>
-
-            <!-- Instant Explanation Card (for Practice Quiz) -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardExplanation"
-                style="@style/Widget.Sahitya.Card"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:visibility="gone"
-                app:cardBackgroundColor="@color/teal_container">
+                android:orientation="vertical">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="14dp">
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
                     <TextView
-                        android:id="@+id/tvAnswerVerdict"
-                        android:layout_width="match_parent"
+                        android:id="@+id/tvQuestionTag"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:textSize="15sp"
+                        android:layout_weight="1"
+                        android:textColor="?attr/colorSecondary"
+                        android:textSize="12sp"
                         android:textStyle="bold" />
 
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipMarkReview"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ପୁନର୍ବିଚାର (Review)" />
+                </LinearLayout>
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.Sahitya.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+
                     <TextView
-                        android:id="@+id/tvAnswerExplanation"
+                        android:id="@+id/tvQuestionText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:lineSpacingMultiplier="1.3"
-                        android:textColor="@color/on_teal_container"
-                        android:textSize="14sp" />
+                        android:fontFamily="@font/noto_serif_oriya"
+                        android:lineSpacingMultiplier="1.35"
+                        android:padding="16dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <RadioGroup
+                    android:id="@+id/rgOptions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp">
+
+                    <RadioButton
+                        android:id="@+id/rbOptionA"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="?attr/colorSurface"
+                        android:minHeight="52dp"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbOptionB"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="?attr/colorSurface"
+                        android:minHeight="52dp"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbOptionC"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="?attr/colorSurface"
+                        android:minHeight="52dp"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbOptionD"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:background="?attr/colorSurface"
+                        android:minHeight="52dp"
+                        android:padding="12dp"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textSize="15sp" />
+                </RadioGroup>
+
+                <!-- Instant Explanation Card (for Practice Quiz) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardExplanation"
+                    style="@style/Widget.Sahitya.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="@color/teal_container">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView
+                            android:id="@+id/tvAnswerVerdict"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvAnswerExplanation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:lineSpacingMultiplier="1.3"
+                            android:textColor="@color/on_teal_container"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Full-Area Inline Question Palette Panel (Replaces Popup AlertDialog) -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/palettePanel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?android:attr/colorBackground"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvPaletteSummary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/noto_serif_oriya"
+                        android:text="ପ୍ରଶ୍ନ ପ୍ୟାଲେଟ୍"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnClosePalette"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:text="ପ୍ରଶ୍ନକୁ ଫେରନ୍ତୁ" />
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="ସବୁଜ: ଉତ୍ତର ଦିଆଯାଇଛି • ସୁବର୍ଣ୍ଣ: ପୁନର୍ବିଚାର • ନୀଳ ସୀମା: ବର୍ତ୍ତମାନ ପ୍ରଶ୍ନ"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:textSize="12sp" />
+
+                <GridLayout
+                    android:id="@+id/gridQuestionPalette"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:columnCount="5" />
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
 
     <!-- Bottom Exam Navigation Bar -->
     <LinearLayout

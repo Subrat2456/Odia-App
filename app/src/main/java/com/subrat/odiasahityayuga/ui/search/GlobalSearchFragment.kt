@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.search
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -21,6 +20,7 @@ import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.*
 import com.subrat.odiasahityayuga.domain.models.GlobalSearchResult
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -72,21 +72,45 @@ class GlobalSearchFragment : Fragment() {
                 is WriterEntity -> findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to p.id))
                 is LiteraryPeriodEntity -> findNavController().navigate(R.id.periodDetailFragment, bundleOf("periodId" to p.id))
                 is LiteraryWorkEntity -> findNavController().navigate(R.id.workDetailFragment, bundleOf("workId" to p.id))
-                is DictionaryWordEntity -> findNavController().navigate(R.id.dictionaryFragment, bundleOf("initialQuery" to p.wordOdia))
-                is GrammarChapterEntity -> findNavController().navigate(R.id.grammarFragment)
-                is LiteraryTheoryEntity -> findNavController().navigate(R.id.theoryFragment)
-                is LiteraryAwardEntity -> findNavController().navigate(R.id.awardsFragment)
+                is DictionaryWordEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_DICTIONARY, "itemId" to p.id)
+                )
+                is GrammarChapterEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_GRAMMAR, "itemId" to p.id)
+                )
+                is LiteraryTheoryEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_THEORY, "itemId" to p.id)
+                )
+                is LiteraryAwardEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_AWARD, "itemId" to p.id)
+                )
                 is AwardRecipientEntity -> {
                     val wid = p.linkedWriterId
                     if (!wid.isNullOrBlank()) {
                         findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to wid))
                     } else {
-                        findNavController().navigate(R.id.awardsFragment)
+                        findNavController().navigate(
+                            R.id.academicDetailFragment,
+                            bundleOf("detailType" to AcademicDetailFragment.TYPE_AWARD_RECIPIENT, "itemId" to p.id)
+                        )
                     }
                 }
-                is SyllabusEntity -> findNavController().navigate(R.id.syllabusFragment)
-                is QuestionEntity -> findNavController().navigate(R.id.pyqBankFragment)
-                is PersonalNoteEntity -> findNavController().navigate(R.id.notesFragment)
+                is SyllabusEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_SYLLABUS, "itemId" to p.id)
+                )
+                is QuestionEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_QUESTION, "itemId" to p.id)
+                )
+                is PersonalNoteEntity -> findNavController().navigate(
+                    R.id.addEntryFragment,
+                    bundleOf("entryType" to AddEntryFragment.TYPE_NOTE, "noteId" to p.id)
+                )
                 is BookmarkEntity -> {
                     when (p.itemType) {
                         "WRITER" -> findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to p.itemId))
@@ -95,13 +119,10 @@ class GlobalSearchFragment : Fragment() {
                         else -> findNavController().navigate(R.id.bookmarksFragment)
                     }
                 }
-                is ReferenceSourceEntity -> {
-                    AlertDialog.Builder(requireContext())
-                        .setTitle(p.title)
-                        .setMessage("ଲେଖକ: ${p.author}\nପ୍ରକାଶକ: ${p.publisher} (${p.editionAndYear})\nବିଭାଗ: ${p.categoryOdia}\nଅଭିଲେଖ: ${p.urlOrArchive}")
-                        .setPositiveButton("ଠିକ୍ ଅଛି", null)
-                        .show()
-                }
+                is ReferenceSourceEntity -> findNavController().navigate(
+                    R.id.academicDetailFragment,
+                    bundleOf("detailType" to AcademicDetailFragment.TYPE_REFERENCE, "itemId" to p.id)
+                )
             }
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())

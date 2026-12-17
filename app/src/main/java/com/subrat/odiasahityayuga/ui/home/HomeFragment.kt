@@ -84,6 +84,23 @@ class HomeFragment : Fragment() {
         binding.tvDailyFactTitle.text = "ଆଜିର ସାହିତ୍ୟ ତଥ୍ୟ: ${fact.titleOdia}"
         binding.tvDailyFactBody.text = fact.factOdia
         binding.tvDailyFactSource.text = "ସୂତ୍ର: ${fact.sourceOdia}"
+        val wid = fact.linkedWriterId.orEmpty()
+        if (wid.isNotBlank()) {
+            binding.cardDailyFact.isClickable = true
+            binding.cardDailyFact.isFocusable = true
+            binding.tvDailyFactActionHint.visibility = View.VISIBLE
+            binding.cardDailyFact.setOnClickListener {
+                findNavController().navigate(
+                    R.id.writerProfileFragment,
+                    bundleOf("writerId" to wid)
+                )
+            }
+        } else {
+            binding.cardDailyFact.isClickable = false
+            binding.cardDailyFact.isFocusable = false
+            binding.tvDailyFactActionHint.visibility = View.GONE
+            binding.cardDailyFact.setOnClickListener(null)
+        }
     }
 
     private fun setupQuickGrid() {

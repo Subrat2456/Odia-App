@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.library
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -21,6 +20,7 @@ import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.AwardRecipientEntity
 import com.subrat.odiasahityayuga.data.entities.LiteraryAwardEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -69,12 +69,13 @@ class AwardsFragment : Fragment() {
         adapter = AcademicCardAdapter(onClick = { card ->
             when (val p = card.payload) {
                 is LiteraryAwardEntity -> {
-                    val msg = "ପ୍ରଦାନକାରୀ: ${p.awardingInstitution}\nପ୍ରତିଷ୍ଠା ବର୍ଷ: ${p.establishedYear}\nପ୍ରଥମ ଓଡ଼ିଆ ବିଜେତା: ${p.firstOdiaRecipient}\n\nଇତିହାସ ଓ ଉଦ୍ଦେଶ୍ୟ:\n${p.historyAndObjective}\n\nସନ୍ଦର୍ଭ: ${p.officialReference}"
-                    AlertDialog.Builder(requireContext())
-                        .setTitle(p.nameOdia)
-                        .setMessage(msg)
-                        .setPositiveButton("ଠିକ୍ ଅଛି", null)
-                        .show()
+                    findNavController().navigate(
+                        R.id.academicDetailFragment,
+                        bundleOf(
+                            "detailType" to AcademicDetailFragment.TYPE_AWARD,
+                            "itemId" to p.id
+                        )
+                    )
                 }
                 is AwardRecipientEntity -> {
                     val writerId = p.linkedWriterId
@@ -82,6 +83,14 @@ class AwardsFragment : Fragment() {
                         findNavController().navigate(
                             R.id.writerProfileFragment,
                             bundleOf("writerId" to writerId)
+                        )
+                    } else {
+                        findNavController().navigate(
+                            R.id.academicDetailFragment,
+                            bundleOf(
+                                "detailType" to AcademicDetailFragment.TYPE_AWARD_RECIPIENT,
+                                "itemId" to p.id
+                            )
                         )
                     }
                 }

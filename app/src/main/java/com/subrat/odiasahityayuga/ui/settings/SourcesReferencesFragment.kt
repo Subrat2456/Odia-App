@@ -18,6 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.ReferenceSourceEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -64,7 +65,16 @@ class SourcesReferencesFragment : Fragment() {
             )
         }
 
-        adapter = AcademicCardAdapter(onClick = {})
+        adapter = AcademicCardAdapter(onClick = { card ->
+            val ref = card.payload as? ReferenceSourceEntity ?: return@AcademicCardAdapter
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_REFERENCE,
+                    "itemId" to ref.id
+                )
+            )
+        })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
@@ -94,7 +104,8 @@ class SourcesReferencesFragment : Fragment() {
                 badgeSecondary = "ଯାଞ୍ଚ: ${ref.verificationDate}",
                 title = ref.title,
                 subtitle = "ଲେଖକ / ସଂସ୍ଥା: ${ref.author}",
-                body = "ପ୍ରକାଶକ: ${ref.publisher} (${ref.editionAndYear})\nଅଭିଲେଖ: ${ref.urlOrArchive}"
+                body = "ପ୍ରକାଶକ: ${ref.publisher} (${ref.editionAndYear})\nଅଭିଲେଖ: ${ref.urlOrArchive}",
+                payload = ref
             )
         })
         binding.tvListCountMeta.visibility = View.VISIBLE

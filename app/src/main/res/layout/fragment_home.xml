@@ -369,11 +369,14 @@
 
         <!-- Daily Literary Fact -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardDailyFact"
             style="@style/Widget.Sahitya.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="16dp"
             android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:focusable="true"
             app:cardBackgroundColor="@color/teal_container">
 
             <LinearLayout
@@ -408,6 +411,17 @@
                     android:textColor="@color/on_teal_container"
                     android:textSize="12sp"
                     android:textStyle="italic" />
+
+                <TextView
+                    android:id="@+id/tvDailyFactActionHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="ସମ୍ପୂର୍ଣ୍ଣ ପ୍ରବନ୍ଧ ପଢ଼ିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ →"
+                    android:textColor="@color/on_teal_container"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -1,10 +1,10 @@
 package com.subrat.odiasahityayuga.ui.exam
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.GridLayout
 import androidx.core.content.ContextCompat
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
@@ -78,7 +78,8 @@ class QuizFragment : Fragment() {
                 renderCurrentQuestion()
             }
         }
-        binding.btnQuestionPalette.setOnClickListener { showPaletteDialog() }
+        binding.btnQuestionPalette.setOnClickListener { togglePalette(show = binding.palettePanel.visibility != View.VISIBLE) }
+        binding.btnClosePalette.setOnClickListener { togglePalette(show = false) }
         binding.btnSubmitExam.setOnClickListener { submitQuiz() }
     }
 
@@ -159,22 +160,62 @@ class QuizFragment : Fragment() {
             "ସଠିକ୍ ଉତ୍ତର: $correctText\n\nବ୍ୟାଖ୍ୟା: ${q.explanation}\nସନ୍ଦର୍ଭ: ${q.sourceCitation}"
     }
 
-    private fun showPaletteDialog() {
-        val items = questions.indices.map { i ->
-            val status = when {
-                i in markedForReview -> "ପୁନର୍ବିଚାର"
-                i in selectedAnswers -> "ଉତ୍ତର ଦିଆଯାଇଛି"
-                else -> "ବାକି ଅଛି"
+    private fun togglePalette(show: Boolean) {
+        if (show) {
+            binding.tvPaletteSummary.text =
+                "ପ୍ରଶ୍ନ ପ୍ୟାଲେଟ୍ (${AcademicUtils.toOdiaDigits(selectedAnswers.size)}/${AcademicUtils.toOdiaDigits(questions.size)})"
+            val grid = binding.gridQuestionPalette
+            grid.removeAllViews()
+            val d = resources.displayMetrics.density
+            val margin = (4 * d).toInt()
+            questions.indices.forEach { i ->
+                val btn = com.google.android.material.button.MaterialButton(
+                    requireContext(),
+                    null,
+                    com.google.android.material.R.attr.materialButtonOutlinedStyle
+                ).apply {
+                    text = AcademicUtils.toOdiaDigits(i + 1)
+                    minHeight = (48 * d).toInt()
+                    insetTop = 0
+                    insetBottom = 0
+                    setPadding(0, 0, 0, 0)
+                    val lp = GridLayout.LayoutParams().apply {
+                        width = 0
+                        height = ViewGroup.LayoutParams.WRAP_CONTENT
+                        columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                        setMargins(margin, margin, margin, margin)
+                    }
+                    layoutParams = lp
+                    when {
+                        i in markedForReview -> {
+                            setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.gold_container))
+                            setTextColor(ContextCompat.getColor(requireContext(), R.color.on_gold_container))
+                        }
+                        i in selectedAnswers -> {
+                            setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.teal_container))
+                            setTextColor(ContextCompat.getColor(requireContext(), R.color.on_teal_container))
+                        }
+                    }
+                    if (i == currentIndex) {
+                        strokeColor = android.content.res.ColorStateList.valueOf(
+                            ContextCompat.getColor(requireContext(), R.color.navy_primary)
+                        )
+                        strokeWidth = (2 * d).toInt()
+                    }
+                    setOnClickListener {
+                        currentIndex = i
+                        renderCurrentQuestion()
+                        togglePalette(show = false)
+                    }
+                }
+                grid.addView(btn)
             }
-            "ପ୍ରଶ୍ନ ${AcademicUtils.toOdiaDigits(i + 1)} — $status"
-        }.toTypedArray()
-        AlertDialog.Builder(requireContext())
-            .setTitle("ପ୍ରଶ୍ନ ପ୍ୟାଲେଟ୍ (Question Palette)")
-            .setItems(items) { _, which ->
-                currentIndex = which
-                renderCurrentQuestion()
-            }
-            .show()
+            binding.palettePanel.visibility = View.VISIBLE
+            binding.quizQuestionScroll.visibility = View.GONE
+        } else {
+            binding.palettePanel.visibility = View.GONE
+            binding.quizQuestionScroll.visibility = View.VISIBLE
+        }
     }
 
     private fun submitQuiz() {

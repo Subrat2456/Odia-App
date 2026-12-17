@@ -268,4 +268,40 @@
             app:argType="integer" />
     </fragment>
 
+    <fragment
+        android:id="@+id/academicDetailFragment"
+        android:name="com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment"
+        android:label="ବିସ୍ତୃତ ବିବରଣୀ">
+        <argument
+            android:name="detailType"
+            android:defaultValue="DICTIONARY"
+            app:argType="string" />
+        <argument
+            android:name="itemId"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="numericId"
+            android:defaultValue="0L"
+            app:argType="long" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/writerPickerFragment"
+        android:name="com.subrat.odiasahityayuga.ui.common.WriterPickerFragment"
+        android:label="ସାହିତ୍ୟିକ ଚୟନ">
+        <argument
+            android:name="targetSlot"
+            android:defaultValue="A"
+            app:argType="string" />
+        <argument
+            android:name="selectedWriterId"
+            android:defaultValue=""
+            app:argType="string" />
+        <argument
+            android:name="title"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
 </navigation>

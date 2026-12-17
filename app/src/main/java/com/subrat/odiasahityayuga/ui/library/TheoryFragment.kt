@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.library
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -20,6 +19,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.LiteraryTheoryEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -72,18 +72,13 @@ class TheoryFragment : Fragment() {
 
         adapter = AcademicCardAdapter(onClick = { card ->
             val t = card.payload as? LiteraryTheoryEntity ?: return@AcademicCardAdapter
-            val body = buildString {
-                append("ପ୍ରବକ୍ତା: ${t.theoristName} (${t.eraOrPeriod})\n\n")
-                append("ବିସ୍ତୃତ ଆଲୋଚନା:\n${t.detailedExplanation}\n\n")
-                append("ଓଡ଼ିଆ ସାହିତ୍ୟରେ ପ୍ରୟୋଗ ଓ ଉଦାହରଣ:\n${t.odiaExamples}\n\n")
-                append("ସମାଲୋଚନାତ୍ମକ ପ୍ରାସଙ୍ଗିକତା:\n${t.criticalRelevance}\n\n")
-                append("ସନ୍ଦର୍ଭ: ${t.referencesText}")
-            }
-            AlertDialog.Builder(requireContext())
-                .setTitle(t.titleOdia)
-                .setMessage(body)
-                .setPositiveButton("ବନ୍ଦ କରନ୍ତୁ", null)
-                .show()
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_THEORY,
+                    "itemId" to t.id
+                )
+            )
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter

@@ -162,6 +162,9 @@ interface DictionaryDao {
     @Query("SELECT * FROM dictionary_words WHERE wordOdia = :exactWord LIMIT 1")
     suspend fun findExactWord(exactWord: String): DictionaryWordEntity?
 
+    @Query("SELECT * FROM dictionary_words WHERE id = :id LIMIT 1")
+    suspend fun getWordById(id: String): DictionaryWordEntity?
+
     @Query("SELECT COUNT(*) FROM dictionary_words")
     suspend fun count(): Int
 
@@ -176,6 +179,9 @@ interface DictionaryDao {
 interface GrammarDao {
     @Query("SELECT * FROM grammar_chapters ORDER BY chapterOrder ASC")
     fun getAllChapters(): Flow<List<GrammarChapterEntity>>
+
+    @Query("SELECT * FROM grammar_chapters WHERE id = :id LIMIT 1")
+    suspend fun getChapterById(id: String): GrammarChapterEntity?
 
     @Query(
         """
@@ -202,6 +208,9 @@ interface GrammarDao {
 interface TheoryDao {
     @Query("SELECT * FROM literary_theories ORDER BY orderIndex ASC")
     fun getAllTheories(): Flow<List<LiteraryTheoryEntity>>
+
+    @Query("SELECT * FROM literary_theories WHERE id = :id LIMIT 1")
+    suspend fun getTheoryById(id: String): LiteraryTheoryEntity?
 
     @Query("SELECT * FROM literary_theories WHERE moduleCategory = :category ORDER BY orderIndex ASC")
     fun getTheoriesByCategory(category: String): Flow<List<LiteraryTheoryEntity>>
@@ -231,8 +240,17 @@ interface AwardDao {
     @Query("SELECT * FROM literary_awards ORDER BY orderIndex ASC")
     fun getAllAwards(): Flow<List<LiteraryAwardEntity>>
 
+    @Query("SELECT * FROM literary_awards WHERE id = :id LIMIT 1")
+    suspend fun getAwardById(id: String): LiteraryAwardEntity?
+
     @Query("SELECT * FROM award_recipients WHERE awardId = :awardId ORDER BY awardYear DESC")
     fun getRecipientsForAward(awardId: String): Flow<List<AwardRecipientEntity>>
+
+    @Query("SELECT * FROM award_recipients WHERE awardId = :awardId ORDER BY awardYear DESC")
+    suspend fun getRecipientsForAwardSync(awardId: String): List<AwardRecipientEntity>
+
+    @Query("SELECT * FROM award_recipients WHERE id = :id LIMIT 1")
+    suspend fun getRecipientById(id: String): AwardRecipientEntity?
 
     @Query("SELECT * FROM award_recipients ORDER BY awardYear DESC")
     fun getAllRecipients(): Flow<List<AwardRecipientEntity>>
@@ -270,6 +288,9 @@ interface SyllabusDao {
     @Query("SELECT * FROM syllabi ORDER BY levelCode ASC, semesterOrPaper ASC")
     fun getAllSyllabi(): Flow<List<SyllabusEntity>>
 
+    @Query("SELECT * FROM syllabi WHERE id = :id LIMIT 1")
+    suspend fun getSyllabusById(id: String): SyllabusEntity?
+
     @Query("SELECT * FROM syllabi WHERE levelCode = :level ORDER BY semesterOrPaper ASC")
     fun getSyllabiByLevel(level: String): Flow<List<SyllabusEntity>>
 
@@ -297,6 +318,9 @@ interface SyllabusDao {
 interface QuestionDao {
     @Query("SELECT * FROM questions ORDER BY examYear DESC, marksWeight ASC")
     fun getAllQuestions(): Flow<List<QuestionEntity>>
+
+    @Query("SELECT * FROM questions WHERE id = :id LIMIT 1")
+    suspend fun getQuestionById(id: String): QuestionEntity?
 
     @Query("SELECT * FROM questions WHERE linkedType = :type AND linkedId = :id ORDER BY marksWeight ASC")
     fun getQuestionsForItem(type: String, id: String): Flow<List<QuestionEntity>>
@@ -415,12 +439,18 @@ interface UserStudyDao {
     @Query("SELECT * FROM examination_results")
     suspend fun getAllExamResultsSync(): List<ExaminationResultEntity>
 
+    @Query("SELECT * FROM examination_results WHERE id = :id LIMIT 1")
+    suspend fun getExamResultById(id: Long): ExaminationResultEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertExamResult(result: ExaminationResultEntity): Long
 
     // References & Content Versions
     @Query("SELECT * FROM reference_sources ORDER BY categoryOdia ASC, author ASC")
     fun getAllReferences(): Flow<List<ReferenceSourceEntity>>
+
+    @Query("SELECT * FROM reference_sources WHERE id = :id LIMIT 1")
+    suspend fun getReferenceById(id: String): ReferenceSourceEntity?
 
     @Query(
         """

@@ -19,6 +19,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.SyllabusEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -70,12 +71,13 @@ class SyllabusFragment : Fragment() {
 
         adapter = AcademicCardAdapter(onClick = { card ->
             val syl = card.payload as? SyllabusEntity ?: return@AcademicCardAdapter
-            val firstWriter = syl.linkedWriterIds.split(",").map { it.trim() }.firstOrNull { it.isNotBlank() }
-            if (firstWriter != null) {
-                findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to firstWriter))
-            } else {
-                findNavController().navigate(R.id.timelineFragment)
-            }
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_SYLLABUS,
+                    "itemId" to syl.id
+                )
+            )
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter

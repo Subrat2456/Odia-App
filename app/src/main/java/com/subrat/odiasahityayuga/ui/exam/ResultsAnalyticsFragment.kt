@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
@@ -11,9 +12,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.R
 import com.example.databinding.FragmentResultsBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
+import com.subrat.odiasahityayuga.data.entities.ExaminationResultEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -33,7 +37,16 @@ class ResultsAnalyticsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
 
-        val adapter = AcademicCardAdapter(onClick = {})
+        val adapter = AcademicCardAdapter(onClick = { card ->
+            val r = card.payload as? ExaminationResultEntity ?: return@AcademicCardAdapter
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_EXAM_RESULT,
+                    "numericId" to r.id
+                )
+            )
+        })
         binding.rvResultsHistory.layoutManager = LinearLayoutManager(requireContext())
         binding.rvResultsHistory.adapter = adapter
 
@@ -64,7 +77,8 @@ class ResultsAnalyticsFragment : Fragment() {
                                 badgeSecondary = "${AcademicUtils.toOdiaDigits(r.accuracyPercent.toInt())}% ସଠିକତା",
                                 title = "ନମ୍ବର: ${AcademicUtils.toOdiaDigits(r.score)} / ${AcademicUtils.toOdiaDigits(r.maxScore)}",
                                 subtitle = AcademicUtils.formatTimestamp(r.completedAt),
-                                body = "ସଠିକ୍: ${AcademicUtils.toOdiaDigits(r.correctCount)} • ଭୁଲ୍: ${AcademicUtils.toOdiaDigits(r.incorrectCount)} • ଛଡ଼ାଯାଇଛି: ${AcademicUtils.toOdiaDigits(skipped)} • ସମୟ: ${AcademicUtils.toOdiaDigits(mins.toInt())} ମି. ${AcademicUtils.toOdiaDigits(secs.toInt())} ସେ."
+                                body = "ସଠିକ୍: ${AcademicUtils.toOdiaDigits(r.correctCount)} • ଭୁଲ୍: ${AcademicUtils.toOdiaDigits(r.incorrectCount)} • ଛଡ଼ାଯାଇଛି: ${AcademicUtils.toOdiaDigits(skipped)} • ସମୟ: ${AcademicUtils.toOdiaDigits(mins.toInt())} ମି. ${AcademicUtils.toOdiaDigits(secs.toInt())} ସେ.",
+                                payload = r
                             )
                         })
                     }

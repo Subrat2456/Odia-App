@@ -24,9 +24,11 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicSectionInflater
 import com.subrat.odiasahityayuga.data.entities.LiteraryWorkEntity
 import com.subrat.odiasahityayuga.data.entities.OriginalTextSectionEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 class WordByWordFragment : Fragment() {
@@ -39,6 +41,8 @@ class WordByWordFragment : Fragment() {
     private var selectedWorkId: String = ""
     private var currentSection: OriginalTextSectionEntity? = null
     private var searchQuery: String = ""
+    private var sectionCollectJob: Job? = null
+    private var lookupJob: Job? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentWordByWordBinding.inflate(inflater, container, false)
@@ -109,7 +113,8 @@ class WordByWordFragment : Fragment() {
 
     private fun loadSectionsForSelectedWork() {
         if (selectedWorkId.isBlank()) return
-        viewLifecycleOwner.lifecycleScope.launch {
+        sectionCollectJob?.cancel()
+        sectionCollectJob = viewLifecycleOwner.lifecycleScope.launch {
             vm.repository.getOriginalTextSections(selectedWorkId).collect { sections ->
                 val sec = sections.firstOrNull() ?: return@collect
                 currentSection = sec
@@ -178,17 +183,42 @@ class WordByWordFragment : Fragment() {
         if (localMatch != null) {
             val ctx = if (localMatch.context.isNotBlank()) "\nପ୍ରସଙ୍ଗ: ${localMatch.context}" else ""
             binding.tvPopupMeaning.text = "ଅର୍ଥ: ${localMatch.meaning}$ctx"
-            return
         }
 
-        viewLifecycleOwner.lifecycleScope.launch {
+        lookupJob?.cancel()
+        lookupJob = viewLifecycleOwner.lifecycleScope.launch {
             val dictMatch = vm.repository.lookupExactWord(word)
+            if (_binding == null) return@launch
             if (dictMatch != null) {
-                binding.tvPopupMeaning.text =
-                    "ପଦ: ${dictMatch.partOfSpeech}\nସରଳ ଅର୍ଥ: ${dictMatch.simpleMeaning}\nସାହିତ୍ୟିକ ପ୍ରୟୋଗ: ${dictMatch.literaryUsage}"
+                if (localMatch == null) {
+                    binding.tvPopupMeaning.text =
+                        "ପଦ: ${dictMatch.partOfSpeech}\nସରଳ ଅର୍ଥ: ${dictMatch.simpleMeaning}\nସାହିତ୍ୟିକ ପ୍ରୟୋଗ: ${dictMatch.literaryUsage}"
+                }
+                binding.tvPopupActionHint.text = "ପୂର୍ଣ୍ଣ ଅଭିଧାନ ବିବରଣୀ ଦେଖିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ →"
+                binding.cardWordMeaningPopup.setOnClickListener {
+                    findNavController().navigate(
+                        R.id.academicDetailFragment,
+                        bundleOf(
+                            "detailType" to AcademicDetailFragment.TYPE_DICTIONARY,
+                            "itemId" to dictMatch.id
+                        )
+                    )
+                }
             } else {
-                binding.tvPopupMeaning.text =
-                    "ଏହି ଶବ୍ଦଟିର ବିଶେଷ ଅର୍ଥ ପାଇଁ ନିମ୍ନସ୍ଥ ‘ଶବ୍ଦାର୍ଥ’ ଓ ‘ସରଳାର୍ଥ’ ବିଭାଗ ଦେଖନ୍ତୁ କିମ୍ବା ଅଭିଧାନରେ ଯୋଡ଼ନ୍ତୁ।"
+                if (localMatch == null) {
+                    binding.tvPopupMeaning.text =
+                        "ଏହି ଶବ୍ଦଟିର ବିଶେଷ ଅର୍ଥ ପାଇଁ ନିମ୍ନସ୍ଥ ‘ଶବ୍ଦାର୍ଥ’ ଓ ‘ସରଳାର୍ଥ’ ବିଭାଗ ଦେଖନ୍ତୁ କିମ୍ବା ଅଭିଧାନରେ ଯୋଡ଼ନ୍ତୁ।"
+                }
+                binding.tvPopupActionHint.text = "ଏହି ଶବ୍ଦକୁ ଅଭିଧାନରେ ଯୋଡ଼ିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ +"
+                binding.cardWordMeaningPopup.setOnClickListener {
+                    findNavController().navigate(
+                        R.id.addEntryFragment,
+                        bundleOf(
+                            "entryType" to AddEntryFragment.TYPE_DICTIONARY,
+                            "prefillTitle" to word
+                        )
+                    )
+                }
             }
         }
     }

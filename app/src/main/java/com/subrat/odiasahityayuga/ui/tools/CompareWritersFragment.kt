@@ -1,19 +1,21 @@
 package com.subrat.odiasahityayuga.ui.tools
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import com.example.R
 import com.example.databinding.FragmentCompareWritersBinding
 import com.subrat.odiasahityayuga.adapters.AcademicSectionInflater
 import com.subrat.odiasahityayuga.data.entities.WriterEntity
+import com.subrat.odiasahityayuga.ui.common.WriterPickerFragment
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
 
@@ -24,8 +26,8 @@ class CompareWritersFragment : Fragment() {
     private val vm: SahityaMainViewModel by activityViewModels()
 
     private var writers: List<WriterEntity> = emptyList()
-    private var writerA: WriterEntity? = null
-    private var writerB: WriterEntity? = null
+    private var selectedIdA: String = ""
+    private var selectedIdB: String = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentCompareWritersBinding.inflate(inflater, container, false)
@@ -38,23 +40,58 @@ class CompareWritersFragment : Fragment() {
 
         val argA = arguments?.getString("writerAId").orEmpty()
         val argB = arguments?.getString("writerBId").orEmpty()
+        if (selectedIdA.isBlank() && argA.isNotBlank()) selectedIdA = argA
+        if (selectedIdB.isBlank() && argB.isNotBlank()) selectedIdB = argB
 
-        binding.btnPickWriterA.setOnClickListener { pickWriter(isFirst = true) }
-        binding.btnPickWriterB.setOnClickListener { pickWriter(isFirst = false) }
+        parentFragmentManager.setFragmentResultListener(
+            WriterPickerFragment.RESULT_KEY,
+            viewLifecycleOwner
+        ) { _, result ->
+            val slot = result.getString("targetSlot").orEmpty()
+            val pickedId = result.getString("writerId").orEmpty()
+            if (pickedId.isNotBlank()) {
+                if (slot == "A") selectedIdA = pickedId else if (slot == "B") selectedIdB = pickedId
+                renderComparison()
+            }
+        }
+
+        val openPickA = View.OnClickListener { openWriterPicker("A", selectedIdA) }
+        val openPickB = View.OnClickListener { openWriterPicker("B", selectedIdB) }
+        binding.btnPickWriterA.setOnClickListener(openPickA)
+        binding.cardWriterA.setOnClickListener(openPickA)
+        binding.btnPickWriterB.setOnClickListener(openPickB)
+        binding.cardWriterB.setOnClickListener(openPickB)
+
+        binding.btnSwapWriters.setOnClickListener {
+            val tmp = selectedIdA
+            selectedIdA = selectedIdB
+            selectedIdB = tmp
+            renderComparison()
+        }
+
+        binding.btnOpenWriterA.setOnClickListener {
+            if (selectedIdA.isNotBlank()) {
+                findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to selectedIdA))
+            }
+        }
+        binding.btnOpenWriterB.setOnClickListener {
+            if (selectedIdB.isNotBlank()) {
+                findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to selectedIdB))
+            }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 vm.repository.writersChronological.collect { list ->
                     writers = list
-                    if (writerA == null && list.isNotEmpty()) {
-                        writerA = list.firstOrNull { it.id == argA }
-                            ?: list.firstOrNull { it.id == "radhanath_ray" }
-                            ?: list.first()
+                    if (selectedIdA.isBlank() && list.isNotEmpty()) {
+                        selectedIdA = (list.firstOrNull { it.id == "radhanath_ray" } ?: list.first()).id
                     }
-                    if (writerB == null && list.size > 1) {
-                        writerB = list.firstOrNull { it.id == argB }
-                            ?: list.firstOrNull { it.id == "fakir_mohan_senapati" && it.id != writerA?.id }
-                            ?: list.firstOrNull { it.id != writerA?.id }
+                    if (selectedIdB.isBlank() && list.size > 1) {
+                        selectedIdB = (
+                            list.firstOrNull { it.id == "fakir_mohan_senapati" && it.id != selectedIdA }
+                                ?: list.firstOrNull { it.id != selectedIdA }
+                            )?.id.orEmpty()
                     }
                     renderComparison()
                 }
@@ -62,64 +99,24 @@ class CompareWritersFragment : Fragment() {
         }
     }
 
-    private fun pickWriter(isFirst: Boolean) {
-        if (writers.isEmpty()) return
-        val ctx = requireContext()
-        val layout = android.widget.LinearLayout(ctx).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            val pad = (16 * resources.displayMetrics.density).toInt()
-            setPadding(pad, pad / 2, pad, 0)
-        }
-        val etSearch = android.widget.EditText(ctx).apply {
-            hint = "ସାହିତ୍ୟିକ ଖୋଜନ୍ତୁ (Odia / English)..."
-        }
-        val listView = android.widget.ListView(ctx)
-        var filtered = writers
-        val listAdapter = android.widget.ArrayAdapter(
-            ctx,
-            android.R.layout.simple_list_item_1,
-            filtered.map { "${it.nameOdia} (${it.periodNameOdia})" }.toMutableList()
+    private fun openWriterPicker(slot: String, currentId: String) {
+        findNavController().navigate(
+            R.id.writerPickerFragment,
+            bundleOf(
+                "targetSlot" to slot,
+                "selectedWriterId" to currentId,
+                "title" to if (slot == "A") "ପ୍ରଥମ ସାହିତ୍ୟିକ ଚୟନ" else "ଦ୍ୱିତୀୟ ସାହିତ୍ୟିକ ଚୟନ"
+            )
         )
-        listView.adapter = listAdapter
-        layout.addView(etSearch)
-        layout.addView(listView)
-
-        val dialog = AlertDialog.Builder(ctx)
-            .setTitle(if (isFirst) "ପ୍ରଥମ ସାହିତ୍ୟିକ ଚୟନ କରନ୍ତୁ" else "ଦ୍ୱିତୀୟ ସାହିତ୍ୟିକ ଚୟନ କରନ୍ତୁ")
-            .setView(layout)
-            .setNegativeButton("ବାତିଲ୍", null)
-            .create()
-
-        etSearch.addTextChangedListener(object : android.text.TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: android.text.Editable?) {
-                val q = s?.toString()?.trim()?.lowercase().orEmpty()
-                filtered = writers.filter { w ->
-                    q.isBlank() || w.nameOdia.lowercase().contains(q) || w.nameEnglish.lowercase().contains(q) || w.periodNameOdia.lowercase().contains(q)
-                }
-                listAdapter.clear()
-                listAdapter.addAll(filtered.map { "${it.nameOdia} (${it.periodNameOdia})" })
-                listAdapter.notifyDataSetChanged()
-            }
-        })
-
-        listView.setOnItemClickListener { _, _, position, _ ->
-            val picked = filtered.getOrNull(position)
-            if (picked != null) {
-                if (isFirst) writerA = picked else writerB = picked
-                renderComparison()
-            }
-            dialog.dismiss()
-        }
-        dialog.show()
     }
 
     private fun renderComparison() {
-        val a = writerA ?: return
-        val b = writerB ?: return
-        binding.btnPickWriterA.text = a.nameOdia
-        binding.btnPickWriterB.text = b.nameOdia
+        val a = writers.firstOrNull { it.id == selectedIdA } ?: return
+        val b = writers.firstOrNull { it.id == selectedIdB } ?: return
+        binding.tvWriterAName.text = a.nameOdia
+        binding.tvWriterAPeriod.text = "${a.periodNameOdia} • ${a.lifespanOdia}"
+        binding.tvWriterBName.text = b.nameOdia
+        binding.tvWriterBPeriod.text = "${b.periodNameOdia} • ${b.lifespanOdia}"
 
         val container = binding.compareTableContainer
         container.removeAllViews()

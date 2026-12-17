@@ -21,6 +21,7 @@ import com.subrat.odiasahityayuga.data.entities.QuestionEntity
 import com.subrat.odiasahityayuga.data.entities.WriterEntity
 import com.subrat.odiasahityayuga.domain.models.BiographyRow
 import com.subrat.odiasahityayuga.domain.models.WriterLearningMode
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
 import kotlinx.coroutines.launch
@@ -80,6 +81,8 @@ class WriterProfileFragment : Fragment() {
                             writer = entity
                             renderHeaderAndMode(entity)
                             renderActiveTab()
+                        } else if (writer == null) {
+                            renderMissingWriter(writerId)
                         }
                     }
                 }
@@ -319,25 +322,38 @@ class WriterProfileFragment : Fragment() {
                 )
                 if (linkedQuestions.isNotEmpty()) {
                     linkedQuestions.forEachIndexed { idx, q ->
-                        val ansText = if (q.questionFormat == "DESCRIPTIVE") {
+                        val ansPreview = if (q.questionFormat == "DESCRIPTIVE") {
                             q.descriptiveAnswer
                         } else {
                             val opts = listOf(q.optionA, q.optionB, q.optionC, q.optionD)
                             val correct = opts.getOrElse(q.correctOptionIndex) { "" }
-                            "ସଠିକ୍ ଉତ୍ତର: $correct\nବ୍ୟାଖ୍ୟା: ${q.explanation}"
+                            "ସଠିକ୍ ଉତ୍ତର: $correct"
                         }
-                        AcademicSectionInflater.addSectionBlock(
-                            container,
-                            "ପ୍ରଶ୍ନ ${AcademicUtils.toOdiaDigits(idx + 1)} (${q.examName} • ${AcademicUtils.toOdiaDigits(q.marksWeight)} ନମ୍ବର)",
-                            "${q.questionText}\n\n$ansText"
-                        )
+                        AcademicSectionInflater.addSimpleClickableCard(
+                            container = container,
+                            badge = "${q.examName} • ${AcademicUtils.toOdiaDigits(q.marksWeight)} ନମ୍ବର",
+                            title = "ପ୍ରଶ୍ନ ${AcademicUtils.toOdiaDigits(idx + 1)}: ${q.questionText}",
+                            subtitle = q.subjectTagOdia,
+                            body = "$ansPreview\n\nସମ୍ପୂର୍ଣ୍ଣ ପ୍ରଶ୍ନ, ବିକଳ୍ପ ଓ ବ୍ୟାଖ୍ୟା ଦେଖିବାକୁ ଟ୍ୟାପ୍ କରନ୍ତୁ →"
+                        ) {
+                            findNavController().navigate(
+                                R.id.academicDetailFragment,
+                                bundleOf(
+                                    "detailType" to AcademicDetailFragment.TYPE_QUESTION,
+                                    "itemId" to q.id
+                                )
+                            )
+                        }
                     }
-                } else {
-                    AcademicSectionInflater.addSectionBlock(
-                        container,
-                        "ଅତିରିକ୍ତ ଅଭ୍ୟାସ",
-                        "ଏହି ସାହିତ୍ୟିକଙ୍କ ଉପରେ ଅଧିକ ଅଭ୍ୟାସ ପାଇଁ ପରୀକ୍ଷା ବିଭାଗରେ UGC NET କ୍ୱିଜ୍ ଖୋଲନ୍ତୁ।"
-                    )
+                }
+                AcademicSectionInflater.addSimpleClickableCard(
+                    container = container,
+                    badge = "ପରୀକ୍ଷା ଭଣ୍ଡାର",
+                    title = "ସମସ୍ତ PYQ ଓ UGC NET ପ୍ରଶ୍ନୋତ୍ତର ଖୋଲନ୍ତୁ",
+                    subtitle = "PYQ & Practice Bank",
+                    body = "ଏହି ସାହିତ୍ୟିକ ଓ ଯୁଗ ଉପରେ ଅଧିକ ଅଭ୍ୟାସ ପ୍ରଶ୍ନ ଦେଖନ୍ତୁ।"
+                ) {
+                    findNavController().navigate(R.id.pyqBankFragment)
                 }
             }
 
@@ -350,6 +366,17 @@ class WriterProfileFragment : Fragment() {
                 )
             }
         }
+    }
+
+    private fun renderMissingWriter(writerId: String) {
+        if (_binding == null) return
+        binding.toolbar.title = "ସାହିତ୍ୟିକ ପ୍ରବନ୍ଧ"
+        binding.tvWriterHeaderTitleBadge.text = "ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ"
+        binding.tvWriterAcademicArticleTitle.text = "ସାହିତ୍ୟିକ ପ୍ରୋଫାଇଲ୍ ମିଳିଲା ନାହିଁ"
+        binding.tvWriterHeaderSubtitle.text = writerId.ifBlank { "ଅଜ୍ଞାତ ପ୍ରୋଫାଇଲ୍" }
+        binding.tvLearningModeTitle.text = "ବିବରଣୀ ଉପଲବ୍ଧ ନାହିଁ"
+        binding.tvLearningModeBody.text = "ଏହି ସାହିତ୍ୟିକଙ୍କ ତଥ୍ୟ ତଥ୍ୟାଧାରରେ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ସାହିତ୍ୟିକ ତାଲିକାରୁ ଚୟନ କରନ୍ତୁ।"
+        binding.writerTabContentContainer.removeAllViews()
     }
 
     override fun onDestroyView() {

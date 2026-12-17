@@ -234,8 +234,154 @@ object AcademicSectionInflater {
         binding.tvBody.text = body
         binding.tvBody.visibility = if (body.isNotBlank()) View.VISIBLE else View.GONE
         if (onClick != null) {
+            binding.ivCardChevron.visibility = View.VISIBLE
             binding.root.setOnClickListener { onClick() }
+        } else {
+            binding.ivCardChevron.visibility = View.GONE
+            binding.root.isClickable = false
+            binding.root.isFocusable = false
         }
         container.addView(binding.root)
+    }
+
+    fun addKeyValueTable(
+        container: LinearLayout,
+        heading: String,
+        rows: List<Pair<String, String>>
+    ) {
+        val cleanRows = rows.filter { it.second.isNotBlank() }
+        if (cleanRows.isEmpty()) return
+        if (heading.isNotBlank()) {
+            val header = TextView(container.context).apply {
+                text = heading
+                textSize = 15f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+                val dp16 = (16 * resources.displayMetrics.density).toInt()
+                val dp10 = (10 * resources.displayMetrics.density).toInt()
+                val dp4 = (4 * resources.displayMetrics.density).toInt()
+                setPadding(dp16, dp10, dp16, dp4)
+            }
+            container.addView(header)
+        }
+        addBiographyTable(container, cleanRows.map { BiographyRow(it.first, it.second) })
+    }
+
+    fun addInteractiveExerciseCard(
+        container: LinearLayout,
+        number: Int,
+        question: String,
+        answer: String,
+        explanation: String
+    ) {
+        val ctx = container.context
+        val d = ctx.resources.displayMetrics.density
+        val card = com.google.android.material.card.MaterialCardView(ctx).apply {
+            val lp = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            lp.setMargins((16 * d).toInt(), (6 * d).toInt(), (16 * d).toInt(), (6 * d).toInt())
+            layoutParams = lp
+            radius = 16 * d
+            cardElevation = 1 * d
+        }
+        val inner = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            val p = (16 * d).toInt()
+            setPadding(p, p, p, p)
+        }
+        val tvQ = TextView(ctx).apply {
+            text = "ଅଭ୍ୟାସ ${AcademicUtils.toOdiaDigits(number)}: $question"
+            textSize = 15.5f
+            setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setLineSpacing(0f, 1.3f)
+        }
+        val tvAns = TextView(ctx).apply {
+            text = buildString {
+                append("ଉତ୍ତର: $answer")
+                if (explanation.isNotBlank()) append("\n\nବ୍ୟାଖ୍ୟା: $explanation")
+            }
+            textSize = 14f
+            setLineSpacing(0f, 1.35f)
+            setPadding(0, (10 * d).toInt(), 0, (4 * d).toInt())
+            visibility = View.GONE
+        }
+        val btnToggle = com.google.android.material.button.MaterialButton(
+            ctx,
+            null,
+            com.google.android.material.R.attr.materialButtonOutlinedStyle
+        ).apply {
+            val lp = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            lp.topMargin = (10 * d).toInt()
+            layoutParams = lp
+            minHeight = (48 * d).toInt()
+            text = "ଉତ୍ତର ଓ ବ୍ୟାଖ୍ୟା ଦେଖନ୍ତୁ"
+            setOnClickListener {
+                val show = tvAns.visibility != View.VISIBLE
+                tvAns.visibility = if (show) View.VISIBLE else View.GONE
+                text = if (show) "ଉତ୍ତର ଲୁଚାନ୍ତୁ" else "ଉତ୍ତର ଓ ବ୍ୟାଖ୍ୟା ଦେଖନ୍ତୁ"
+            }
+        }
+        inner.addView(tvQ)
+        inner.addView(btnToggle)
+        inner.addView(tvAns)
+        card.addView(inner)
+        container.addView(card)
+    }
+
+    fun addSelectableOptionCard(
+        container: LinearLayout,
+        optionLabel: String,
+        optionText: String,
+        isRevealedCorrect: Boolean? = null,
+        isSelectedWrong: Boolean = false,
+        onClick: () -> Unit
+    ) {
+        val ctx = container.context
+        val d = ctx.resources.displayMetrics.density
+        val card = com.google.android.material.card.MaterialCardView(ctx).apply {
+            val lp = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            lp.setMargins((16 * d).toInt(), (5 * d).toInt(), (16 * d).toInt(), (5 * d).toInt())
+            layoutParams = lp
+            radius = 14 * d
+            cardElevation = 1 * d
+            isClickable = true
+            isFocusable = true
+            when {
+                isRevealedCorrect == true -> {
+                    setCardBackgroundColor(androidx.core.content.ContextCompat.getColor(ctx, com.example.R.color.teal_container))
+                    strokeColor = androidx.core.content.ContextCompat.getColor(ctx, com.example.R.color.status_correct)
+                    strokeWidth = (2 * d).toInt()
+                }
+                isSelectedWrong -> {
+                    setCardBackgroundColor(0x1AB3261E)
+                    strokeColor = androidx.core.content.ContextCompat.getColor(ctx, com.example.R.color.status_wrong)
+                    strokeWidth = (2 * d).toInt()
+                }
+            }
+            setOnClickListener { onClick() }
+        }
+        val tv = TextView(ctx).apply {
+            val p = (14 * d).toInt()
+            setPadding(p, p, p, p)
+            minHeight = (48 * d).toInt()
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            textSize = 15f
+            setLineSpacing(0f, 1.3f)
+            val suffix = when {
+                isRevealedCorrect == true -> "  ✓ (ସଠିକ୍)"
+                isSelectedWrong -> "  ✗"
+                else -> ""
+            }
+            text = "($optionLabel) $optionText$suffix"
+        }
+        card.addView(tv)
+        container.addView(card)
     }
 }

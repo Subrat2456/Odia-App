@@ -64,6 +64,8 @@ class PeriodDetailFragment : Fragment() {
                         if (period != null) {
                             currentPeriod = period
                             renderPeriod(period)
+                        } else if (currentPeriod == null) {
+                            renderMissingPeriod(periodId)
                         }
                     }
                 }
@@ -152,6 +154,21 @@ class PeriodDetailFragment : Fragment() {
             "ekabinsha_shatabdi", "digital_yuga_sahitya" -> w.eraGroup == "CONTEMPORARY"
             else -> false
         }
+    }
+
+    private fun renderMissingPeriod(periodId: String) {
+        if (_binding == null) return
+        binding.toolbar.title = "ସାହିତ୍ୟ ଯୁଗ"
+        binding.tvDetailBadge.text = "ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ"
+        binding.tvDetailTitle.text = "ଏହି ଯୁଗର ବିବରଣୀ ମିଳିଲା ନାହିଁ"
+        binding.tvDetailSubtitle.text = periodId.ifBlank { "ଅଜ୍ଞାତ ଯୁଗ" }
+        binding.btnPrimaryAction.visibility = View.VISIBLE
+        binding.btnPrimaryAction.text = "୩୦ ଯୁଗ ତାଲିକା"
+        binding.btnPrimaryAction.setOnClickListener {
+            findNavController().navigate(R.id.timelineFragment)
+        }
+        binding.btnSecondaryAction.visibility = View.GONE
+        binding.sectionsContainer.removeAllViews()
     }
 
     override fun onDestroyView() {

@@ -305,4 +305,60 @@ class ExampleRobolectricTest {
         assertTrue(repository.globalSearch("କାବ୍ୟଶ୍ରୀ").questions.any { it.id == "custom_q_test" })
         assertTrue(repository.globalSearch("ଓଡ଼ିଆ ପାଣ୍ଡୁଲିପି ଅଭିଲେଖ").references.any { it.id == "custom_ref_test" })
     }
+
+    @Test
+    fun fullScreenDetailAndPickerLookups_resolveAllEntityTypes() = runBlocking {
+        repository.ensureInitialized()
+
+        val period = repository.allPeriods.first().first()
+        val word = repository.allDictionaryWords.first().first()
+        val grammar = repository.allGrammarChapters.first().first()
+        val theory = repository.allTheories.first().first()
+        val award = repository.allAwards.first().first()
+        val recipient = repository.allAwardRecipients.first().first()
+        val syllabus = repository.allSyllabi.first().first()
+        val question = repository.allQuestions.first().first()
+        val reference = repository.allReferences.first().first()
+        val work = repository.allWorks.first().first()
+
+        assertNotNull(repository.getPeriodById(period.id))
+        assertNotNull(repository.getDictionaryWordById(word.id))
+        assertNotNull(repository.getGrammarChapterById(grammar.id))
+        assertNotNull(repository.getTheoryById(theory.id))
+        assertNotNull(repository.getAwardById(award.id))
+        assertTrue(repository.getAwardRecipientsSync(award.id).isNotEmpty())
+        assertNotNull(repository.getAwardRecipientById(recipient.id))
+        assertNotNull(repository.getSyllabusById(syllabus.id))
+        assertNotNull(repository.getQuestionById(question.id))
+        assertNotNull(repository.getReferenceById(reference.id))
+        assertNotNull(repository.getWorkById(work.id))
+
+        val savedResultId = repository.saveExamResult(
+            ExaminationResultEntity(
+                examMode = "PRACTICE",
+                examTitle = "ପରୀକ୍ଷା ଯାଞ୍ଚ",
+                totalQuestions = 10,
+                attemptedCount = 10,
+                correctCount = 8,
+                incorrectCount = 2,
+                score = 8,
+                maxScore = 10,
+                accuracyPercent = 80f,
+                durationSeconds = 95L,
+                subjectBreakdownJson = "[]",
+                wrongReviewJson = "[]"
+            )
+        )
+        val fetchedResult = repository.getExamResultById(savedResultId)
+        assertNotNull(fetchedResult)
+        assertEquals("ପରୀକ୍ଷା ଯାଞ୍ଚ", fetchedResult!!.examTitle)
+
+        // Verify updated full-screen picker/palette layouts and route constants
+        assertNotNull(context.resources.getLayout(R.layout.fragment_compare_writers))
+        assertNotNull(context.resources.getLayout(R.layout.fragment_quiz_exam))
+        assertNotNull(context.resources.getLayout(R.layout.fragment_detail_scroll))
+        assertEquals("DICTIONARY", com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment.TYPE_DICTIONARY)
+        assertEquals("EXAM_RESULT", com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment.TYPE_EXAM_RESULT)
+        assertEquals("writer_picker_result", com.subrat.odiasahityayuga.ui.common.WriterPickerFragment.RESULT_KEY)
+    }
 }

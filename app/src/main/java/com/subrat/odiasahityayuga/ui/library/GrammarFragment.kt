@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.library
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -19,6 +18,7 @@ import com.example.databinding.FragmentListScreenBinding
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.GrammarChapterEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -68,19 +68,13 @@ class GrammarFragment : Fragment() {
 
         adapter = AcademicCardAdapter(onClick = { card ->
             val ch = card.payload as? GrammarChapterEntity ?: return@AcademicCardAdapter
-            val exercises = AcademicUtils.parseGrammarExercises(ch.exercisesJson)
-            val exText = if (exercises.isNotEmpty()) {
-                "\n\nଅଭ୍ୟାସ ପ୍ରଶ୍ନୋତ୍ତର:\n" + exercises.mapIndexed { idx, ex ->
-                    "${AcademicUtils.toOdiaDigits(idx + 1)}. ପ୍ରଶ୍ନ: ${ex.question}\nଉତ୍ତର: ${ex.answer}\nବ୍ୟାଖ୍ୟା: ${ex.explanation}"
-                }.joinToString("\n\n")
-            } else ""
-
-            val msg = "ସଂଜ୍ଞା:\n${ch.definitionOdia}\n\nନିୟମାବଳୀ:\n${ch.rulesOdia}\n\nଉଦାହରଣ:\n${ch.examplesOdia}$exText"
-            AlertDialog.Builder(requireContext())
-                .setTitle("${ch.titleOdia} (${ch.titleEnglish})")
-                .setMessage(msg)
-                .setPositiveButton("ବନ୍ଦ କରନ୍ତୁ", null)
-                .show()
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_GRAMMAR,
+                    "itemId" to ch.id
+                )
+            )
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter

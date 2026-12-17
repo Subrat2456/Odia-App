@@ -1,6 +1,5 @@
 package com.subrat.odiasahityayuga.ui.exam
 
-import android.app.AlertDialog
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -20,6 +19,7 @@ import com.google.android.material.chip.Chip
 import com.subrat.odiasahityayuga.adapters.AcademicCardAdapter
 import com.subrat.odiasahityayuga.adapters.AcademicCardModel
 import com.subrat.odiasahityayuga.data.entities.QuestionEntity
+import com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
 import com.subrat.odiasahityayuga.utils.AcademicUtils
 import com.subrat.odiasahityayuga.viewmodels.SahityaMainViewModel
@@ -71,18 +71,13 @@ class PyqBankFragment : Fragment() {
 
         adapter = AcademicCardAdapter(onClick = { card ->
             val q = card.payload as? QuestionEntity ?: return@AcademicCardAdapter
-            val body = if (q.questionFormat == "DESCRIPTIVE") {
-                "ପ୍ରଶ୍ନ (${AcademicUtils.toOdiaDigits(q.marksWeight)} ନମ୍ବର):\n${q.questionText}\n\nଆଦର୍ଶ ଉତ୍ତର:\n${q.descriptiveAnswer}\n\nପରୀକ୍ଷା ଟିପ୍ପଣୀ:\n${q.explanation}\n\nସନ୍ଦର୍ଭ: ${q.sourceCitation}"
-            } else {
-                val opts = listOf(q.optionA, q.optionB, q.optionC, q.optionD)
-                val correct = opts.getOrElse(q.correctOptionIndex) { "" }
-                "ପ୍ରଶ୍ନ:\n${q.questionText}\n\n(କ) ${q.optionA}\n(ଖ) ${q.optionB}\n(ଗ) ${q.optionC}\n(ଘ) ${q.optionD}\n\nସଠିକ୍ ଉତ୍ତର: $correct\n\nବ୍ୟାଖ୍ୟା:\n${q.explanation}\n\nସନ୍ଦର୍ଭ: ${q.sourceCitation}"
-            }
-            AlertDialog.Builder(requireContext())
-                .setTitle("${q.examName} (${AcademicUtils.toOdiaDigits(q.examYear)})")
-                .setMessage(body)
-                .setPositiveButton("ଠିକ୍ ଅଛି", null)
-                .show()
+            findNavController().navigate(
+                R.id.academicDetailFragment,
+                bundleOf(
+                    "detailType" to AcademicDetailFragment.TYPE_QUESTION,
+                    "itemId" to q.id
+                )
+            )
         })
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter

@@ -45,6 +45,7 @@ class SahityaRepository(
     // Literary Periods
     val allPeriods: Flow<List<LiteraryPeriodEntity>> = db.literaryPeriodDao().getAllPeriods()
     fun observePeriod(id: String): Flow<LiteraryPeriodEntity?> = db.literaryPeriodDao().observePeriodById(id)
+    suspend fun getPeriodById(id: String): LiteraryPeriodEntity? = db.literaryPeriodDao().getPeriodById(id)
 
     // Writers
     val writersChronological: Flow<List<WriterEntity>> = db.writerDao().getAllWritersChronological()
@@ -72,13 +73,21 @@ class SahityaRepository(
             ?: db.dictionaryDao().searchWords(cleaned).firstOrNull()
     }
 
+    suspend fun getDictionaryWordById(id: String): DictionaryWordEntity? = db.dictionaryDao().getWordById(id)
+
     val allGrammarChapters: Flow<List<GrammarChapterEntity>> = db.grammarDao().getAllChapters()
+    suspend fun getGrammarChapterById(id: String): GrammarChapterEntity? = db.grammarDao().getChapterById(id)
     val allTheories: Flow<List<LiteraryTheoryEntity>> = db.theoryDao().getAllTheories()
+    suspend fun getTheoryById(id: String): LiteraryTheoryEntity? = db.theoryDao().getTheoryById(id)
     fun getTheoriesByCategory(cat: String): Flow<List<LiteraryTheoryEntity>> = db.theoryDao().getTheoriesByCategory(cat)
     val allAwards: Flow<List<LiteraryAwardEntity>> = db.awardDao().getAllAwards()
+    suspend fun getAwardById(id: String): LiteraryAwardEntity? = db.awardDao().getAwardById(id)
     fun getAwardRecipients(awardId: String): Flow<List<AwardRecipientEntity>> = db.awardDao().getRecipientsForAward(awardId)
+    suspend fun getAwardRecipientsSync(awardId: String): List<AwardRecipientEntity> = db.awardDao().getRecipientsForAwardSync(awardId)
+    suspend fun getAwardRecipientById(id: String): AwardRecipientEntity? = db.awardDao().getRecipientById(id)
     val allAwardRecipients: Flow<List<AwardRecipientEntity>> = db.awardDao().getAllRecipients()
     val allSyllabi: Flow<List<SyllabusEntity>> = db.syllabusDao().getAllSyllabi()
+    suspend fun getSyllabusById(id: String): SyllabusEntity? = db.syllabusDao().getSyllabusById(id)
 
     // Questions & Exam Results
     val allQuestions: Flow<List<QuestionEntity>> = db.questionDao().getAllQuestions()
@@ -87,8 +96,11 @@ class SahityaRepository(
     fun getQuestionsForItem(type: String, id: String): Flow<List<QuestionEntity>> =
         db.questionDao().getQuestionsForItem(type, id)
     suspend fun getObjectiveQuestionsSync(): List<QuestionEntity> = db.questionDao().getObjectiveQuestionsSync()
+    suspend fun getQuestionById(id: String): QuestionEntity? = db.questionDao().getQuestionById(id)
+    suspend fun getWorkById(id: String): LiteraryWorkEntity? = db.literaryWorkDao().getWorkById(id)
 
     val allExamResults: Flow<List<ExaminationResultEntity>> = db.userStudyDao().getAllExamResults()
+    suspend fun getExamResultById(id: Long): ExaminationResultEntity? = db.userStudyDao().getExamResultById(id)
     suspend fun saveExamResult(result: ExaminationResultEntity): Long = db.userStudyDao().insertExamResult(result)
 
     // Bookmarks, Highlights, Notes, History, Study Goals
@@ -147,6 +159,7 @@ class SahityaRepository(
     suspend fun deleteStudyGoal(goal: StudyGoalEntity) = db.userStudyDao().deleteStudyGoal(goal)
 
     val allReferences: Flow<List<ReferenceSourceEntity>> = db.userStudyDao().getAllReferences()
+    suspend fun getReferenceById(id: String): ReferenceSourceEntity? = db.userStudyDao().getReferenceById(id)
     val allContentVersions: Flow<List<ContentVersionEntity>> = db.userStudyDao().getAllContentVersions()
 
     suspend fun addPeriod(period: LiteraryPeriodEntity) = db.literaryPeriodDao().insert(period)
