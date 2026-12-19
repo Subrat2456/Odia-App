@@ -27,6 +27,7 @@ class WorkDetailFragment : Fragment() {
 
     private var currentWork: LiteraryWorkEntity? = null
     private var isBookmarked = false
+    private var showEnglishSubtitles = true
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentDetailScrollBinding.inflate(inflater, container, false)
@@ -65,6 +66,14 @@ class WorkDetailFragment : Fragment() {
                         } else {
                             currentWork = null
                             renderMissingWork(workId)
+                        }
+                    }
+                }
+                launch {
+                    vm.readerSettings.collect { settings ->
+                        if (showEnglishSubtitles != settings.showEnglishSubtitles) {
+                            showEnglishSubtitles = settings.showEnglishSubtitles
+                            currentWork?.let { renderWork(it) }
                         }
                     }
                 }
@@ -128,8 +137,11 @@ class WorkDetailFragment : Fragment() {
         val domainBadge = if (w.isPublicDomain) "ସାର୍ବଜନୀନ କ୍ଷେତ୍ର (Public Domain)" else "କପିରାଇଟ୍ ସୁରକ୍ଷିତ (ମୌଳିକ ସମୀକ୍ଷା)"
         binding.tvDetailBadge.text = "${w.genreOdia} • $domainBadge"
         binding.tvDetailTitle.text = w.titleOdia
-        binding.tvDetailSubtitle.text =
+        binding.tvDetailSubtitle.text = if (showEnglishSubtitles && w.titleEnglish.isNotBlank()) {
             "${w.titleEnglish} • ରଚୟିତା: ${w.writerNameOdia} • ପ୍ରକାଶନ: ${w.publicationYear}"
+        } else {
+            "ରଚୟିତା: ${w.writerNameOdia} • ପ୍ରକାଶନ: ${w.publicationYear}"
+        }
 
         binding.sectionsContainer.removeAllViews()
 

@@ -584,6 +584,48 @@ class AcademicDetailFragment : Fragment() {
                     findNavController().navigate(R.id.workDetailFragment, bundleOf("workId" to wk.id))
                 }
             }
+            "THEORY" -> vm.repository.getTheoryById(q.linkedId)?.let { th ->
+                AcademicSectionInflater.addSimpleClickableCard(
+                    container = c,
+                    badge = "ସଂପୃକ୍ତ ସାହିତ୍ୟତତ୍ତ୍ୱ",
+                    title = th.titleOdia,
+                    subtitle = th.moduleLabelOdia,
+                    body = th.summaryOdia
+                ) {
+                    findNavController().navigate(
+                        R.id.academicDetailFragment,
+                        bundleOf("detailType" to TYPE_THEORY, "itemId" to th.id)
+                    )
+                }
+            }
+            "GRAMMAR" -> vm.repository.getGrammarChapterById(q.linkedId)?.let { g ->
+                AcademicSectionInflater.addSimpleClickableCard(
+                    container = c,
+                    badge = "ସଂପୃକ୍ତ ବ୍ୟାକରଣ",
+                    title = g.titleOdia,
+                    subtitle = g.categoryOdia,
+                    body = g.definitionOdia
+                ) {
+                    findNavController().navigate(
+                        R.id.academicDetailFragment,
+                        bundleOf("detailType" to TYPE_GRAMMAR, "itemId" to g.id)
+                    )
+                }
+            }
+            "AWARD" -> vm.repository.getAwardById(q.linkedId)?.let { a ->
+                AcademicSectionInflater.addSimpleClickableCard(
+                    container = c,
+                    badge = "ସଂପୃକ୍ତ ପୁରସ୍କାର",
+                    title = a.nameOdia,
+                    subtitle = a.awardingInstitution,
+                    body = a.historyAndObjective
+                ) {
+                    findNavController().navigate(
+                        R.id.academicDetailFragment,
+                        bundleOf("detailType" to TYPE_AWARD, "itemId" to a.id)
+                    )
+                }
+            }
         }
 
         shareTitle = "${q.examName} (${AcademicUtils.toOdiaDigits(q.examYear)}) - ${q.subjectTagOdia}"
@@ -683,6 +725,56 @@ class AcademicDetailFragment : Fragment() {
                 "ବ୍ୟୟିତ ସମୟ" to "${AcademicUtils.toOdiaDigits(mins.toInt())} ମିନିଟ୍ ${AcademicUtils.toOdiaDigits(secs.toInt())} ସେକେଣ୍ଡ"
             )
         )
+
+        val breakdownArray = runCatching { org.json.JSONArray(res.subjectBreakdownJson) }.getOrNull()
+        if (breakdownArray != null && breakdownArray.length() > 0) {
+            val subjectRows = mutableListOf<Pair<String, String>>()
+            for (i in 0 until breakdownArray.length()) {
+                val obj = breakdownArray.optJSONObject(i) ?: continue
+                val subj = obj.optString("subject").ifBlank { "ସାଧାରଣ" }
+                val total = obj.optInt("total", 0)
+                val cor = obj.optInt("correct", 0)
+                val wrg = obj.optInt("wrong", 0)
+                subjectRows.add(
+                    subj to "ସଠିକ୍ ${AcademicUtils.toOdiaDigits(cor)} / ${AcademicUtils.toOdiaDigits(total)} (ଭୁଲ୍ ${AcademicUtils.toOdiaDigits(wrg)})"
+                )
+            }
+            if (subjectRows.isNotEmpty()) {
+                AcademicSectionInflater.addKeyValueTable(c, "ବିଷୟଭିତ୍ତିକ ପ୍ରଦର୍ଶନ (Subject Breakdown)", subjectRows)
+            }
+        }
+
+        val wrongArray = runCatching { org.json.JSONArray(res.wrongReviewJson) }.getOrNull()
+        if (wrongArray != null && wrongArray.length() > 0) {
+            AcademicSectionInflater.addSectionBlock(
+                c,
+                "ଭୁଲ୍ ଉତ୍ତର ସମୀକ୍ଷା (${AcademicUtils.toOdiaDigits(wrongArray.length())}ଟି ପ୍ରଶ୍ନ)",
+                "ପ୍ରତିଟି ଭୁଲ୍ ଉତ୍ତରର ସଠିକ୍ ବିକଳ୍ପ ଓ ବ୍ୟାଖ୍ୟା ଦେଖିବାକୁ କାର୍ଡରେ ଟ୍ୟାପ୍ କରନ୍ତୁ।"
+            )
+            for (i in 0 until wrongArray.length()) {
+                val obj = wrongArray.optJSONObject(i) ?: continue
+                val qId = obj.optString("questionId")
+                val subj = obj.optString("subject")
+                val qText = obj.optString("questionText")
+                val chosen = obj.optString("chosenText")
+                val correctAns = obj.optString("correctText")
+                AcademicSectionInflater.addSimpleClickableCard(
+                    container = c,
+                    badge = subj.ifBlank { "ଭୁଲ୍ ଉତ୍ତର" },
+                    title = qText,
+                    subtitle = "ଆପଣଙ୍କ ଉତ୍ତର: $chosen • ସଠିକ୍ ଉତ୍ତର: $correctAns",
+                    body = obj.optString("explanation")
+                ) {
+                    if (qId.isNotBlank()) {
+                        findNavController().navigate(
+                            R.id.academicDetailFragment,
+                            bundleOf("detailType" to TYPE_QUESTION, "itemId" to qId)
+                        )
+                    }
+                }
+            }
+        }
+
         AcademicSectionInflater.addSimpleClickableCard(
             container = c,
             badge = "PYQ ଭଣ୍ଡାର",

@@ -63,6 +63,7 @@ class CompareWritersFragment : Fragment() {
         binding.cardWriterB.setOnClickListener(openPickB)
 
         binding.btnSwapWriters.setOnClickListener {
+            if (selectedIdA.isBlank() || selectedIdB.isBlank()) return@setOnClickListener
             val tmp = selectedIdA
             selectedIdA = selectedIdB
             selectedIdB = tmp
@@ -120,6 +121,14 @@ class CompareWritersFragment : Fragment() {
 
         val container = binding.compareTableContainer
         container.removeAllViews()
+
+        if (a.id == b.id) {
+            AcademicSectionInflater.addSectionBlock(
+                container,
+                "ସୂଚନା",
+                "ଦୁଇଟି ଭିନ୍ନ ସାହିତ୍ୟିକ ଚୟନ କଲେ ତୁଳନା ଅଧିକ ସ୍ପଷ୍ଟ ହେବ। ଉପରେ ‘ଚୟନ’ ବଟନ୍‌ରୁ ଅନ୍ୟ ଜଣେ ସାହିତ୍ୟିକ ବାଛନ୍ତୁ।"
+            )
+        }
 
         val rows = listOf(
             "ସାହିତ୍ୟ ଯୁଗ" to ("${a.nameOdia}: ${a.periodNameOdia}\n${b.nameOdia}: ${b.periodNameOdia}"),

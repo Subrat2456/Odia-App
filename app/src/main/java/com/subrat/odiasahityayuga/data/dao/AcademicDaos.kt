@@ -473,6 +473,9 @@ interface UserStudyDao {
     @Query("SELECT * FROM content_versions ORDER BY installedAt DESC")
     fun getAllContentVersions(): Flow<List<ContentVersionEntity>>
 
+    @Query("SELECT * FROM content_versions WHERE packageId = :packageId LIMIT 1")
+    suspend fun getContentVersionSync(packageId: String): ContentVersionEntity?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertContentVersion(version: ContentVersionEntity)
 }

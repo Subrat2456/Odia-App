@@ -79,9 +79,19 @@ class TimelineFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.repository.allPeriods.collect { list ->
-                    allPeriods = list
-                    applyFilter()
+                launch {
+                    vm.readerSettings.collect { settings ->
+                        if (adapter.showEnglishSubtitles != settings.showEnglishSubtitles) {
+                            adapter.showEnglishSubtitles = settings.showEnglishSubtitles
+                            adapter.notifyDataSetChanged()
+                        }
+                    }
+                }
+                launch {
+                    vm.repository.allPeriods.collect { list ->
+                        allPeriods = list
+                        applyFilter()
+                    }
                 }
             }
         }

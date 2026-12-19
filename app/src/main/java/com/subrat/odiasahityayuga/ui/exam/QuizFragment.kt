@@ -48,20 +48,7 @@ class QuizFragment : Fragment() {
     }
 
     private fun setupControls() {
-        binding.rgOptions.setOnCheckedChangeListener { _, checkedId ->
-            if (questions.isEmpty()) return@setOnCheckedChangeListener
-            val chosen = when (checkedId) {
-                R.id.rbOptionA -> 0
-                R.id.rbOptionB -> 1
-                R.id.rbOptionC -> 2
-                R.id.rbOptionD -> 3
-                else -> -1
-            }
-            if (chosen >= 0) {
-                selectedAnswers[currentIndex] = chosen
-                showInstantFeedback(questions[currentIndex], chosen)
-            }
-        }
+        attachOptionListener()
         binding.chipMarkReview.setOnClickListener {
             if (binding.chipMarkReview.isChecked) markedForReview.add(currentIndex)
             else markedForReview.remove(currentIndex)
@@ -84,10 +71,36 @@ class QuizFragment : Fragment() {
     }
 
     private fun loadQuestions() {
+        val filter = arguments?.getString("subjectFilter")?.trim().orEmpty()
         viewLifecycleOwner.lifecycleScope.launch {
-            questions = vm.repository.getObjectiveQuestionsSync().shuffled().take(15)
+            val allObjective = vm.repository.getObjectiveQuestionsSync()
+            val filtered = if (filter.isNotBlank()) {
+                val matched = allObjective.filter {
+                    it.subjectTagOdia.contains(filter, ignoreCase = true) ||
+                        it.examName.contains(filter, ignoreCase = true) ||
+                        it.linkedType.equals(filter, ignoreCase = true)
+                }
+                if (matched.size >= 3) {
+                    binding.toolbar.title = "${getString(R.string.title_quiz)}: $filter"
+                    matched
+                } else {
+                    allObjective
+                }
+            } else {
+                allObjective
+            }
+            questions = filtered.shuffled().take(15)
             if (questions.isNotEmpty()) {
                 renderCurrentQuestion()
+            } else {
+                binding.tvQuestionCounter.text = "୦ / ୦"
+                binding.tvQuestionTag.text = "ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ"
+                binding.tvQuestionText.text = "ବର୍ତ୍ତମାନ କୌଣସି କ୍ୱିଜ୍ ପ୍ରଶ୍ନ ଉପଲବ୍ଧ ନାହିଁ।"
+                binding.rgOptions.visibility = View.GONE
+                binding.btnPrevQuestion.isEnabled = false
+                binding.btnNextQuestion.isEnabled = false
+                binding.btnSubmitExam.isEnabled = false
+                binding.btnQuestionPalette.isEnabled = false
             }
         }
     }
@@ -122,13 +135,13 @@ class QuizFragment : Fragment() {
             binding.rgOptions.clearCheck()
             binding.cardExplanation.visibility = View.GONE
         }
-        setupOptionListenerOnly()
+        attachOptionListener()
 
         binding.btnPrevQuestion.isEnabled = currentIndex > 0
         binding.btnNextQuestion.isEnabled = currentIndex < questions.lastIndex
     }
 
-    private fun setupOptionListenerOnly() {
+    private fun attachOptionListener() {
         binding.rgOptions.setOnCheckedChangeListener { _, checkedId ->
             if (questions.isEmpty()) return@setOnCheckedChangeListener
             val chosen = when (checkedId) {
@@ -232,10 +245,13 @@ class QuizFragment : Fragment() {
         val obtained = correct * 2
         val accuracy = if (questions.isNotEmpty()) (correct * 100f) / questions.size else 0f
         val durationSec = ((System.currentTimeMillis() - startMillis) / 1000L).coerceAtLeast(1L)
+        val analytics = AcademicUtils.buildExamAnalytics(questions, selectedAnswers)
+        val filter = arguments?.getString("subjectFilter")?.trim().orEmpty()
+        val quizTitle = if (filter.isNotBlank()) "ବିଷୟଭିତ୍ତିକ କ୍ୱିଜ୍ ($filter)" else "ବିଷୟଭିତ୍ତିକ ଅଭ୍ୟାସ କ୍ୱିଜ୍"
 
         vm.saveExamResult(
             ExaminationResultEntity(
-                examTitle = "ବିଷୟଭିତ୍ତିକ ଅଭ୍ୟାସ କ୍ୱିଜ୍",
+                examTitle = quizTitle,
                 examMode = "PRACTICE_QUIZ",
                 totalQuestions = questions.size,
                 attemptedCount = attempted,
@@ -245,8 +261,8 @@ class QuizFragment : Fragment() {
                 maxScore = maxMarks,
                 accuracyPercent = accuracy,
                 durationSeconds = durationSec,
-                subjectBreakdownJson = "{}",
-                wrongReviewJson = "[]"
+                subjectBreakdownJson = analytics.subjectBreakdownJson,
+                wrongReviewJson = analytics.wrongReviewJson
             )
         ) { savedId ->
             if (isAdded) {

@@ -116,6 +116,11 @@ class GlobalSearchFragment : Fragment() {
                         "WRITER" -> findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to p.itemId))
                         "PERIOD" -> findNavController().navigate(R.id.periodDetailFragment, bundleOf("periodId" to p.itemId))
                         "WORK" -> findNavController().navigate(R.id.workDetailFragment, bundleOf("workId" to p.itemId))
+                        "DICTIONARY", "GRAMMAR", "THEORY", "AWARD", "AWARD_RECIPIENT",
+                        "SYLLABUS", "QUESTION", "REFERENCE" -> findNavController().navigate(
+                            R.id.academicDetailFragment,
+                            bundleOf("detailType" to p.itemType, "itemId" to p.itemId)
+                        )
                         else -> findNavController().navigate(R.id.bookmarksFragment)
                     }
                 }
@@ -233,7 +238,21 @@ class GlobalSearchFragment : Fragment() {
                 cards.add(AcademicCardModel("n_${n.id}", "ବ୍ୟକ୍ତିଗତ ନୋଟ୍", n.tags.ifBlank { "ନୋଟ୍" }, n.title, n.linkedItemTitle, n.content, n))
             }
             res.bookmarks.forEach { b ->
-                cards.add(AcademicCardModel("b_${b.id}", "ବୁକ୍‌ମାର୍କ", b.itemType, b.title, b.subtitle, "", b))
+                val bmLabel = when (b.itemType) {
+                    "WRITER" -> "ସାହିତ୍ୟିକ"
+                    "PERIOD" -> "ସାହିତ୍ୟ ଯୁଗ"
+                    "WORK" -> "ସାହିତ୍ୟ କୃତି"
+                    "DICTIONARY" -> "ଅଭିଧାନ"
+                    "GRAMMAR" -> "ବ୍ୟାକରଣ"
+                    "THEORY" -> "ସାହିତ୍ୟତତ୍ତ୍ୱ"
+                    "AWARD" -> "ପୁରସ୍କାର"
+                    "AWARD_RECIPIENT" -> "ପୁରସ୍କାର ବିଜେତା"
+                    "SYLLABUS" -> "ପାଠ୍ୟକ୍ରମ"
+                    "QUESTION" -> "ପ୍ରଶ୍ନୋତ୍ତର"
+                    "REFERENCE" -> "ସନ୍ଦର୍ଭ ଗ୍ରନ୍ଥ"
+                    else -> b.itemType
+                }
+                cards.add(AcademicCardModel("b_${b.id}", "ବୁକ୍‌ମାର୍କ", bmLabel, b.title, b.subtitle, "", b))
             }
             res.references.forEach { ref ->
                 cards.add(AcademicCardModel("ref_${ref.id}", "ସନ୍ଦର୍ଭ ଗ୍ରନ୍ଥ", ref.categoryOdia, ref.title, ref.author, "${ref.publisher} (${ref.editionAndYear})", ref))
@@ -249,6 +268,8 @@ class GlobalSearchFragment : Fragment() {
             binding.tvEmptyState.visibility = if (cards.isEmpty()) View.VISIBLE else View.GONE
         } else {
             binding.tvListCountMeta.visibility = View.GONE
+            binding.tvEmptyState.text =
+                "ଓଡ଼ିଆ ବା ଇଂରାଜୀରେ ଲେଖି ସମଗ୍ର କୋଷରୁ ଖୋଜନ୍ତୁ (ସାହିତ୍ୟିକ, ଯୁଗ, କୃତି, ଶବ୍ଦ, ବ୍ୟାକରଣ, ତତ୍ତ୍ୱ, ପୁରସ୍କାର, ପାଠ୍ୟକ୍ରମ, ପ୍ରଶ୍ନ, ନୋଟ୍ ଓ ସନ୍ଦର୍ଭ) କିମ୍ବା ‘+ ନୂତନ ଯୋଡ଼ନ୍ତୁ’ ଦବାନ୍ତୁ।"
             binding.tvEmptyState.visibility = View.VISIBLE
         }
     }

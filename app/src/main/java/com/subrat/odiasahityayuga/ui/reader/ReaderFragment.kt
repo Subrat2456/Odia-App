@@ -1,8 +1,10 @@
 package com.subrat.odiasahityayuga.ui.reader
 
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.BackgroundColorSpan
@@ -22,6 +24,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.example.R
 import com.example.databinding.FragmentReaderBinding
+import com.google.android.material.button.MaterialButton
 import com.subrat.odiasahityayuga.data.local.AppThemeMode
 import com.subrat.odiasahityayuga.data.local.ReaderSettings
 import com.subrat.odiasahityayuga.ui.common.AddEntryFragment
@@ -250,21 +253,65 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
     }
 
     private fun applyReaderThemeAndTypography() {
-        val (bgRes, textRes) = when (currentSettings.themeMode) {
-            AppThemeMode.LIGHT -> R.color.reader_light_bg to R.color.reader_light_text
-            AppThemeMode.SEPIA -> R.color.reader_sepia_bg to R.color.reader_sepia_text
-            AppThemeMode.DARK -> R.color.reader_dark_bg to R.color.reader_dark_text
-            AppThemeMode.AMOLED -> R.color.reader_amoled_bg to R.color.reader_amoled_text
+        val ctx = context ?: return
+        val (bgRes, textRes, barBgColor, accentColor) = when (currentSettings.themeMode) {
+            AppThemeMode.LIGHT -> listOf(
+                R.color.reader_light_bg,
+                R.color.reader_light_text,
+                ContextCompat.getColor(ctx, R.color.ivory_surface),
+                ContextCompat.getColor(ctx, R.color.navy_primary)
+            )
+            AppThemeMode.SEPIA -> listOf(
+                R.color.reader_sepia_bg,
+                R.color.reader_sepia_text,
+                Color.parseColor("#E9DEC7"),
+                ContextCompat.getColor(ctx, R.color.reader_sepia_text)
+            )
+            AppThemeMode.DARK -> listOf(
+                R.color.reader_dark_bg,
+                R.color.reader_dark_text,
+                Color.parseColor("#1E232B"),
+                ContextCompat.getColor(ctx, R.color.gold_accent)
+            )
+            AppThemeMode.AMOLED -> listOf(
+                R.color.reader_amoled_bg,
+                R.color.reader_amoled_text,
+                Color.parseColor("#0D0D0D"),
+                ContextCompat.getColor(ctx, R.color.gold_accent)
+            )
         }
-        binding.readerRoot.setBackgroundColor(ContextCompat.getColor(requireContext(), bgRes))
-        renderArticleParagraphs(ContextCompat.getColor(requireContext(), textRes))
+        val textColor = ContextCompat.getColor(ctx, textRes)
+        binding.readerRoot.setBackgroundColor(ContextCompat.getColor(ctx, bgRes))
+        binding.readerTopBar.setBackgroundColor(barBgColor)
+        binding.readerBottomBar.setBackgroundColor(barBgColor)
+        binding.readerSearchBar.setBackgroundColor(barBgColor)
+        binding.tvReaderTopTitle.setTextColor(textColor)
+        binding.etReaderSearch.setTextColor(textColor)
+        binding.etReaderSearch.setHintTextColor(textColor and 0x00FFFFFF or 0x80000000.toInt())
+        binding.tvSearchMatchCount.setTextColor(accentColor)
+
+        val iconTint = ColorStateList.valueOf(accentColor)
+        listOf(
+            binding.btnReaderBack,
+            binding.btnReaderSearchToggle,
+            binding.btnReaderTts,
+            binding.btnReaderBookmark,
+            binding.btnReaderSettings
+        ).forEach { it.imageTintList = iconTint }
+
+        val bottomLinear = binding.readerBottomBar.getChildAt(0) as? ViewGroup
+        if (bottomLinear != null) {
+            for (i in 0 until bottomLinear.childCount) {
+                (bottomLinear.getChildAt(i) as? MaterialButton)?.setTextColor(accentColor)
+            }
+        }
+
+        renderArticleParagraphs(textColor)
     }
 
     private fun renderArticleParagraphs(overrideTextColor: Int? = null) {
         val container = binding.readerContentContainer
         container.removeAllViews()
-        if (paragraphs.isEmpty()) return
-
         val textColor = overrideTextColor ?: ContextCompat.getColor(
             requireContext(),
             when (currentSettings.themeMode) {
@@ -274,6 +321,25 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
                 AppThemeMode.AMOLED -> R.color.reader_amoled_text
             }
         )
+        if (paragraphs.isEmpty()) {
+            val density = resources.displayMetrics.density
+            val emptyTitle = TextView(requireContext()).apply {
+                text = "ଚୟନିତ ପ୍ରବନ୍ଧ ଉପଲବ୍ଧ ନାହିଁ"
+                textSize = 18f
+                setTextColor(textColor)
+                setPadding(0, (24 * density).toInt(), 0, (8 * density).toInt())
+            }
+            val emptyDesc = TextView(requireContext()).apply {
+                text = "ଦୟାକରି ପଛକୁ ଯାଇ ସାହିତ୍ୟିକ, ଯୁଗ ବା କୃତି ତାଲିକାରୁ ଏକ ବିଷୟ ଚୟନ କରନ୍ତୁ।"
+                textSize = 14f
+                setTextColor(textColor)
+                alpha = 0.78f
+            }
+            container.addView(emptyTitle)
+            container.addView(emptyDesc)
+            return
+        }
+
         val typeface = AcademicUtils.resolveTypeface(requireContext(), currentSettings.fontFamily)
         val density = resources.displayMetrics.density
         var totalMatches = 0
@@ -391,6 +457,22 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
             val availability = tts?.isLanguageAvailable(odiaLocale) ?: TextToSpeech.LANG_NOT_SUPPORTED
             if (availability >= TextToSpeech.LANG_AVAILABLE) {
                 tts?.language = odiaLocale
+                tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                    override fun onStart(utteranceId: String?) {}
+                    override fun onDone(utteranceId: String?) {
+                        resetSpeakingStateUi()
+                    }
+                    @Deprecated("Deprecated in Java")
+                    override fun onError(utteranceId: String?) {
+                        resetSpeakingStateUi()
+                    }
+                    override fun onError(utteranceId: String?, errorCode: Int) {
+                        resetSpeakingStateUi()
+                    }
+                    override fun onStop(utteranceId: String?, interrupted: Boolean) {
+                        resetSpeakingStateUi()
+                    }
+                })
                 ttsReady = true
             } else {
                 // Gracefully fall back if Odia TTS voice pack is not installed on device
@@ -399,10 +481,18 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
         }
     }
 
+    private fun resetSpeakingStateUi() {
+        isSpeaking = false
+        activity?.runOnUiThread {
+            _binding?.btnReaderTts?.alpha = 1.0f
+        }
+    }
+
     private fun toggleSpeech() {
         if (isSpeaking) {
             tts?.stop()
             isSpeaking = false
+            binding.btnReaderTts.alpha = 1.0f
             Toast.makeText(requireContext(), "ଶ୍ରବଣ ମୋଡ୍ ବନ୍ଦ ହେଲା", Toast.LENGTH_SHORT).show()
             return
         }
@@ -418,6 +508,7 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
         if (speechText.isNotBlank()) {
             tts?.speak(speechText, TextToSpeech.QUEUE_FLUSH, null, "odia_reader_tts")
             isSpeaking = true
+            binding.btnReaderTts.alpha = 0.55f
             Toast.makeText(requireContext(), "ଶ୍ରବଣ ମୋଡ୍ ଆରମ୍ଭ ହେଲା...", Toast.LENGTH_SHORT).show()
         }
     }
@@ -436,9 +527,11 @@ class ReaderFragment : Fragment(), TextToSpeech.OnInitListener {
 
     override fun onDestroyView() {
         autoScrollJob?.cancel()
+        tts?.setOnUtteranceProgressListener(null)
         tts?.stop()
         tts?.shutdown()
         tts = null
+        isSpeaking = false
         super.onDestroyView()
         _binding = null
     }

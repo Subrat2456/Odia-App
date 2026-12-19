@@ -28,6 +28,7 @@ class PeriodDetailFragment : Fragment() {
 
     private var currentPeriod: LiteraryPeriodEntity? = null
     private var isBookmarked = false
+    private var showEnglishSubtitles = true
     private var linkedWriters: List<WriterEntity> = emptyList()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -78,6 +79,14 @@ class PeriodDetailFragment : Fragment() {
                     }
                 }
                 launch {
+                    vm.readerSettings.collect { settings ->
+                        if (showEnglishSubtitles != settings.showEnglishSubtitles) {
+                            showEnglishSubtitles = settings.showEnglishSubtitles
+                            currentPeriod?.let { renderPeriod(it) }
+                        }
+                    }
+                }
+                launch {
                     vm.repository.isBookmarked("PERIOD", periodId).collect { bm ->
                         isBookmarked = bm
                         binding.btnSecondaryAction.text = if (bm) "ସାଇତା ହୋଇଛି" else "ବୁକ୍‌ମାର୍କ"
@@ -95,7 +104,11 @@ class PeriodDetailFragment : Fragment() {
         binding.tvDetailBadge.text =
             "କ୍ରମ ${AcademicUtils.toOdiaDigits(p.orderIndex)} • ${p.categoryLabelOdia}"
         binding.tvDetailTitle.text = p.nameOdia
-        binding.tvDetailSubtitle.text = "${p.nameEnglish} • ସମୟସୀମା: ${p.timeRangeOdia}"
+        binding.tvDetailSubtitle.text = if (showEnglishSubtitles && p.nameEnglish.isNotBlank()) {
+            "${p.nameEnglish} • ସମୟସୀମା: ${p.timeRangeOdia}"
+        } else {
+            "ସମୟସୀମା: ${p.timeRangeOdia}"
+        }
 
         binding.sectionsContainer.removeAllViews()
         AcademicSectionInflater.addSectionBlock(binding.sectionsContainer, "୧. ସଂକ୍ଷିପ୍ତ ପରିଚୟ", p.summaryOdia)
@@ -124,7 +137,11 @@ class PeriodDetailFragment : Fragment() {
                     container = binding.sectionsContainer,
                     badge = w.literaryTitle.takeIf { it != "ପ୍ରାମାଣିକ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ" } ?: w.eraGroup,
                     title = w.nameOdia,
-                    subtitle = "${w.nameEnglish} • ${w.lifespanOdia}",
+                    subtitle = if (showEnglishSubtitles && w.nameEnglish.isNotBlank()) {
+                        "${w.nameEnglish} • ${w.lifespanOdia}"
+                    } else {
+                        w.lifespanOdia
+                    },
                     body = w.majorWorksSummary
                 ) {
                     findNavController().navigate(

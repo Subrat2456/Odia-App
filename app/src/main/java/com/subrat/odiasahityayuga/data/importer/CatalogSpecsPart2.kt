@@ -1953,6 +1953,56 @@ internal object CatalogSpecsPart2 {
             primaryGenres = "ଗୀତିକବିତା",
             majorWorksSummary = "ଶହ ଶହ ଲୋକପ୍ରିୟ ଓଡ଼ିଆ ଆଧୁନିକ ଓ ଚଳଚ୍ଚିତ୍ର ଗୀତିକବିତା",
             literaryPhilosophy = "ସହଜ, ଭାବପ୍ରବଣ ଓ ହୃଦୟସ୍ପର୍ଶୀ ଆଧୁନିକ ଓଡ଼ିଆ ଗୀତିକବିତା"
+        ),
+        CatalogWriterSpec(
+            id = "surendra_kumar_moharana",
+            nameOdia = "ଡ. ସୁରେନ୍ଦ୍ର କୁମାର ମହାରଣା",
+            nameEnglish = "Dr. Surendra Kumar Moharana",
+            transliterationKeywords = "surendra kumar moharana odia sahityara itihasa historian critic",
+            periodId = "samakalina_odia_sahitya",
+            periodNameOdia = "ସମକାଳୀନ ଓଡ଼ିଆ ସାହିତ୍ୟ",
+            eraGroup = "CONTEMPORARY",
+            birthYearSort = 1950,
+            lifespanOdia = NO_DATA,
+            birthPlaceOdia = NO_DATA,
+            primaryGenres = "ସାହିତ୍ୟ ଇତିହାସ, ସମାଲୋଚନା, ଗବେଷଣା",
+            majorWorksSummary = "ଓଡ଼ିଆ ସାହିତ୍ୟର ଇତିହାସ (୨୦୦୧; ୩ୟ ପରିବର୍ଦ୍ଧିତ ସଂସ୍କରଣ ୨୦୧୫ — ଓଡ଼ିଶା ବୁକ୍ ଷ୍ଟୋର୍, କଟକ / Archive.org ସୃଜନିକା)",
+            literaryPhilosophy = "ଆଦିପର୍ବ, ଲୋକସାହିତ୍ୟ, ମଧ୍ୟଯୁଗୀୟ କାବ୍ୟଧାରା ଓ ଆଧୁନିକ-ସମକାଳୀନ ଓଡ଼ିଆ ସାହିତ୍ୟର ସାମଗ୍ରିକ ଓ ବିଶ୍ୱବିଦ୍ୟାଳୟ-ଉପଯୋଗୀ ପ୍ରାମାଣିକ ଇତିହାସ ରଚନା",
+            languageStyleNote = "ପ୍ରାମାଣିକ ପାଠ୍ୟଭିତ୍ତିକ, ଶୃଙ୍ଖଳିତ କାଳକ୍ରମିକ ଓ ବିଧା-ବିଶ୍ଳେଷଣାତ୍ମକ ଶୈକ୍ଷିକ ଓଡ଼ିଆ ଗଦ୍ୟ।",
+            academicNote = "ଆଧୁନିକ ସ୍ନାତକୋତ୍ତର, UGC NET ଓ ଗବେଷଣା ପାଠ୍ୟକ୍ରମରେ ବହୁଳ ଭାବରେ ଅନୁସୃତ ୯୬୩-ପୃଷ୍ଠା ବିଶିଷ୍ଟ ପ୍ରାମାଣିକ ସାହିତ୍ୟ ଇତିହାସ (archive.org/details/odia-sahityara-itihasa-2015)।",
+            isPartiallyDocumented = true
+        ),
+        CatalogWriterSpec(
+            id = "biswanath_kar",
+            nameOdia = "ବିଶ୍ୱନାଥ କର",
+            nameEnglish = "Biswanath Kar",
+            transliterationKeywords = "biswanath kar utkala sahitya 1897 bibidha prabandha essay critic",
+            periodId = "radhanath_yuga",
+            periodNameOdia = "ରାଧାନାଥ ଯୁଗ",
+            eraGroup = "MODERN",
+            birthYearSort = 1864,
+            lifespanOdia = "୧୮୬୪–୧୯୩୪",
+            birthPlaceOdia = "ମୁଳିବସନ୍ତ, କଟକ",
+            primaryGenres = "ପ୍ରବନ୍ଧ, ସମାଲୋଚନା, ସାମ୍ବାଦିକତା",
+            majorWorksSummary = "ବିବିଧ ପ୍ରବନ୍ଧ, ‘ଉତ୍କଳ ସାହିତ୍ୟ’ (୧୮୯୭) ପତ୍ରିକାର ପ୍ରତିଷ୍ଠାତା-ସମ୍ପାଦକ",
+            literaryPhilosophy = "ଆଧୁନିକ ଓଡ଼ିଆ ଗଦ୍ୟ, ସମାଲୋଚନା ଓ ପତ୍ରପତ୍ରିକା ମାଧ୍ୟମରେ ଫକୀରମୋହନ, ରାଧାନାଥ, ଗଙ୍ଗାଧରଙ୍କ ଭଳି ଯୁଗସ୍ରଷ୍ଟାଙ୍କ ପ୍ରୋତ୍ସାହନ",
+            languageStyleNote = "ଗମ୍ଭୀର, ଯୁକ୍ତିନିଷ୍ଠ, ସଂସ୍କାରମୁଖୀ ଓ ପରିମାର୍ଜିତ ଓଡ଼ିଆ ପ୍ରବନ୍ଧ ଶୈଳୀ।"
+        ),
+        CatalogWriterSpec(
+            id = "bhupati_pandit",
+            nameOdia = "ଭୂପତି ପଣ୍ଡିତ",
+            nameEnglish = "Bhupati Pandit",
+            transliterationKeywords = "bhupati pandit prema panchamruta riti bhakti kavya",
+            periodId = "ritiyuga",
+            periodNameOdia = "ରୀତିଯୁଗ",
+            eraGroup = "MEDIEVAL",
+            birthYearSort = 1690,
+            lifespanOdia = "ଅଷ୍ଟାଦଶ ଶତାବ୍ଦୀ (ଆନୁମାନିକ)",
+            birthPlaceOdia = NO_DATA,
+            primaryGenres = "ଭକ୍ତି କାବ୍ୟ, ରୀତିକାବ୍ୟ",
+            majorWorksSummary = "ପ୍ରେମ ପଞ୍ଚାମୃତ",
+            literaryPhilosophy = "ଶ୍ରୀକୃଷ୍ଣ ଭକ୍ତି ଓ ରସ-ଅଳଙ୍କାର ସମନ୍ୱିତ ଓଡ଼ିଆ କାବ୍ୟ ପରମ୍ପରା",
+            isPartiallyDocumented = true
         )
     )
 }

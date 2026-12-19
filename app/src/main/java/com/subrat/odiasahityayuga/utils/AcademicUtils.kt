@@ -324,4 +324,63 @@ object AcademicUtils {
         root.put("notes", arr)
         return root.toString(2)
     }
+
+    data class ExamAnalyticsPayload(
+        val subjectBreakdownJson: String,
+        val wrongReviewJson: String
+    )
+
+    fun buildExamAnalytics(
+        questions: List<com.subrat.odiasahityayuga.data.entities.QuestionEntity>,
+        selectedAnswers: Map<Int, Int>
+    ): ExamAnalyticsPayload {
+        val optionLabels = listOf("କ", "ଖ", "ଗ", "ଘ")
+        data class MutableSubjectStats(var total: Int = 0, var correct: Int = 0, var wrong: Int = 0, var skipped: Int = 0)
+
+        val subjectMap = linkedMapOf<String, MutableSubjectStats>()
+        val wrongArray = JSONArray()
+
+        questions.forEachIndexed { idx, q ->
+            val subj = q.subjectTagOdia.ifBlank { "ସାଧାରଣ ଓଡ଼ିଆ ସାହିତ୍ୟ" }
+            val stats = subjectMap.getOrPut(subj) { MutableSubjectStats() }
+            stats.total++
+            val chosen = selectedAnswers[idx]
+            if (chosen == null) {
+                stats.skipped++
+            } else if (chosen == q.correctOptionIndex) {
+                stats.correct++
+            } else {
+                stats.wrong++
+                val opts = listOf(q.optionA, q.optionB, q.optionC, q.optionD)
+                val chosenLabel = optionLabels.getOrElse(chosen) { "?" }
+                val correctLabel = optionLabels.getOrElse(q.correctOptionIndex) { "?" }
+                val chosenText = "($chosenLabel) ${opts.getOrElse(chosen) { "" }}"
+                val correctText = "($correctLabel) ${opts.getOrElse(q.correctOptionIndex) { "" }}"
+                wrongArray.put(JSONObject().apply {
+                    put("questionId", q.id)
+                    put("subject", subj)
+                    put("questionText", q.questionText)
+                    put("chosenText", chosenText)
+                    put("correctText", correctText)
+                    put("explanation", q.explanation)
+                })
+            }
+        }
+
+        val breakdownArray = JSONArray()
+        subjectMap.forEach { (subject, s) ->
+            breakdownArray.put(JSONObject().apply {
+                put("subject", subject)
+                put("total", s.total)
+                put("correct", s.correct)
+                put("wrong", s.wrong)
+                put("skipped", s.skipped)
+            })
+        }
+
+        return ExamAnalyticsPayload(
+            subjectBreakdownJson = breakdownArray.toString(),
+            wrongReviewJson = wrongArray.toString()
+        )
+    }
 }

@@ -3,6 +3,8 @@
     <!-- Academic Heritage Palette — Deep Navy, Muted Teal, Heritage Gold, Warm Ivory -->
     <color name="navy_primary">#13294B</color>
     <color name="navy_primary_dark">#0B1A33</color>
+    <color name="hero_navy_bg">#13294B</color>
+    <color name="hero_navy_bg_dark">#0B1A33</color>
     <color name="navy_container">#DCE6F7</color>
     <color name="on_navy_container">#0C1F3C</color>
 

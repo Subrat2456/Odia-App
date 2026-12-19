@@ -38,6 +38,7 @@ class WriterProfileFragment : Fragment() {
     private var isBookmarked = false
     private var activeTabIndex = 0
     private var activeMode = WriterLearningMode.SHORT_INTRO
+    private var showEnglishSubtitles = true
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentWriterProfileBinding.inflate(inflater, container, false)
@@ -99,6 +100,14 @@ class WriterProfileFragment : Fragment() {
                     }
                 }
                 launch {
+                    vm.readerSettings.collect { settings ->
+                        if (showEnglishSubtitles != settings.showEnglishSubtitles) {
+                            showEnglishSubtitles = settings.showEnglishSubtitles
+                            writer?.let { renderHeaderAndMode(it) }
+                        }
+                    }
+                }
+                launch {
                     vm.repository.isBookmarked("WRITER", writerId).collect { bm ->
                         isBookmarked = bm
                         binding.btnBookmarkWriter.text = if (bm) "ସାଇତା" else "ସାଇତନ୍ତୁ"
@@ -148,7 +157,11 @@ class WriterProfileFragment : Fragment() {
         val badge = w.literaryTitle.takeIf { it != "ପ୍ରାମାଣିକ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ" } ?: w.periodNameOdia
         binding.tvWriterHeaderTitleBadge.text = "$badge • ${w.periodNameOdia}"
         binding.tvWriterAcademicArticleTitle.text = w.academicArticleTitle.ifBlank { "${w.nameOdia}ଙ୍କ କୃତି ଓ କୃତିତ୍ୱ" }
-        binding.tvWriterHeaderSubtitle.text = "${w.nameEnglish} • ${w.lifespanOdia} • ${w.primaryGenres}"
+        binding.tvWriterHeaderSubtitle.text = if (showEnglishSubtitles && w.nameEnglish.isNotBlank()) {
+            "${w.nameEnglish} • ${w.lifespanOdia} • ${w.primaryGenres}"
+        } else {
+            "${w.lifespanOdia} • ${w.primaryGenres}"
+        }
         renderLearningModeContent(w)
     }
 

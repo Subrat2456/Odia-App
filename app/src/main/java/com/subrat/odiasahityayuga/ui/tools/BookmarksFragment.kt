@@ -69,9 +69,14 @@ class BookmarksFragment : Fragment() {
                     "WRITER" -> findNavController().navigate(R.id.writerProfileFragment, bundleOf("writerId" to bm.itemId))
                     "PERIOD" -> findNavController().navigate(R.id.periodDetailFragment, bundleOf("periodId" to bm.itemId))
                     "WORK" -> findNavController().navigate(R.id.workDetailFragment, bundleOf("workId" to bm.itemId))
+                    "DICTIONARY", "GRAMMAR", "THEORY", "AWARD", "AWARD_RECIPIENT",
+                    "SYLLABUS", "QUESTION", "REFERENCE" -> findNavController().navigate(
+                        R.id.academicDetailFragment,
+                        bundleOf("detailType" to bm.itemType, "itemId" to bm.itemId)
+                    )
                     else -> findNavController().navigate(
-                        R.id.readerFragment,
-                        bundleOf("itemType" to bm.itemType, "itemId" to bm.itemId)
+                        R.id.globalSearchFragment,
+                        bundleOf("initialQuery" to bm.title)
                     )
                 }
             },
@@ -108,6 +113,14 @@ class BookmarksFragment : Fragment() {
                 "WRITER" -> "ସାହିତ୍ୟିକ"
                 "PERIOD" -> "ସାହିତ୍ୟ ଯୁଗ"
                 "WORK" -> "ସାହିତ୍ୟ କୃତି"
+                "DICTIONARY" -> "ଅଭିଧାନ"
+                "GRAMMAR" -> "ବ୍ୟାକରଣ"
+                "THEORY" -> "ସାହିତ୍ୟତତ୍ତ୍ୱ"
+                "AWARD" -> "ସାହିତ୍ୟ ପୁରସ୍କାର"
+                "AWARD_RECIPIENT" -> "ପୁରସ୍କାର ବିଜେତା"
+                "SYLLABUS" -> "ପାଠ୍ୟକ୍ରମ"
+                "QUESTION" -> "ପ୍ରଶ୍ନୋତ୍ତର"
+                "REFERENCE" -> "ସନ୍ଦର୍ଭ ଗ୍ରନ୍ଥ"
                 else -> bm.itemType
             }
             AcademicCardModel(

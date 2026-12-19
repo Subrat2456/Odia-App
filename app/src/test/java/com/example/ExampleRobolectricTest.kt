@@ -361,4 +361,96 @@ class ExampleRobolectricTest {
         assertEquals("EXAM_RESULT", com.subrat.odiasahityayuga.ui.common.AcademicDetailFragment.TYPE_EXAM_RESULT)
         assertEquals("writer_picker_result", com.subrat.odiasahityayuga.ui.common.WriterPickerFragment.RESULT_KEY)
     }
+
+    @Test
+    fun bookAdditionsIntegrityVersionUpgradeAndAnalytics_workAccurately() = runBlocking {
+        // 1. Seed initial 1.1.0 content
+        repository.ensureInitialized()
+
+        // 2. Verify Dr. Surendra Kumar Moharana 2015 book & new entries are present
+        val refs = repository.allReferences.first()
+        assertEquals("Expected 20 unique references", 20, refs.size)
+        val refPairs = refs.map { "${it.title.trim()}|${it.author.trim()}" }.toSet()
+        assertEquals("References should have zero duplicate (title, author) pairs", refs.size, refPairs.size)
+        val moharanaRef = repository.getReferenceById("ref_18")
+        assertNotNull("Expected ref_18 for Dr. Surendra Kumar Moharana", moharanaRef)
+        assertTrue(moharanaRef!!.urlOrArchive.contains("odia-sahityara-itihasa-2015"))
+        assertTrue(repository.getReferenceById("ref_13")!!.author.contains("ସୂର୍ଯ୍ୟନାରାୟଣ ଦାଶ"))
+
+        assertNotNull(repository.getWriterById("surendra_kumar_moharana"))
+        assertNotNull(repository.getWriterById("biswanath_kar"))
+        assertNotNull(repository.getWriterById("bhupati_pandit"))
+        assertNotNull(repository.getTheoryById("th_itihasa_01"))
+
+        // 3. Verify every QuestionEntity linkedId resolves to an actual entity
+        val periodIds = repository.allPeriods.first().map { it.id }.toSet()
+        val theoryIds = repository.allTheories.first().map { it.id }.toSet()
+        val grammarIds = repository.allGrammarChapters.first().map { it.id }.toSet()
+        val writerIds = repository.writersChronological.first().map { it.id }.toSet()
+        val workIds = repository.allWorks.first().map { it.id }.toSet()
+        val awardIds = repository.allAwards.first().map { it.id }.toSet()
+
+        val allQuestions = repository.allQuestions.first()
+        assertTrue("Expected at least 100 questions", allQuestions.size >= 100)
+        allQuestions.forEach { q ->
+            if (q.linkedId.isBlank()) return@forEach
+            val ok = when (q.linkedType) {
+                "PERIOD" -> periodIds.contains(q.linkedId)
+                "THEORY" -> theoryIds.contains(q.linkedId)
+                "GRAMMAR" -> grammarIds.contains(q.linkedId)
+                "WRITER" -> writerIds.contains(q.linkedId)
+                "WORK" -> workIds.contains(q.linkedId)
+                "AWARD" -> awardIds.contains(q.linkedId)
+                else -> true
+            }
+            assertTrue("Question ${q.id} has broken link ${q.linkedType}:${q.linkedId}", ok)
+        }
+
+        // 4. Verify 1.0.0 -> 1.1.0 DB upgrade refreshes seeded tables while preserving user notes/bookmarks
+        repository.toggleBookmark("THEORY", "th_itihasa_01", "ଇତିହାସ ରଚନା ପରମ୍ପରା", "ମହାରଣା (୨୦୧୫)", false)
+        repository.saveNote(
+            PersonalNoteEntity(
+                linkedItemType = "WRITER",
+                linkedItemId = "surendra_kumar_moharana",
+                linkedItemTitle = "ଡ. ସୁରେନ୍ଦ୍ର କୁମାର ମହାରଣା",
+                title = "ମହାରଣା ସନ୍ଦର୍ଭ ନୋଟ୍",
+                content = "୨୦୧୫ ସଂସ୍କରଣ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ତଥ୍ୟ",
+                tags = "Historiography"
+            )
+        )
+        db.userStudyDao().upsertContentVersion(
+            ContentVersionEntity(
+                packageId = "core_odia_sahitya_v1",
+                packageTitleOdia = "Old core",
+                versionName = "1.0.0",
+                installedAt = 1L,
+                writerCount = 10,
+                workCount = 10,
+                periodCount = 10,
+                questionCount = 10,
+                statusLabel = "Old"
+            )
+        )
+        val upgradeImporter = ContentImporter(context, db)
+        upgradeImporter.initializeDatabaseIfNeeded { _, _ -> }
+
+        val upgradedVersion = db.userStudyDao().getContentVersionSync("core_odia_sahitya_v1")
+        assertEquals("1.1.0", upgradedVersion?.versionName)
+        assertTrue("User bookmark must survive content upgrade", repository.isBookmarked("THEORY", "th_itihasa_01").first())
+        assertTrue("User note must survive content upgrade", repository.allNotes.first().any { it.title == "ମହାରଣା ସନ୍ଦର୍ଭ ନୋଟ୍" })
+
+        // 5. Verify AcademicUtils.buildExamAnalytics builds accurate breakdown & wrong review JSON
+        val sampleMcqs = allQuestions.filter { it.questionFormat != "DESCRIPTIVE" }.take(3)
+        assertEquals(3, sampleMcqs.size)
+        val selected = mapOf(
+            0 to sampleMcqs[0].correctOptionIndex,
+            1 to (sampleMcqs[1].correctOptionIndex + 1) % 4
+        )
+        val analytics = AcademicUtils.buildExamAnalytics(sampleMcqs, selected)
+        val breakdowns = org.json.JSONArray(analytics.subjectBreakdownJson)
+        val wrongs = org.json.JSONArray(analytics.wrongReviewJson)
+        assertTrue(breakdowns.length() > 0)
+        assertEquals(1, wrongs.length())
+        assertEquals(sampleMcqs[1].id, wrongs.getJSONObject(0).getString("questionId"))
+    }
 }

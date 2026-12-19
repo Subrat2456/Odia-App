@@ -23,12 +23,19 @@ class ContentImporter(
     suspend fun initializeDatabaseIfNeeded(
         onProgress: (Int, String) -> Unit
     ) = withContext(Dispatchers.IO) {
+        onProgress(10, "ସାହିତ୍ୟିକ ସୂଚୀପତ୍ର (Manifest) ପଠନ ହେଉଛି...")
+        val manifestJson = JSONObject(readAssetText("content/manifest.json"))
+        val contentVersion = manifestJson.optString("version", "1.0.0")
+        val verificationDate = manifestJson.optString("verificationDate", "2026-12-18")
+
+        val installedVersion = db.userStudyDao().getContentVersionSync("core_odia_sahitya_v1")
         val existingPeriods = db.literaryPeriodDao().count()
         val existingWriters = db.writerDao().count()
         val existingWorks = db.literaryWorkDao().count()
         val existingQuestions = db.questionDao().count()
         val existingWords = db.dictionaryDao().count()
-        if (existingPeriods >= 30 &&
+        if (installedVersion?.versionName == contentVersion &&
+            existingPeriods >= 30 &&
             existingWriters >= 160 &&
             existingWorks >= 180 &&
             existingQuestions >= 85 &&
@@ -37,11 +44,6 @@ class ContentImporter(
             onProgress(100, "ସ୍ଥାନୀୟ ତଥ୍ୟଭଣ୍ଡାର ପ୍ରସ୍ତୁତ ଅଛି")
             return@withContext
         }
-
-        onProgress(10, "ସାହିତ୍ୟିକ ସୂଚୀପତ୍ର (Manifest) ପଠନ ହେଉଛି...")
-        val manifestJson = JSONObject(readAssetText("content/manifest.json"))
-        val contentVersion = manifestJson.optString("version", "1.0.0")
-        val verificationDate = manifestJson.optString("verificationDate", "2026-12-15")
 
         onProgress(22, "୩୦ଟି ସାହିତ୍ୟ ଯୁଗ ଓ ଧାରା ସଂରକ୍ଷଣ ହେଉଛି...")
         val periods = parsePeriods(readAssetText("content/literary_periods/periods.json"), verificationDate)

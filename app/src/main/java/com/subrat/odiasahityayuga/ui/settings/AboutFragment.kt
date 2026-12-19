@@ -25,7 +25,7 @@ class AboutFragment : Fragment() {
         binding.toolbar.title = getString(R.string.title_about)
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
 
-        binding.tvDetailBadge.text = "ସଂସ୍କରଣ ୧.୦ • Offline-First Research Reader"
+        binding.tvDetailBadge.text = "ସଂସ୍କରଣ ୧.୧ • Offline-First Research Reader"
         binding.tvDetailTitle.text = getString(R.string.app_name)
         binding.tvDetailSubtitle.text = "${getString(R.string.app_name_english)} • ନିର୍ମାତା (Developer): Subrat"
 

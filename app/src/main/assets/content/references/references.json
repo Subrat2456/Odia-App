@@ -121,13 +121,13 @@
   },
   {
     "id": "ref_13",
-    "author": "ଗୋପାଳଚନ୍ଦ୍ର ପ୍ରହରାଜ",
-    "title": "ପୂର୍ଣ୍ଣଚନ୍ଦ୍ର ଓଡ଼ିଆ ଭାଷାକୋଷ (୭ ଖଣ୍ଡ)",
-    "publisher": "ଉତ୍କଳ ସାହିତ୍ୟ ପ୍ରେସ୍, କଟକ / ସୃଜନିକା ଡିଜିଟାଲ୍",
-    "editionAndYear": "୧୯୩୧–୧୯୪୦",
-    "categoryOdia": "ମୂଳ ଅଭିଧାନ ଓ କୋଷଗ୍ରନ୍ଥ",
-    "urlOrArchive": "odiabibhaba.in (Srujanika)",
-    "verificationDate": "2026-12-16"
+    "author": "ପଣ୍ଡିତ ସୂର୍ଯ୍ୟନାରାୟଣ ଦାଶ",
+    "title": "ଓଡ଼ିଆ ସାହିତ୍ୟର ଇତିହାସ (ଖଣ୍ଡ ୧–୪)",
+    "publisher": "ଗ୍ରନ୍ଥମନ୍ଦିର, କଟକ",
+    "editionAndYear": "୧୯୬୩–୧୯୭୧",
+    "categoryOdia": "ସମଗ୍ର ସାହିତ୍ୟ ଇତିହାସ",
+    "urlOrArchive": "ଓଡ଼ିଆ ୱିକିପାଠାଗାର / ବିଶ୍ୱବିଦ୍ୟାଳୟ ପାଠାଗାର",
+    "verificationDate": "2026-12-18"
   },
   {
     "id": "ref_14",
@@ -168,5 +168,35 @@
     "categoryOdia": "ନାଟ୍ୟ ସାହିତ୍ୟ ଇତିହାସ",
     "urlOrArchive": "ମୁଦ୍ରିତ ଆଧାର ଗ୍ରନ୍ଥ",
     "verificationDate": "2026-12-16"
+  },
+  {
+    "id": "ref_18",
+    "author": "ଡ. ସୁରେନ୍ଦ୍ର କୁମାର ମହାରଣା",
+    "title": "ଓଡ଼ିଆ ସାହିତ୍ୟର ଇତିହାସ (ଆଦିପର୍ବରୁ ଆଧୁନିକ ଓ ସମକାଳୀନ ପର୍ବ)",
+    "publisher": "ଓଡ଼ିଶା ବୁକ୍ ଷ୍ଟୋର୍, ବିନୋଦ ବିହାରୀ, କଟକ",
+    "editionAndYear": "୩ୟ ପରିବର୍ଦ୍ଧିତ ସଂସ୍କରଣ, ୨୦୧୫ (୯୬୩ ପୃଷ୍ଠା)",
+    "categoryOdia": "ସମଗ୍ର ସାହିତ୍ୟ ଇତିହାସ (UGC NET ଓ MA ଆଧାର)",
+    "urlOrArchive": "https://archive.org/details/odia-sahityara-itihasa-2015 (ସୃଜନିକା ଡିଜିଟାଲ୍)",
+    "verificationDate": "2026-12-18"
+  },
+  {
+    "id": "ref_19",
+    "author": "ପଣ୍ଡିତ ବିନାୟକ ମିଶ୍ର",
+    "title": "ଓଡ଼ିଆ ସାହିତ୍ୟର ଇତିହାସ ଓ ଓଡ଼ିଆ ଭାଷାର ଇତିହାସ",
+    "publisher": "କଟକ ଟ୍ରେଡିଂ କମ୍ପାନୀ / ଗ୍ରନ୍ଥମନ୍ଦିର",
+    "editionAndYear": "୧୯୨୮ (ପୁନର୍ମୁଦ୍ରଣ)",
+    "categoryOdia": "ପ୍ରାଥମିକ ସାହିତ୍ୟ ଇତିହାସ",
+    "urlOrArchive": "ଓଡ଼ିଆ ୱିକିପାଠାଗାର (or.wikisource.org)",
+    "verificationDate": "2026-12-18"
+  },
+  {
+    "id": "ref_20",
+    "author": "ଡ. ଜାନକୀବଲ୍ଲଭ ମହାନ୍ତି (ଭରଦ୍ୱାଜ)",
+    "title": "ଓଡ଼ିଆ ପଦାବଳୀ ସାହିତ୍ୟ ଓ ଓଡ଼ିଆ ସାହିତ୍ୟ ପରିକ୍ରମା",
+    "publisher": "ଫ୍ରେଣ୍ଡସ୍ ପବ୍ଲିଶର୍ସ / କଟକ ଷ୍ଟୁଡେଣ୍ଟସ୍ ଷ୍ଟୋର୍",
+    "editionAndYear": "ସଂଶୋଧିତ ସଂସ୍କରଣ",
+    "categoryOdia": "ପଦାବଳୀ ଓ ସମାଲୋଚନା",
+    "urlOrArchive": "ବିଶ୍ୱବିଦ୍ୟାଳୟ ସନ୍ଦର୍ଭ ପାଠାଗାର",
+    "verificationDate": "2026-12-18"
   }
 ]

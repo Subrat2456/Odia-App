@@ -83,11 +83,20 @@ class MockTestFragment : Fragment() {
 
     private fun loadMockQuestions() {
         viewLifecycleOwner.lifecycleScope.launch {
-            questions = vm.repository.getObjectiveQuestionsSync()
+            questions = vm.repository.getObjectiveQuestionsSync().shuffled().take(40)
             if (questions.isNotEmpty()) {
                 renderCurrentQuestion()
-                // 45 minutes for 40 questions mock simulation (No negative marking, 2 marks each)
+                // 45 minutes for up to 40 questions mock simulation (No negative marking, 2 marks each)
                 startCountdown(45 * 60 * 1000L)
+            } else {
+                binding.tvQuestionCounter.text = "୦ / ୦"
+                binding.tvQuestionTag.text = "ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ"
+                binding.tvQuestionText.text = "ବର୍ତ୍ତମାନ ମକ୍ ପରୀକ୍ଷା ପାଇଁ କୌଣସି ପ୍ରଶ୍ନ ଉପଲବ୍ଧ ନାହିଁ।"
+                binding.rgOptions.visibility = View.GONE
+                binding.btnPrevQuestion.isEnabled = false
+                binding.btnNextQuestion.isEnabled = false
+                binding.btnSubmitExam.isEnabled = false
+                binding.btnQuestionPalette.isEnabled = false
             }
         }
     }
@@ -248,6 +257,7 @@ class MockTestFragment : Fragment() {
         val obtained = correct * 2 // UGC NET Paper 2: +2 correct, 0 negative
         val accuracy = if (questions.isNotEmpty()) (correct * 100f) / questions.size else 0f
         val durationSec = ((System.currentTimeMillis() - startMillis) / 1000L).coerceAtLeast(1L)
+        val analytics = AcademicUtils.buildExamAnalytics(questions, selectedAnswers)
 
         vm.saveExamResult(
             ExaminationResultEntity(
@@ -261,8 +271,8 @@ class MockTestFragment : Fragment() {
                 maxScore = maxMarks,
                 accuracyPercent = accuracy,
                 durationSeconds = durationSec,
-                subjectBreakdownJson = "{}",
-                wrongReviewJson = "[]"
+                subjectBreakdownJson = analytics.subjectBreakdownJson,
+                wrongReviewJson = analytics.wrongReviewJson
             )
         ) { savedId ->
             if (isAdded) {

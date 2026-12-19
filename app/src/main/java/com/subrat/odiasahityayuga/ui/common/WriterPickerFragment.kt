@@ -76,9 +76,19 @@ class WriterPickerFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                vm.repository.writersChronological.collect { list ->
-                    allWriters = list
-                    applyFilter()
+                launch {
+                    vm.readerSettings.collect { settings ->
+                        if (adapter.showEnglishSubtitles != settings.showEnglishSubtitles) {
+                            adapter.showEnglishSubtitles = settings.showEnglishSubtitles
+                            adapter.notifyDataSetChanged()
+                        }
+                    }
+                }
+                launch {
+                    vm.repository.writersChronological.collect { list ->
+                        allWriters = list
+                        applyFilter()
+                    }
                 }
             }
         }

@@ -41,6 +41,8 @@ class PeriodListAdapter(
     private val onClick: (LiteraryPeriodEntity) -> Unit
 ) : ListAdapter<LiteraryPeriodEntity, PeriodListAdapter.VH>(DIFF) {
 
+    var showEnglishSubtitles: Boolean = true
+
     class VH(val binding: ItemPeriodCardBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -54,7 +56,11 @@ class PeriodListAdapter(
             tvPeriodNumber.text = "କ୍ରମ ${AcademicUtils.toOdiaDigits(item.orderIndex)}"
             tvCategoryBadge.text = item.categoryLabelOdia
             tvPeriodNameOdia.text = item.nameOdia
-            tvPeriodSubMeta.text = "${item.nameEnglish} • ${item.timeRangeOdia}"
+            tvPeriodSubMeta.text = if (showEnglishSubtitles && item.nameEnglish.isNotBlank()) {
+                "${item.nameEnglish} • ${item.timeRangeOdia}"
+            } else {
+                item.timeRangeOdia
+            }
             tvPeriodSummary.text = item.summaryOdia
             root.setOnClickListener { onClick(item) }
         }
@@ -72,6 +78,8 @@ class WriterListAdapter(
     private val onClick: (WriterEntity) -> Unit
 ) : ListAdapter<WriterEntity, WriterListAdapter.VH>(DIFF) {
 
+    var showEnglishSubtitles: Boolean = true
+
     class VH(val binding: ItemWriterCardBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
@@ -86,7 +94,11 @@ class WriterListAdapter(
             tvWriterTitleBadge.text = item.literaryTitle.takeIf { it != "ପ୍ରାମାଣିକ ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ" }
                 ?: item.periodNameOdia
             tvWriterNameOdia.text = item.nameOdia
-            tvWriterMeta.text = "${item.nameEnglish} • ${item.lifespanOdia} • ${item.periodNameOdia}"
+            tvWriterMeta.text = if (showEnglishSubtitles && item.nameEnglish.isNotBlank()) {
+                "${item.nameEnglish} • ${item.lifespanOdia} • ${item.periodNameOdia}"
+            } else {
+                "${item.lifespanOdia} • ${item.periodNameOdia}"
+            }
             tvWriterWorks.text = "ପ୍ରମୁଖ କୃତି: ${item.majorWorksSummary}"
             root.setOnClickListener { onClick(item) }
         }

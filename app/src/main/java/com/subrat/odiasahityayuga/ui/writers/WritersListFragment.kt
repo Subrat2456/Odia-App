@@ -99,6 +99,14 @@ class WritersListFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
+                    vm.readerSettings.collect { settings ->
+                        if (adapter.showEnglishSubtitles != settings.showEnglishSubtitles) {
+                            adapter.showEnglishSubtitles = settings.showEnglishSubtitles
+                            adapter.notifyDataSetChanged()
+                        }
+                    }
+                }
+                launch {
                     val flow = if (periodArg.isNotBlank()) {
                         vm.repository.getWritersByPeriod(periodArg)
                     } else {
